@@ -5,6 +5,7 @@ Download direto (instalador): https://github.com/void3333/playground-fisica-beam
 Repositório: https://github.com/void3333/playground-fisica-beamng
 
 Arquivos dos vídeos: `divulgacao/short-pt.mp4`, `short-en.mp4`, `short-es.mp4` (1080×1920, 38–46 s, narração neural, legendas embutidas).
+Thumbs: `divulgacao/thumbs/thumb-<pt|en|es>-vertical.jpg` (capa do Short, 1080×1920) e `-horizontal.jpg` (1280×720). No app do YouTube, ao publicar o Short: Capa → Adicionar da galeria (onde disponível) ou escolha o quadro.
 Dica do YouTube Shorts: o link da descrição não é clicável no player do Short, mas aparece na descrição e no comentário fixado. Fixe o comentário com o link logo depois de publicar.
 
 ---
