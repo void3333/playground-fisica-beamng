@@ -169,7 +169,7 @@
         </div>
         <div class="meta" data-t="meta"></div>
       </div>
-      <div class="phone"><video id="vid" autoplay muted loop playsinline controls preload="metadata" poster="img/boliche.jpg"></video></div>
+      <div class="phone"><video id="vid" autoplay muted loop playsinline controls preload="metadata" poster="img/thumb-pt.jpg"></video></div>
     </div>
   </div>
 
@@ -438,6 +438,7 @@ function setLang(l) {
   document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (d[k] !== undefined) el.innerHTML = d[k]; });
   document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
   var v = document.getElementById('vid'), src = 'video/short-' + l + '.mp4';
+  v.setAttribute('poster', 'img/thumb-' + l + '.jpg');
   if (v.getAttribute('src') !== src) { v.setAttribute('src', src); v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   var url = location.origin + location.pathname, text = d.msg;
   var enc = encodeURIComponent;
