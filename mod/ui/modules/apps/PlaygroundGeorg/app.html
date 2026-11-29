@@ -1,0 +1,410 @@
+<div class="pg-root" ng-class="{'pg-wide':wide,'pg-compact':compact,'pg-min':layout.min}">
+  <style>
+    .pg-root{--bg:#15171a;--panel:#1f2328;--panel2:#272c33;--line:#3a414a;--text:#f2f3f5;--muted:#a9b0b8;--accent:#ff9a2e;--accent2:#ffc06b;--ok:#5fd38d;--bad:#ff6b5a;--stop:#c8321e;
+      box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:15px/1.35 Roboto,Arial,sans-serif;border:1px solid #000;border-top:4px solid var(--accent);border-radius:6px;overflow:hidden;position:relative}
+    .pg-root *{box-sizing:border-box}
+    .pg-top{display:flex;align-items:center;gap:6px;padding:6px 8px;background:linear-gradient(#25292f,#1b1e22);border-bottom:1px solid #000;min-height:50px}
+    .pg-grip{cursor:move;flex:1;min-width:0;display:flex;align-items:center;gap:8px;user-select:none}
+    .pg-grip b{font:900 18px/1 Roboto,Arial;letter-spacing:-.3px;white-space:nowrap}.pg-grip b span{color:var(--accent)}
+    .pg-dots{color:#6b737c;font-size:18px;letter-spacing:-3px}
+    .pg-chips{display:flex;gap:4px;flex-wrap:wrap;overflow:hidden;max-height:22px}
+    .pg-chip{font:600 11px Roboto,Arial;padding:2px 6px;border-radius:9px;background:#2d333a;color:#cfd4d9;white-space:nowrap}
+    .pg-chip.warn{background:#5a3a12;color:#ffd39a}
+    .pg-iconbtn{background:#30363d;border:1px solid var(--line);color:var(--text);border-radius:6px;min-width:36px;height:36px;font-size:18px;cursor:pointer}
+    .pg-stopbtn{background:var(--stop);border:0;color:#fff;font:800 14px Roboto,Arial;border-radius:6px;height:36px;padding:0 12px;cursor:pointer;letter-spacing:.5px}
+    .pg-stopbtn:hover{background:#e2442c}
+    .pg-body{flex:1;display:flex;flex-direction:column;min-height:0}
+    .pg-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 8px;border-bottom:1px solid #000;background:#1a1d21;flex:0 0 auto;align-content:start}
+    .pg-wide .pg-body{flex-direction:row}.pg-wide .pg-nav{grid-template-columns:max-content;border-bottom:0;border-right:1px solid #000;width:auto;align-content:start;overflow-y:auto;overflow-x:hidden}
+    .pg-nav button{min-width:0;overflow:hidden;text-overflow:ellipsis;background:#262b31;border:1px solid #333a42;color:#dfe3e7;border-radius:6px;padding:5px 2px;cursor:pointer;font:600 12px Roboto,Arial;display:flex;flex-direction:column;align-items:center;gap:1px}
+    .pg-wide .pg-nav button{flex-direction:row;gap:6px;justify-content:flex-start;padding:7px 10px;font-size:13px;width:100%;white-space:nowrap}
+    .pg-nav button i{font-style:normal;font-size:17px}
+    .pg-nav button.on{background:var(--accent);color:#1d1306;border-color:var(--accent)}
+    .pg-nav button:disabled{opacity:.4;cursor:default}
+    .pg-main{flex:1;min-width:0;min-height:0;overflow:auto;padding:10px 12px}
+    .pg-col{display:flex;flex-direction:column}.pg-col0{display:flex;flex-direction:column;min-height:0}
+    .pg-h{font:800 13px Roboto,Arial;text-transform:uppercase;letter-spacing:.6px;color:var(--accent2);margin:10px 0 6px}
+    .pg-h:first-child{margin-top:0}
+    .pg-row{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}
+    .pg-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pg-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .pg-grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+    .pg-btn{background:#30363d;color:var(--text);border:1px solid #4a525b;border-radius:6px;padding:9px 8px;cursor:pointer;font:600 14px Roboto,Arial;min-height:40px;flex:1}
+    .pg-btn:hover{background:#3d444c;border-color:var(--accent)}
+    .pg-btn:disabled{opacity:.45;cursor:default}
+    .pg-btn.go{background:var(--accent);color:#1d1306;border-color:var(--accent);font-weight:800}
+    .pg-btn.go:hover{background:#ffad55}
+    .pg-btn.big{min-height:54px;font-size:18px}
+    .pg-btn.warn{background:#6b2d1a;border-color:#a1442a}
+    .pg-btn.sel{outline:2px solid var(--accent2);background:#4a3b22}
+.pg-langs{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin:0 0 6px;font-size:12px}
+.pg-langs button{background:transparent;border:1px solid #3a3f47;color:#aab1bb;border-radius:999px;padding:2px 9px;font:600 12px Roboto,Arial;cursor:pointer}
+.pg-langs button.on{border-color:var(--accent2);color:#fff;background:#4a3b22}
+.pg-langs button:focus-visible{outline:2px solid var(--accent2)}
+    .pg-btn small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+    .pg-btn.go small{color:#4a2c00}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1px}
+    .pg-in{background:#2a2f36;color:#fff;border:1px solid #59616b;border-radius:5px;padding:7px;font:14px Roboto,Arial;min-width:0}
+    .pg-range{flex:1;min-width:90px;accent-color:var(--accent)}
+    .pg-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
+    .pg-hero{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;margin-bottom:8px;text-align:left;width:100%;color:var(--text)}
+    .pg-hero:hover{border-color:var(--accent)}
+    .pg-hero img,.pg-thumb{width:96px;height:64px;object-fit:cover;border-radius:5px;background:#111}
+    .pg-hero b{font:800 18px Roboto,Arial;display:block}.pg-hero span{color:var(--muted);font-size:13px}
+    .pg-hero.main{border:2px solid var(--accent);background:linear-gradient(90deg,#3a2a14,#24282e)}
+    .pg-tag{display:inline-block;font:700 11px Roboto,Arial;padding:1px 6px;border-radius:4px;background:#39404a;color:#dde;margin-right:3px}
+    .pg-tag.on{background:#2f5e3f;color:#c9f5d8}.pg-tag.off{background:#2a2e33;color:#6f767e;text-decoration:line-through}
+    .pg-info{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;font-size:14px}.pg-info dt{color:var(--accent2);font-weight:700}.pg-info dd{margin:0}
+    .pg-big{font:900 40px/1 Roboto,Arial;font-variant-numeric:tabular-nums;color:#fff}.pg-big small{font-size:16px;color:var(--muted);margin-left:4px}
+    .pg-call{font:800 17px Roboto,Arial;color:#1d1306;background:var(--accent2);border-radius:6px;padding:8px;text-align:center;animation:pgPulse 1.2s infinite}
+    @keyframes pgPulse{50%{background:var(--accent)}}
+    .pg-bar{height:10px;background:#2b3138;border-radius:5px;overflow:hidden}.pg-bar i{display:block;height:100%;background:var(--accent)}
+    .pg-trace{height:34px;display:flex;align-items:flex-end;gap:1px;background:#20262d;border-radius:4px;padding:2px}.pg-trace span{flex:1;background:var(--accent2)}
+    .pg-svg{width:100%;height:150px;background:#1b2027;border:1px solid var(--line);border-radius:6px}
+    .pg-note{font-size:13px;color:var(--muted)}.pg-ok{color:var(--ok)}.pg-badtxt{color:var(--bad)}
+    .pg-list{display:flex;flex-direction:column;gap:4px}
+    .pg-li{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px;cursor:pointer;text-align:left;color:var(--text);font:14px Roboto,Arial;width:100%}
+    .pg-li:hover{border-color:var(--accent)}.pg-li b{flex:1}
+    .pg-toys{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+    .pg-toy{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px;cursor:pointer;color:var(--text);font:600 12px Roboto,Arial;text-align:center}
+    .pg-toy img{width:100%;height:58px;object-fit:cover;border-radius:4px;background:#111;display:block;margin-bottom:3px}
+    .pg-toy.sel{border-color:var(--accent);background:#3a2e1c}
+    .pg-msg{padding:6px 10px;background:#1a1d21;border-top:1px solid #000;font-size:13px;color:#d6dadf;min-height:30px}
+    .pg-resize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,var(--accent) 50%);opacity:.8}
+    .pg-modal{background:#3a1e14;border:1px solid #a1442a;border-radius:8px;padding:10px;margin:8px 0}
+    .pg-compact .pg-nav{grid-template-columns:repeat(5,1fr)}.pg-compact .pg-nav button span{display:none}
+    .pg-compact .pg-chips,.pg-compact .pg-grip b span{display:none}.pg-compact .pg-grip b{font-size:15px}.pg-compact .pg-main{padding:6px 8px}.pg-compact .pg-hero b{font-size:15px}.pg-compact .pg-hero span{font-size:12px}.pg-compact .pg-big{font-size:30px}.pg-compact .pg-hero{grid-template-columns:64px 1fr}.pg-compact .pg-hero img{width:64px;height:44px}
+    .pg-min .pg-body,.pg-min .pg-msg,.pg-min .pg-resize{display:none}
+    .pg-kbd{font:700 12px Roboto Mono,Consolas,monospace;background:#2c3238;border:1px solid #59616b;border-radius:4px;padding:0 4px}
+  </style>
+
+  <header class="pg-top">
+    <div class="pg-grip" ng-mousedown="startDrag($event,'move')" title="Arraste para mover o painel">
+      <span class="pg-dots" aria-hidden="true">⠿</span>
+      <b>Playground <span>/ Física</span></b>
+      <div class="pg-chips" aria-label="Estado do universo">
+        <span class="pg-chip" ng-class="{warn:session.gravity!==undefined && (session.gravity>-9.7||session.gravity<-9.9)}">g {{session.gravity===undefined?'–':br(session.gravity,2)}}</span>
+        <span class="pg-chip" ng-class="{warn:session.time<1}">⏱ {{session.time===undefined?'1':br(session.time*100,0)}}%</span>
+        <span class="pg-chip warn" ng-if="session.paused">⏸ pausado</span>
+        <span class="pg-chip">🧸 {{session.count||0}}</span>
+        <span class="pg-chip" ng-if="session.fps">{{session.fps}} fps</span>
+      </div>
+    </div>
+    <button class="pg-iconbtn" ng-click="toggleMin()" title="{{layout.min?'Abrir painel':'Minimizar painel'}}" aria-label="{{layout.min?'Abrir painel':'Minimizar painel'}}">{{layout.min?'▢':'–'}}</button>
+    <button class="pg-stopbtn" ng-click="emergency(); cancelScene(); cancelLab()" title="Parada de emergência: encerra a experiência, desliga efeitos e restaura o que o mod mudou">⏹ PARAR</button>
+  </header>
+
+  <div class="pg-body">
+    <nav class="pg-nav" aria-label="Seções" ng-hide="busy()">
+      <button ng-repeat="r in routes" ng-class="{on:view===r.id || (view==='exp' && r.id==='biblioteca')}" ng-click="go(r.id)" title="{{r.name}}" aria-label="{{r.name}}"><i>{{r.icon}}</i><span>{{r.name}}</span></button>
+    </nav>
+
+    <main class="pg-main">
+      <!-- INÍCIO -->
+      <section ng-if="view==='home'">
+        <div class="pg-langs" role="group" aria-label="Idioma"><span aria-hidden="true">🌐</span><button ng-repeat="l in langs" ng-class="{on:lang===l.id}" ng-click="setLang(l.id)">{{l.name}}</button></div>
+        <button class="pg-hero main" ng-click="quickBowling()" ng-disabled="!library.loaded">
+          <img ng-src="/vehicles/trafficbarrel/default.jpg" alt="">
+          <div><b>▶ Jogar agora: Boliche de garagem</b><span>Um toque: 10 barris de verdade, seu carro é lançado e o placar conta os pinos.</span></div>
+        </button>
+        <button class="pg-hero" ng-click="go('caixa')">
+          <img ng-src="/vehicles/cardboard_box/default.jpg" alt="">
+          <div><b>🧸 Caixa de brinquedos</b><span>{{catalog.total||'…'}} veículos e objetos desta instalação para criar, duplicar e remover.</span></div>
+        </button>
+        <button class="pg-hero" ng-click="go('caos')">
+          <img ng-src="/vehicles/ball/default.jpg" alt="">
+          <div><b>🎲 Inventar caos</b><span>Uma seed vira uma combinação maluca. Veja o plano antes de soltar.</span></div>
+        </button>
+        <div class="pg-h">Mais brincadeiras</div>
+        <div class="pg-grid2">
+          <button class="pg-btn" ng-click="go('lab')">🎯 Missões<small>Lua, Freio, Elevador</small></button>
+          <button class="pg-btn" ng-click="go('biblioteca')">📚 Biblioteca<small>{{library.list.length}} experiências</small></button>
+          <button class="pg-btn" ng-click="go('poderes')">⚡ Superpoderes<small>Foguete, OVNI, Tornado…</small></button>
+          <button class="pg-btn" ng-click="go('ia')">🤖 Carros com IA<small>Perseguir, fugir, seguir</small></button>
+        </div>
+        <p class="pg-note">Dica: arraste o painel pelo título, redimensione pelo canto laranja e use “–” para minimizar.</p>
+      </section>
+
+      <!-- EXPERIÊNCIA -->
+      <section ng-if="view==='exp' && exp">
+        <div class="pg-hero" style="cursor:default">
+          <img ng-src="{{preview(exp.materiais[0])}}" alt="" ng-if="exp.cena && exp.cena.material">
+          <img ng-src="/levels/smallgrid/smallgrid_preview.jpg" alt="" ng-if="!(exp.cena && exp.cena.material)">
+          <div><b>{{exp.nome}}</b><span>{{stars(exp.dificuldade)}} · {{exp.duracaoMin}} min · {{exp.id}}</span><br>
+            <span class="pg-tag" ng-class="exp.modos.ensine?'on':'off'">Ensine-me</span><span class="pg-tag" ng-class="exp.modos.prepare?'on':'off'">Prepare</span><span class="pg-tag" ng-class="exp.modos.execute?'on':'off'">Execute</span></div>
+        </div>
+
+        <div class="pg-card" ng-if="scene.phase!=='running' && lab.phase!=='running'">
+          <dl class="pg-info">
+            <dt>Vai acontecer</dt><dd>{{exp.descricao}}</dd>
+            <dt>Você controla</dt><dd>{{exp.controla}}</dd>
+            <dt>Para superar</dt><dd>{{exp.superar}} <span ng-if="expRecords[exp.id]!==undefined" class="pg-ok">· recorde: {{brv(expRecords[exp.id])}} {{unitOf()}}</span><span ng-if="exp.missao && records[exp.missao]!==undefined" class="pg-ok">· recorde: {{br(records[exp.missao])}} m da meta</span></dd>
+            <dt>Material</dt><dd>{{materialNames(exp.materiais)}} · {{exp.mapa}}</dd>
+            <dt ng-if="exp.evidencia">Testado</dt><dd ng-if="exp.evidencia" class="pg-note">{{exp.evidencia}}</dd>
+          </dl>
+        </div>
+
+        <!-- variáveis -->
+        <div ng-if="exp.variaveis && scene.phase!=='running' && scene.phase!=='building'">
+          <div class="pg-row" ng-repeat="v in exp.variaveis" style="align-items:center">
+            <span style="min-width:84px;color:var(--muted);font-size:13px">{{v.nome}}</span>
+            <button class="pg-btn" ng-repeat="o in v.opcoes" ng-class="{sel:varValue(v)===o}" ng-click="setVar(v,o)" style="flex:1;min-height:34px;padding:5px">{{optionLabel(v,o)}}</button>
+          </div>
+        </div>
+
+        <!-- missão -->
+        <div ng-if="exp.missao">
+          <div class="pg-row" ng-if="exp.missao==='moon' && lab.phase!=='running'"><button class="pg-btn" ng-repeat="v in [5,6,7] track by v" ng-class="{sel:f.launchSpeed===v}" ng-click="setLaunch(v)">{{v}} m/s</button></div>
+          <button class="pg-btn go big" style="width:100%" ng-if="lab.phase!=='running'" ng-click="startLab()">▶ Iniciar tentativa</button>
+          <div ng-if="lab.phase==='running'" class="pg-card">
+            <div class="pg-note">{{mission.metric}}</div><div class="pg-big">{{br(lab.value,1)}}<small>m · meta {{mission.target}} m</small></div>
+            <div class="pg-bar"><i ng-style="{width:(100*lab.value/mission.target>100?100:100*lab.value/mission.target)+'%'}"></i></div>
+            <p class="pg-note">Restam {{br(lab.left,1)}} s de simulação</p>
+            <button ng-if="mission.action" class="pg-btn go big" style="width:100%" ng-disabled="lab.acted" ng-click="actLab()">{{mission.action}}</button>
+          </div>
+          <div ng-if="lab.phase==='done' && lab.kind===exp.missao" class="pg-card">Resultado: <b>{{br(lab.value,1)}} m</b> · diferença da meta: {{br(lab.errorM,1)}} m. Mude o impulso e tente de novo!</div>
+          <p ng-if="lab.phase==='cancelled'" class="pg-badtxt">{{lab.note}}</p>
+        </div>
+
+        <!-- modos -->
+        <div ng-if="!exp.missao && (scene.phase==='idle' || scene.phase==='cancelled' || scene.phase==='failed' || !scene.phase)">
+          <div class="pg-grid3">
+            <button class="pg-btn" ng-class="{sel:teach}" ng-click="toggleTeach()">📖 Ensine-me<small>passo a passo</small></button>
+            <button class="pg-btn" ng-disabled="!exp.modos.prepare" ng-click="prepareExp('prepare')" title="{{exp.modos.prepare?'Monta tudo; você dirige':'Esta ficha não monta objetos'}}">🧰 Prepare<small>monta, você dirige</small></button>
+            <button class="pg-btn go" ng-disabled="!exp.modos.execute" ng-click="prepareExp('execute')" title="{{exp.modos.execute?'Monta e executa sozinho':'Execução automática não disponível'}}">▶ Execute<small>monta e lança</small></button>
+          </div>
+          <p ng-if="scene.phase==='failed' || scene.phase==='cancelled'" ng-class="scene.phase==='failed'?'pg-badtxt':'pg-note'">{{scene.note}}</p>
+        </div>
+        <div ng-if="teach" class="pg-card">
+          <ol style="margin:0;padding-left:18px"><li ng-repeat="p in exp.passos track by $index">{{p}}</li></ol>
+          <p class="pg-note">Comandos: {{exp.comandos.join(' · ')}}<br>Resultado esperado: {{exp.resultado}}<br>Variações: {{exp.variacoes.join(' · ')}}<br>Requisitos: {{exp.requisitos.join(' · ')}}</p>
+        </div>
+
+        <!-- prévia -->
+        <div ng-if="scene.phase==='asking'" class="pg-note">Calculando o arranjo e o espaço livre…</div>
+        <div ng-if="scene.phase==='preview'" class="pg-card">
+          <div class="pg-h">Prévia do arranjo</div>
+          <svg class="pg-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Vista de cima: carro embaixo, objetos à frente">
+            <rect x="46" y="92" width="8" height="7" fill="#4ea3ff"></rect>
+            <line x1="50" y1="92" x2="50" y2="4" stroke="#444c55" stroke-dasharray="2 2" stroke-width=".6"></line>
+            <circle ng-repeat="p in scene.points track by $index" ng-attr-cx="{{dotX(p)}}" ng-attr-cy="{{dotY(p)}}" r="2.2" fill="#ff9a2e" ng-attr-opacity="{{p.h>0?0.6:1}}"></circle>
+          </svg>
+          <p style="margin:6px 0">{{scene.count}} × <b>{{catalogIndex[scene.material].name||scene.material}}</b> · corredor de {{br(scene.far)}} m · montagem ~{{br(scene.buildSeconds,0)}} s · custo ~{{br(scene.frameCost)}} ms/quadro</p>
+          <p class="pg-note" ng-repeat="n in scene.notes track by $index">ℹ {{n}}</p>
+          <p class="pg-badtxt" ng-repeat="w in scene.warnings track by $index">⚠ {{w}}</p>
+          <p class="pg-note">Os fantasmas laranja aparecem no mapa onde cada objeto vai nascer.</p>
+          <div class="pg-modal" ng-if="scene.heavy">Cena pesada para esta máquina ({{scene.cars}} veículos). O jogo pode travar alguns segundos durante a montagem.</div>
+          <div class="pg-row"><button class="pg-btn go big" ng-click="build(scene.heavy)">{{scene.heavy?'Confirmar e montar':'Montar agora'}}</button><button class="pg-btn" ng-click="cancelScene()">Cancelar</button></div>
+        </div>
+
+        <!-- montagem / pronto / rodando -->
+        <div ng-if="scene.phase==='building' || scene.phase==='settling'" class="pg-card">
+          <div class="pg-h">Montando {{scene.built||scene.count}}/{{scene.total||scene.count}}</div>
+          <div class="pg-bar"><i ng-style="{width:(scene.phase==='settling'?100:100*(scene.built||0)/(scene.total||1))+'%'}"></i></div>
+          <p class="pg-note">{{scene.phase==='settling'?'Objetos se acomodando…':'Criando um objeto por vez.'}} <span ng-if="session.paused" class="pg-badtxt">Jogo pausado: a medição só começa quando despausar.</span></p>
+        </div>
+        <div ng-if="scene.phase==='ready' || scene.phase==='running'" class="pg-card">
+          <div class="pg-call">{{sceneHint()}}</div>
+          <div ng-if="scene.phase==='running'">
+            <div class="pg-big" style="margin-top:8px">{{brv(scene.value)}}<small>{{unitOf()}} · meta {{exp.cena.lowerIsBetter?'≤':'≥'}} {{exp.cena.goal}}</small></div>
+            <p class="pg-note">Restam {{br(scene.left,1)}} s · velocidade {{scene.speedKmh}} km/h <span ng-if="scene.requested">(pedida {{scene.requested}})</span> <span ng-if="scene.paused" class="pg-badtxt">· pausado</span></p>
+          </div>
+          <button class="pg-btn go big" style="width:100%" ng-if="scene.phase==='ready' && scene.mode==='execute'" ng-click="launch()">🚀 Lançar agora</button>
+        </div>
+
+        <!-- resultado -->
+        <div ng-if="scene.phase==='done'" class="pg-card" aria-live="polite">
+          <div class="pg-note">Resultado</div>
+          <div class="pg-big">{{brv(scene.value)}}<small>{{unitOf()}}</small></div>
+          <p style="margin:6px 0"><span ng-class="scene.reached?'pg-ok':'pg-badtxt'">{{scene.reached?'✔ Meta superada!':'Meta: '+(exp.cena.lowerIsBetter?'≤ ':'≥ ')+exp.cena.goal}}</span> <b ng-if="newRecord" class="pg-ok">· Novo recorde!</b></p>
+          <p class="pg-note">Derrubados {{scene.details.knocked}} · deslocamento {{br(scene.details.moved)}} m · capotados {{scene.details.flipped}}<span ng-if="scene.requested"> · velocidade pedida {{scene.requested}} / atingida {{scene.achieved}} km/h</span><span ng-if="scene.details.removed"> · {{scene.details.removed}} sumiram</span></p>
+          <div class="pg-trace" ng-if="sceneTrace.length"><span ng-repeat="h in sceneTrace track by $index" ng-style="{height:h+'%'}"></span></div>
+          <p ng-if="scene.note" class="pg-note">{{scene.note}}</p>
+          <p ng-if="suggestion()" style="margin:8px 0 4px">Repita mudando <b>uma</b> coisa: {{suggestion().nome.toLowerCase()}} (acima). O que você acha que vai mudar?</p>
+          <div class="pg-row"><button class="pg-btn go big" ng-click="replay()">↻ Jogar de novo</button><button class="pg-btn" ng-click="clearScene()">🧹 Limpar pista</button></div>
+        </div>
+
+        <button class="pg-btn warn" style="width:100%;margin-top:6px" ng-if="busy() || scene.phase==='ready'" ng-click="cancelScene(); cancelLab()">✖ Encerrar</button>
+        <button class="pg-btn" style="width:100%;margin-top:6px" ng-if="!busy()" ng-click="go('biblioteca')">← Biblioteca</button>
+      </section>
+
+      <!-- MISSÕES -->
+      <section ng-if="view==='lab'">
+        <div class="pg-grid3"><button class="pg-btn" ng-repeat="m in missions" ng-disabled="lab.phase==='running'" ng-class="{sel:mission.id===m.id}" ng-click="choose(m)">{{m.name}}</button></div>
+        <div class="pg-card" style="margin-top:8px"><b style="color:var(--accent2)">{{mission.goal}}</b><div style="font:800 22px Roboto,Arial">{{mission.name}}</div><p style="margin:4px 0 0">{{mission.hint}}</p></div>
+        <div class="pg-row" ng-show="mission.id==='moon' && lab.phase!=='running'"><button class="pg-btn" ng-repeat="v in [5,6,7] track by v" ng-class="{sel:f.launchSpeed===v}" ng-click="setLaunch(v)">{{v}} m/s</button></div>
+        <div ng-show="lab.phase==='connecting'">Conectando ao jogo… <button class="pg-btn" ng-click="connectLab()">Reconectar</button></div>
+        <div class="pg-row" ng-show="lab.phase!=='running' && lab.phase!=='connecting'"><button class="pg-btn go big" ng-click="startLab()">Iniciar tentativa</button></div>
+        <div ng-if="lab.phase==='running'" class="pg-card">
+          <div class="pg-note">{{mission.metric}}</div><div class="pg-big">{{br(lab.value,1)}}<small>m</small></div>
+          <progress style="width:100%;accent-color:var(--accent)" ng-attr-max="{{mission.target}}" ng-attr-value="{{lab.value}}"></progress>
+          <span class="pg-note">Restam {{br(lab.left,1)}} s de simulação</span>
+          <div class="pg-row"><button ng-if="mission.action" ng-disabled="lab.acted" class="pg-btn go big" ng-click="actLab()">{{mission.action}}</button><button class="pg-btn warn" ng-click="cancelLab()">Encerrar</button></div>
+        </div>
+        <p ng-if="lab.phase==='done' && lab.kind===mission.id" aria-live="polite">Resultado: <b>{{br(lab.value,1)}} m</b>. Diferença da meta: {{br(lab.errorM,1)}} m.</p>
+        <div ng-if="lab.phase==='done' && lab.kind===mission.id && trace.length"><small>{{mission.id==='brakes'?'Distância':'Altura'}} durante a tentativa</small><div class="pg-trace"><span ng-repeat="h in trace track by $index" ng-style="{height:h+'%'}"></span></div></div>
+        <p ng-if="lab.phase==='cancelled'" aria-live="polite" class="pg-badtxt">{{lab.note}}</p>
+        <small ng-if="records[mission.id]!==undefined">Seu melhor resultado ficou a {{br(records[mission.id])}} m da meta.</small>
+        <p class="pg-note">Ao terminar, a missão devolve a gravidade que estava antes (se ninguém mudou depois). O carro fica onde parou.</p>
+      </section>
+
+      <!-- BIBLIOTECA -->
+      <section ng-if="view==='biblioteca'" class="pg-col0">
+        <div class="pg-row">
+          <input class="pg-in" style="flex:2" type="search" placeholder="Buscar nome, material ou ID…" ng-model="filter.text" aria-label="Buscar experiência">
+          <select class="pg-in" ng-model="filter.difficulty" aria-label="Dificuldade"><option value="">Dificuldade</option><option ng-repeat="n in [1,2,3,4,5] track by n" value="{{n}}">{{stars(n)}}</option></select>
+        </div>
+        <div class="pg-row">
+          <select class="pg-in" style="flex:1" ng-model="filter.mechanic" aria-label="Mecânica"><option value="">Todas as mecânicas</option><option ng-repeat="(k,v) in library.mechanics" value="{{k}}">{{v}}</option></select>
+          <select class="pg-in" style="flex:1" ng-model="filter.mode" aria-label="Modo"><option value="">Todos os modos</option><option value="execute">Execute ({{countMode('execute')}})</option><option value="prepare">Prepare ({{countMode('prepare')}})</option><option value="ensine">Ensine-me ({{countMode('ensine')}})</option></select>
+        </div>
+        <p class="pg-note" style="margin:2px 0 6px">{{filteredLibrary().length}} / {{library.list.length}} experiências · IDs estáveis pg-NNN (estrutura para 1.000+)</p>
+        <p ng-if="library.error" class="pg-badtxt">{{library.error}}</p>
+        <div class="pg-list">
+          <button class="pg-li" ng-repeat="e in filteredLibrary() track by e.id" ng-click="openExp(e)">
+            <img class="pg-thumb" style="width:52px;height:36px" ng-src="{{e.cena && e.cena.material ? preview(e.cena.material) : '/levels/smallgrid/smallgrid_preview.jpg'}}" alt="">
+            <b>{{e.nome}}<br><small class="pg-note">{{library.mechanics[e.mecanica]}} · {{stars(e.dificuldade)}}</small></b>
+            <span class="pg-tag" ng-class="e.modos.execute?'on':'off'" title="Execute">X</span><span class="pg-tag" ng-class="e.modos.prepare?'on':'off'" title="Prepare para mim">P</span><span class="pg-tag on" title="Ensine-me">E</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CAIXA DE BRINQUEDOS -->
+      <section ng-if="view==='caixa'">
+        <div class="pg-row">
+          <input class="pg-in" style="flex:1" type="search" placeholder="Buscar em tudo…" ng-model="toy.text" aria-label="Buscar brinquedo">
+          <button class="pg-btn" style="flex:0 0 auto" ng-click="refreshCatalog()" title="Ler de novo o conteúdo instalado">⟳</button>
+        </div>
+        <div class="pg-row" style="gap:4px">
+          <button class="pg-btn" style="flex:0 0 auto;min-height:30px;padding:3px 8px;font-size:12px" ng-repeat="c in categoryList() track by c.id" ng-class="{sel:toy.category===c.id}" ng-click="toy.category=c.id" ng-disabled="!c.n">{{c.name}} ({{c.n}})</button>
+        </div>
+        <div class="pg-toys">
+          <button class="pg-toy" ng-repeat="it in toyItems() track by it.key" ng-class="{sel:toy.selected.key===it.key}" ng-click="pickToy(it)" title="{{it.key}} · {{it.source}}">
+            <img ng-src="{{it.preview}}" alt="" loading="lazy"><span translate="no">{{it.name}}</span><br><small class="pg-note">{{it.source==='mod'?'mod':'oficial'}}</small>
+          </button>
+        </div>
+        <button class="pg-btn" style="width:100%;margin-top:6px" ng-if="toyItems().length>=toy.limit" ng-click="toy.limit=toy.limit+40">Mostrar mais</button>
+        <div class="pg-row" style="margin-top:8px"><button class="pg-btn go big" ng-disabled="!toy.selected" ng-click="spawnToy()">＋ Criar {{toy.selected.name||'(escolha um item)'}}</button></div>
+        <p class="pg-note">{{toy.note || 'O item nasce 8 m à frente do seu carro.'}}</p>
+        <div class="pg-h">Criados pelo mod ({{session.count||0}}/{{settings.perfMode?(settings.maxObjects<12?settings.maxObjects:12):settings.maxObjects}})</div>
+        <div class="pg-list">
+          <div class="pg-li" ng-repeat="o in session.objects track by o.id"><b>{{catalogIndex[o.model].name||o.model}} <small class="pg-note">nº {{o.id}} · {{o.owner}}</small></b>
+            <button class="pg-btn" style="flex:0 0 auto;min-height:30px" ng-click="duplicateToy(o.id)">Duplicar</button><button class="pg-btn warn" style="flex:0 0 auto;min-height:30px" ng-click="removeToy(o.id)">Remover</button></div>
+        </div>
+        <button class="pg-btn warn" style="width:100%;margin-top:6px" ng-if="session.count" ng-click="removeAllToys()">Remover todos os itens da caixa</button>
+        <p class="pg-note">Seus carros e itens criados pelo menu do jogo nunca são removidos por aqui.</p>
+      </section>
+
+      <!-- PODERES -->
+      <section ng-if="view==='poderes'">
+        <div class="pg-h">Modos temáticos</div>
+        <div class="pg-grid5"><button class="pg-btn" ng-repeat="p in presets" title="{{p.tip}}" ng-click="preset(p)" style="padding:5px 2px;font-size:12px"><span style="font-size:20px;display:block">{{p.icon}}</span>{{p.name}}</button></div>
+        <div class="pg-h">Empurrões · força {{f.power}} m/s</div>
+        <div class="pg-row"><input class="pg-range" type="range" min="1" ng-attr-max="{{settings.maxImpulse}}" step="1" ng-model="f.power" ng-change="f.power=+f.power" aria-label="Força"><input class="pg-in" style="width:64px" type="number" min="1" ng-attr-max="{{settings.maxImpulse}}" ng-model="f.power"></div>
+        <div class="pg-grid3">
+          <button class="pg-btn" ng-click="push('left')">⬅ Lado</button><button class="pg-btn" ng-click="push('front')">⬆ Frente</button><button class="pg-btn" ng-click="push('right')">Lado ➡</button>
+          <button class="pg-btn" ng-click="push('down')">☄ Descer</button><button class="pg-btn" ng-click="push('back')">⬇ Ré</button><button class="pg-btn" ng-click="push('up')">⤒ Pular</button>
+        </div>
+        <div class="pg-h">Velocidade-alvo (até {{speedCap()}} km/h)</div>
+        <div class="pg-row"><input class="pg-range" type="range" min="0" ng-attr-max="{{speedCap()}}" step="1" ng-model="f.targetSpeed" ng-change="f.targetSpeed=+f.targetSpeed" aria-label="Velocidade"><input class="pg-in" style="width:76px" type="number" min="0" ng-attr-max="{{speedCap()}}" ng-model="f.targetSpeed"><button class="pg-btn go" style="flex:0 0 auto" ng-click="setSpeed(f.targetSpeed)">IR!</button></div>
+        <div class="pg-row"><button class="pg-btn" ng-repeat="v in (settings.experimental?[100,288,500,1000,2000,5000]:[50,100,150,200,288]) track by v" ng-click="setSpeed(v)">{{v}}</button></div>
+        <div class="pg-card" ng-if="speedReport"><b>Pedida {{speedReport.requested}} km/h</b> · atingida em 0,5 s: <b>{{speedReport.achieved05===undefined?'…':speedReport.achieved05+' km/h'}}</b> · após 2 s: <b>{{speedReport.achieved2===undefined?'…':speedReport.achieved2+' km/h'}}</b></div>
+        <div class="pg-h">Mais poderes</div>
+        <div class="pg-grid3">
+          <button class="pg-btn" ng-click="powerCall('hyper')">💨 Hiperaceleração</button><button class="pg-btn" ng-click="powerCall('fly')">🪽 Carro voador</button><button class="pg-btn" ng-click="powerCall('spin')">🌀 Rodopio</button>
+          <button class="pg-btn" ng-click="powerCall('eject')">🚀 Ejetar ao céu</button><button class="pg-btn" ng-click="powerCall('freeze',true)">🧊 Congelar carro</button><button class="pg-btn" ng-click="powerCall('freeze',false)">🔥 Descongelar</button>
+          <button class="pg-btn" ng-click="powerCall('forceField','attract')">🧲 Atração</button><button class="pg-btn" ng-click="powerCall('forceField','repel')">🛡 Repulsão</button><button class="pg-btn" ng-click="powerCall('forceField','off')">⭘ Campo off</button>
+          <button class="pg-btn" ng-click="powerCall('shockwave',20)">💥 Onda de choque</button><button class="pg-btn" ng-click="powerCall('savePoint')">📍 Salvar ponto</button><button class="pg-btn" ng-click="powerCall('teleport')">✨ Teletransportar</button>
+          <button class="pg-btn" ng-click="powerCall('friction',0.15)">🧼 Sabonete</button><button class="pg-btn" ng-click="powerCall('friction',1)">Aderência normal</button><button class="pg-btn" ng-click="powerCall('friction',2.5)">🦎 Superaderência</button>
+        </div>
+        <button class="pg-btn warn" style="width:100%;margin-top:8px" ng-click="powerCall('stop')">🛑 Parar carro</button>
+      </section>
+
+      <!-- UNIVERSO -->
+      <section ng-if="view==='universo'">
+        <div class="pg-h" title="Negativo puxa para baixo; positivo para cima">Gravidade (m/s²)</div>
+        <div class="pg-row"><input class="pg-range" type="range" min="-30" max="10" step="0.01" ng-model="f.gravity" ng-change="f.gravity=+f.gravity" aria-label="Gravidade"><input class="pg-in" style="width:76px" type="number" min="-30" max="10" step="0.01" ng-model="f.gravity"><button class="pg-btn go" style="flex:0 0 auto" ng-click="applyGravity(f.gravity)">Aplicar</button></div>
+        <div class="pg-grid5"><button class="pg-btn" ng-click="applyGravity(-9.81)">Terra</button><button class="pg-btn" ng-click="applyGravity(-1.62)">Lua</button><button class="pg-btn" ng-click="applyGravity(0)">Zero</button><button class="pg-btn" ng-click="applyGravity(-25)">Extrema</button><button class="pg-btn" ng-click="applyGravity(9.81)">Inversa</button></div>
+        <div class="pg-h" title="Velocidade da simulação, não do carro">Tempo da simulação</div>
+        <div class="pg-row"><input class="pg-range" type="range" min="0.01" max="1" step="0.01" ng-model="f.rate" ng-change="f.rate=+f.rate" aria-label="Tempo"><input class="pg-in" style="width:76px" type="number" min="0.01" max="1" step="0.01" ng-model="f.rate"><button class="pg-btn go" style="flex:0 0 auto" ng-click="applyRate(f.rate)">Aplicar</button></div>
+        <div class="pg-grid5"><button class="pg-btn" ng-click="applyRate(0.05)">5%</button><button class="pg-btn" ng-click="applyRate(0.1)">10%</button><button class="pg-btn" ng-click="applyRate(0.25)">25%</button><button class="pg-btn" ng-click="applyRate(0.5)">50%</button><button class="pg-btn" ng-click="applyRate(1)">Normal</button></div>
+        <div class="pg-h">Relógio do universo</div>
+        <div class="pg-grid2"><button class="pg-btn" ng-click="physicsPause(true)">❄ Congelar física</button><button class="pg-btn" ng-click="physicsPause(false)">▶ Continuar</button></div>
+        <button class="pg-btn go big" style="width:100%;margin-top:10px" ng-disabled="busy()" title="Define gravidade terrestre (-9,81) e tempo normal (1×). Não para o carro." ng-click="reset()">⟲ RESTAURAR UNIVERSO</button>
+        <p class="pg-note">Restaurar Universo sempre aplica Terra e tempo 1×. Já as missões e experiências devolvem o valor que existia antes delas (se você não mudou depois).</p>
+      </section>
+
+      <!-- IA -->
+      <section ng-if="view==='ia'">
+        <div class="pg-h">Seu carro</div>
+        <div class="pg-grid2"><button class="pg-btn" ng-click="playerAI('traffic')">🤖 Dirigir sozinho (estradas)</button><button class="pg-btn go" ng-click="playerAI('off')">🕹 Devolver o volante</button></div>
+        <div class="pg-h">Participantes <button class="pg-btn" style="flex:0;min-height:26px;padding:2px 8px;font-size:12px" ng-click="refreshVehicles()">⟳ atualizar</button></div>
+        <p class="pg-note" ng-if="!aiState.list.length">Nenhum veículo no mapa. Crie carros na Caixa de brinquedos.</p>
+        <div class="pg-list">
+          <label class="pg-li" ng-repeat="v in aiState.list track by v.id" ng-if="!v.player"><input type="checkbox" ng-model="aiState.picked[v.id]" aria-label="Participante {{v.id}}"><b>{{catalogIndex[v.model].name||v.model}} <small class="pg-note">nº {{v.id}}{{v.owned?' · do mod':''}}</small></b></label>
+        </div>
+        <div class="pg-row" style="align-items:center"><span class="pg-note">Alvo:</span>
+          <select class="pg-in" style="flex:1" ng-model="aiState.target" ng-options="v.id as ((v.player?'Você — ':'')+(catalogIndex[v.model].name||v.model)+' nº '+v.id) for v in aiState.list"></select></div>
+        <div class="pg-grid5"><button class="pg-btn" ng-repeat="m in aiModes" ng-click="aiGo(m.id)" style="font-size:13px">{{m.name}}</button></div>
+        <button class="pg-btn go" style="width:100%;margin-top:6px" ng-click="aiRelease()">Desligar a IA dos participantes</button>
+        <p class="pg-note">{{aiState.note || 'Perseguir, fugir e seguir funcionam até sem estradas. *Passear precisa de estradas; sem elas, o mod para o carro com segurança.'}}</p>
+      </section>
+
+      <!-- CAOS -->
+      <section ng-if="view==='caos'">
+        <div class="pg-row" style="align-items:center">
+          <label class="pg-note">Seed <input class="pg-in" style="width:130px" type="number" min="1" max="2147483646" step="1" ng-model="chaos.seed"></label>
+          <button class="pg-btn" style="flex:0 0 auto" ng-click="newSeed()" title="Sortear uma seed nova">🎲</button>
+        </div>
+        <div class="pg-grid5"><button class="pg-btn" ng-repeat="l in levels" ng-class="{sel:chaos.level===l.n}" ng-click="chaos.level=l.n" style="font-size:12px;padding:5px 2px">{{l.n}}<small>{{l.name}}</small></button></div>
+        <button class="pg-btn big" style="width:100%;margin-top:6px" ng-click="prepareChaos()">🎲 PREPARAR CAOS</button>
+        <p class="pg-badtxt" ng-if="chaosError">{{chaosError}}</p>
+        <div class="pg-card" ng-if="chaosPlan" style="margin-top:8px">
+          <div class="pg-h">Plano: {{chaosPlan.title}}</div>
+          <p style="margin:0" ng-repeat="l in chaosPlan.lines track by $index">{{l}}</p>
+          <p class="pg-note">Custo previsto: {{chaosPlan.count}} objetos{{chaosPlan.cars?' ('+chaosPlan.cars+' carros)':''}} · montagem ~{{chaosPlan.buildSeconds}} s · ~{{br(chaosPlan.frameCost)}} ms/quadro · versão {{chaosPlan.version}} · catálogo {{chaosPlan.fingerprint||'?'}}</p>
+          <p class="pg-badtxt" ng-if="chaosInputsChanged()">Este é o plano da seed {{chaosPlan.seed}} nível {{chaosPlan.level}}. Você mudou os valores: prepare de novo para ver o novo plano.</p>
+          <p class="pg-badtxt" ng-if="chaosStale">O conteúdo instalado mudou desde que este plano foi feito. Prepare de novo para confirmar os materiais.</p>
+          <div class="pg-modal" ng-if="chaosConfirm">Cena pesada. Confirme para montar. <button class="pg-btn go" ng-click="runChaos(true)">Confirmar</button> <button class="pg-btn" ng-click="cancelChaosConfirm()">Cancelar</button></div>
+          <button class="pg-btn go big" style="width:100%" ng-disabled="chaosInputsChanged() || busy()" ng-click="runChaos(false)">⚡ EXECUTAR CAOS (seed {{chaosPlan.seed}})</button>
+        </div>
+        <div class="pg-card" ng-if="scene.id && scene.id.indexOf('caos')===0 && scene.phase!=='idle'">
+          <b>Caos: {{scene.phase==='building'?'montando '+scene.built+'/'+scene.total:scene.phase==='running'?'acontecendo! '+scene.value+' m':scene.phase==='done'?'acabou: '+scene.value+' m de bagunça':scene.phase==='preview'?'pronto para montar':scene.note||scene.phase}}</b>
+          <div class="pg-row" ng-if="scene.phase==='preview'"><button class="pg-btn go" ng-click="build(true)">Montar</button></div>
+          <div class="pg-row"><button class="pg-btn" ng-if="scene.phase==='done'" ng-click="replay()">↻ Repetir</button><button class="pg-btn warn" ng-click="cancelScene()">Limpar caos</button></div>
+        </div>
+        <p class="pg-note">A mesma seed, intensidade, versão e catálogo geram sempre o mesmo plano.</p>
+      </section>
+
+      <!-- MANUAL -->
+      <section ng-if="view==='manual'">
+        <input class="pg-in" style="width:100%" type="search" placeholder="Buscar: câmera, gravidade, IA, nós…" ng-model="manual.text" aria-label="Buscar no manual">
+        <p class="pg-note">Os atalhos entre colchetes vêm das suas configurações de controle (Opções → Controles).</p>
+        <div class="pg-card" ng-repeat="a in manualFiltered() track by a.id"><span class="pg-tag">{{a.categoria}}</span><b>{{a.titulo}}</b><p style="margin:4px 0 0">{{manualText(a)}}</p></div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section ng-if="view==='ajustes'">
+        <div class="pg-h">🌐 Idioma · Language · Idioma</div>
+        <div class="pg-grid3"><button class="pg-btn" ng-repeat="l in langs" ng-class="{sel:lang===l.id}" ng-click="setLang(l.id)">{{l.name}}</button></div>
+        <div class="pg-h">Limites e segurança</div>
+        <div class="pg-row" style="align-items:center"><span style="flex:1">Máximo de objetos do mod</span><input class="pg-in" style="width:70px" type="number" min="1" max="60" ng-model="settings.maxObjects" ng-change="applySettings()"></div>
+        <div class="pg-row" style="align-items:center"><span style="flex:1">Pedir confirmação acima de (objetos)</span><input class="pg-in" style="width:70px" type="number" min="2" max="60" ng-model="settings.heavyThreshold" ng-change="applySettings()"></div>
+        <div class="pg-row" style="align-items:center"><span style="flex:1">Força máxima do empurrão (m/s)</span><input class="pg-in" style="width:70px" type="number" min="1" max="60" ng-model="settings.maxImpulse" ng-change="applySettings()"></div>
+        <div class="pg-grid2">
+          <button class="pg-btn" ng-class="{sel:settings.perfMode}" ng-click="settings.perfMode=!settings.perfMode; applySettings()">🐢 Modo desempenho: {{settings.perfMode?'ligado (máx. 12)':'desligado'}}</button>
+          <button class="pg-btn" ng-class="{sel:settings.experimental}" ng-click="askExperimental()">🧪 Experimental: {{settings.experimental?'ligado (até 5.000 km/h)':'desligado'}}</button>
+        </div>
+        <div class="pg-modal" ng-if="confirmExperimental">Velocidades de 500 a 5.000 km/h deixam o carro incontrolável e ele pode decolar. Só use em área aberta. <div class="pg-row"><button class="pg-btn go" ng-click="enableExperimental()">Entendi, ligar</button><button class="pg-btn" ng-click="cancelExperimental()">Cancelar</button></div></div>
+        <div class="pg-h">Registro da sessão</div>
+        <p style="margin:0">Objetos do mod: <b>{{session.count||0}}</b> · tarefas: {{session.tasks||0}} · IA: {{session.ai||0}} · campos: {{session.fields||0}} · congelados: {{session.frozen||0}}<span ng-if="session.ground"> · atrito ×{{session.ground}}</span></p>
+        <p class="pg-note">Gravidade {{br(session.gravity,2)}} m/s²{{session.gravityOwned?' (controlada pelo mod)':''}} · tempo {{br(session.time*100,0)}}%{{session.timeOwned?' (controlado pelo mod)':''}} · {{session.fps||'–'}} fps · mapa {{session.level||'–'}}</p>
+        <div class="pg-grid2"><button class="pg-btn warn" ng-click="emergency()">⏹ Parar efeitos</button><button class="pg-btn warn" ng-click="cleanAll()">🧹 Limpar tudo do mod</button></div>
+        <div class="pg-h">Painel</div>
+        <div class="pg-grid2"><button class="pg-btn" ng-click="resetLayout()">Tamanho e posição padrão</button><button class="pg-btn" ng-click="connectLab()">Reconectar ao jogo</button></div>
+        <p class="pg-note">Playground {{version}} · catálogo {{catalog.fingerprint||'–'}} ({{catalog.total||0}} itens) · biblioteca {{library.list.length}} experiências.</p>
+      </section>
+    </main>
+  </div>
+  <footer class="pg-msg" aria-live="polite">{{message}}</footer>
+  <div class="pg-resize" ng-mousedown="startDrag($event,'resize')" title="Arraste para redimensionar"></div>
+</div>

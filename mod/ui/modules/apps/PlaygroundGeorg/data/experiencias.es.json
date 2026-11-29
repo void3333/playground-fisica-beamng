@@ -1,0 +1,2829 @@
+{
+  "versao": "1.0.0",
+  "esquema": 1,
+  "nota": "IDs estables con el formato pg-NNN (hasta pg-999 y más). Para agregar experimentos, añade objetos a 'experiencias'; la interfaz y el motor de escenas leen todo de este archivo.",
+  "mecanicas": {
+    "saltos": "Saltos y aterrizajes",
+    "precisao": "Precisión",
+    "colisao": "Choques y cámara lenta",
+    "montagem": "Construcción y torres",
+    "reacao": "Reacción en cadena",
+    "campos": "Campos físicos y universo",
+    "ia": "Juegos con IA",
+    "ferramentas": "Herramientas de BeamNG"
+  },
+  "experiencias": [
+    {
+      "id": "pg-001",
+      "nome": "Boliche en el garaje",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 10/10 bolos a 45 km/h (alcanzada 44–45) en 4 ejecuciones, incluso desde la interfaz y desde el ZIP; cancelar a mitad del montaje quitó los 7 ya creados.",
+      "objetivo": "Tumbar los 10 barriles con un solo lanzamiento.",
+      "descricao": "Diez barriles de tránsito en triángulo, como bolos, 22 m delante del auto.",
+      "controla": "La velocidad del lanzamiento y el material de los bolos.",
+      "superar": "Hacer un strike: 10 de 10.",
+      "materiais": [
+        "trafficbarrel"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura (smallgrid)",
+      "passos": [
+        "Detén el auto en un área abierta, mirando hacia donde quieres la pista.",
+        "Toca Montar y mira los fantasmas naranjas de los bolos.",
+        "Confirma el montaje; el auto sale lanzado solo.",
+        "Mira cuántos bolos cayeron y toca Jugar otra vez."
+      ],
+      "comandos": [
+        "Panel: Montar, Lanzar, Jugar otra vez, Terminar",
+        "Motor: core_vehicles.spawnNewVehicle, applyClusterVelocityScaleAdd"
+      ],
+      "resultado": "Entre 6 y 10 bolos tumbados a 45 km/h; más rápido los esparce más.",
+      "variacoes": [
+        "Cambia los barriles por conos.",
+        "Lanza a 30 y a 60 km/h y compara.",
+        "Usa la gravedad lunar."
+      ],
+      "requisitos": [
+        "Espacio libre de 27 m al frente",
+        "10 objetos del límite del mod"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "triangle",
+        "material": "trafficbarrel",
+        "substitutes": [
+          "cones",
+          "barrels",
+          "cardboard_box"
+        ],
+        "count": 10,
+        "spacing": 0.35,
+        "distance": 22,
+        "launch": {
+          "speed": 45
+        },
+        "measure": "knocked",
+        "goal": 10,
+        "duration": 8,
+        "unit": "bolos"
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Velocidad",
+          "opcoes": [
+            30,
+            45,
+            60
+          ],
+          "unidade": "km/h"
+        },
+        {
+          "campo": "material",
+          "nome": "Bolos",
+          "opcoes": [
+            "trafficbarrel",
+            "cones",
+            "barrels"
+          ]
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravedad",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-002",
+      "nome": "Salto lunar",
+      "mecanica": "saltos",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 7 m/s dieron un pico de 13,2 m y 13,8 m (desde el ZIP); la gravedad volvió a -9,81.",
+      "objetivo": "Haz que el auto suba hasta 10 m con gravedad lunar.",
+      "descricao": "La gravedad se vuelve la de la Luna y el auto recibe un salto vertical que tú eliges.",
+      "controla": "La fuerza del salto (5, 6 o 7 m/s).",
+      "superar": "Llegar lo más cerca posible de 10 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Cualquier área plana",
+      "passos": [
+        "Detén el auto.",
+        "Elige 5, 6 o 7 m/s.",
+        "Toca Iniciar intento y mira la gráfica de altura."
+      ],
+      "comandos": [
+        "Misiones → Salto lunar",
+        "Motor: core_environment.setGravity(-1.62), thrusters.applyVelocity"
+      ],
+      "resultado": "Con 7 m/s el auto pasa de 13 m; con 5 m/s queda cerca de 7 m.",
+      "variacoes": [
+        "Intenta adivinar la altura antes de saltar.",
+        "Compara con un camión."
+      ],
+      "requisitos": [
+        "Auto detenido y juego sin pausa"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "missao": "moon"
+    },
+    {
+      "id": "pg-003",
+      "nome": "Freno de precisión",
+      "mecanica": "precisao",
+      "dificuldade": 2,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: frenando a los 36,3 m el auto se detuvo a 38,9 m (1,1 m de la meta). Antes de soltar el freno de mano el auto se trababa a 15,7 m.",
+      "objetivo": "Detener el auto justo a 40 m de la salida.",
+      "descricao": "El auto arranca solo a 50 km/h; el botón de freno lo detiene todo al instante.",
+      "controla": "El momento de frenar.",
+      "superar": "Quedar a menos de 1 m de los 40 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Recta libre de 60 m",
+      "passos": [
+        "Apunta el auto hacia una recta libre.",
+        "Toca Iniciar intento.",
+        "Aprieta Frenar ahora cuando el medidor llegue cerca de 40 m."
+      ],
+      "comandos": [
+        "Misiones → Freno de precisión",
+        "Motor: input.event('parkingbrake'), thrusters.applyVelocity"
+      ],
+      "resultado": "Frenar a los 36 m deja el auto cerca de 39 m.",
+      "variacoes": [
+        "Pruébalo en la Luna.",
+        "Reta a otra persona."
+      ],
+      "requisitos": [
+        "Auto detenido y juego sin pausa"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "missao": "brakes"
+    },
+    {
+      "id": "pg-004",
+      "nome": "Elevador invertido",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: con +3 m/s², soltar a 9,2 m (2,4 s de subida) llevó el pico a 12,3 m, a 0,3 m de la meta. En la 0.4 (+5 m/s²) la subida era demasiado rápida (soltar a 11,4 m daba 17,2 m).",
+      "objetivo": "Tocar los 12 m de altura soltando el elevador en el momento justo.",
+      "descricao": "La gravedad empieza a jalar hacia arriba (+3 m/s²). Al soltar, vuelve la gravedad normal y el auto todavía sube un poco.",
+      "controla": "El momento de soltar.",
+      "superar": "Quedar a menos de 1 m de los 12 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Cualquier área abierta",
+      "passos": [
+        "Detén el auto.",
+        "Toca Iniciar intento.",
+        "Aprieta Soltar el elevador antes de los 12 m."
+      ],
+      "comandos": [
+        "Misiones → Elevador invertido",
+        "Motor: core_environment.setGravity(3)"
+      ],
+      "resultado": "Soltar cerca de 9 m hace que el pico llegue cerca de 12 m.",
+      "variacoes": [
+        "Suelta antes y mira la diferencia."
+      ],
+      "requisitos": [
+        "Mapa que permita cambiar la gravedad"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "missao": "lift"
+    },
+    {
+      "id": "pg-005",
+      "nome": "Slalom de conos",
+      "mecanica": "precisao",
+      "dificuldade": 2,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: montaje de 6 conos y medición funcionando; manejando derecho (prueba automática) tumbó los 6, como se esperaba.",
+      "objetivo": "Pasar en zigzag por la fila de conos sin tumbar ninguno.",
+      "descricao": "Seis conos en línea, cada 7 m. Tú manejas.",
+      "controla": "El volante y la velocidad.",
+      "superar": "Cero conos tumbados.",
+      "materiais": [
+        "cones"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "Maneja en zigzag entre los conos.",
+        "La medición empieza cuando el auto avanza y termina a los 25 s."
+      ],
+      "comandos": [
+        "Prepáralo",
+        "Teclado: flechas/WASD"
+      ],
+      "resultado": "La primera vez es normal tumbar 1 o 2 conos.",
+      "variacoes": [
+        "En el modo Jabón (Poderes).",
+        "Con los conos más juntos."
+      ],
+      "requisitos": [
+        "Espacio libre de 45 m"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "cones",
+        "substitutes": [
+          "trafficbarrel"
+        ],
+        "count": 6,
+        "spacing": 7,
+        "distance": 10,
+        "measure": "knocked",
+        "goal": 0,
+        "lowerIsBetter": true,
+        "duration": 25,
+        "mode": "prepare",
+        "unit": "conos"
+      }
+    },
+    {
+      "id": "pg-006",
+      "nome": "Muro de cajas",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 12 cajas sumaron 235,2 m a 50 km/h.",
+      "objetivo": "Esparcir el muro de cajas de cartón lo más lejos posible.",
+      "descricao": "Doce cajas apiladas en cuatro columnas y tres pisos.",
+      "controla": "La velocidad del lanzamiento.",
+      "superar": "Sumar 40 m de movimiento de las cajas.",
+      "materiais": [
+        "cardboard_box"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "Las cajas se acomodan; el auto sale lanzado.",
+        "Mira cuántos metros se movieron las cajas en total."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "A 50 km/h las cajas suelen sumar decenas de metros.",
+      "variacoes": [
+        "Cámbialas por cajones de madera.",
+        "En cámara lenta (tiempo 25%)."
+      ],
+      "requisitos": [
+        "12 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "grid",
+        "material": "cardboard_box",
+        "substitutes": [
+          "metal_box",
+          "haybale"
+        ],
+        "count": 12,
+        "cols": 4,
+        "distance": 18,
+        "launch": {
+          "speed": 50
+        },
+        "measure": "moved",
+        "goal": 40,
+        "duration": 8
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Velocidad",
+          "opcoes": [
+            30,
+            50,
+            80
+          ],
+          "unidade": "km/h"
+        },
+        {
+          "campo": "time",
+          "nome": "Tiempo",
+          "opcoes": [
+            1,
+            0.25
+          ],
+          "unidade": "×"
+        }
+      ]
+    },
+    {
+      "id": "pg-007",
+      "nome": "Torre de cajas de metal",
+      "mecanica": "montagem",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 3 de 5 cajas a 35 km/h; más rápido tumba más.",
+      "objetivo": "Tumbar la torre entera de 5 cajas de metal.",
+      "descricao": "Una torre de cinco cajas de 1 m apiladas.",
+      "controla": "La velocidad.",
+      "superar": "5 de 5 cajas tumbadas.",
+      "materiais": [
+        "metal_box"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar y espera a que la torre se acomode.",
+        "El auto sale lanzado contra la base."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Chocar despacio tumba la parte de arriba; rápido lo tumba todo.",
+      "variacoes": [
+        "Empieza a 20 km/h y ve subiendo.",
+        "Gravedad lunar: la torre cae despacio."
+      ],
+      "requisitos": [
+        "5 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "stack",
+        "material": "metal_box",
+        "substitutes": [
+          "cardboard_box"
+        ],
+        "count": 5,
+        "distance": 16,
+        "launch": {
+          "speed": 35
+        },
+        "measure": "knocked",
+        "goal": 5,
+        "duration": 8,
+        "unit": "cajas"
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Velocidad",
+          "opcoes": [
+            20,
+            35,
+            60
+          ],
+          "unidade": "km/h"
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravedad",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-008",
+      "nome": "Dominó de autos",
+      "mecanica": "reacao",
+      "dificuldade": 3,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 5 Covet sumaron 11,7 m a 40 km/h (montaje ~7 s, confirmación de escena pesada).",
+      "objetivo": "Empujar una fila de cinco autos con un solo choque.",
+      "descricao": "Cinco autos Ibishu Covet en fila, casi tocándose; tu auto choca contra el último.",
+      "controla": "La velocidad del choque.",
+      "superar": "Sumar 10 m de movimiento de los autos (medido: 11,7 m a 40 km/h).",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar (escena pesada: confirma).",
+        "Espera a que aparezcan los autos (unos 7 s).",
+        "Tu auto sale lanzado y la energía pasa de auto en auto."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "El choque recorre la fila y el primer auto se mueve menos que el último.",
+      "variacoes": [
+        "Más rápido.",
+        "En cámara lenta."
+      ],
+      "requisitos": [
+        "5 autos (pesado)",
+        "Unos 7 s de montaje"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "covet",
+        "substitutes": [
+          "pessima",
+          "autobello"
+        ],
+        "count": 5,
+        "spacing": 0.8,
+        "distance": 14,
+        "launch": {
+          "speed": 40
+        },
+        "measure": "moved",
+        "goal": 10,
+        "duration": 10
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Velocidad",
+          "opcoes": [
+            25,
+            40,
+            70
+          ],
+          "unidade": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "pg-009",
+      "nome": "Choque en cadena en cámara lenta",
+      "mecanica": "colisao",
+      "dificuldade": 2,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 18,8 m sumados con el tiempo a 25%; el tiempo volvió a 1× al final.",
+      "objetivo": "Ver cada abolladura pasando al 25% de la velocidad.",
+      "descricao": "Cuatro sedanes en fila y el tiempo de la simulación al 25%.",
+      "controla": "La velocidad y el tiempo.",
+      "superar": "Sumar 15 m de movimiento.",
+      "materiais": [
+        "pessima"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El tiempo se vuelve lento al lanzar.",
+        "Observa; al final el tiempo vuelve a la normalidad."
+      ],
+      "comandos": [
+        "Ejecutar",
+        "Teclado: Alt+↓ también activa la cámara lenta"
+      ],
+      "resultado": "Los autos se abollan uno tras otro, despacio.",
+      "variacoes": [
+        "Tiempo al 10%.",
+        "Más velocidad."
+      ],
+      "requisitos": [
+        "4 autos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "pessima",
+        "substitutes": [
+          "covet",
+          "midsize"
+        ],
+        "count": 4,
+        "spacing": 1,
+        "distance": 16,
+        "launch": {
+          "speed": 60
+        },
+        "time": 0.25,
+        "measure": "moved",
+        "goal": 15,
+        "duration": 6
+      },
+      "variaveis": [
+        {
+          "campo": "time",
+          "nome": "Tiempo",
+          "opcoes": [
+            0.25,
+            0.1
+          ],
+          "unidade": "×"
+        }
+      ]
+    },
+    {
+      "id": "pg-010",
+      "nome": "Lluvia de barriles",
+      "mecanica": "campos",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 8 de 8 barriles cayeron acostados (después de corregir la inclinación inicial; antes caían todos de pie).",
+      "objetivo": "Apostar cuántos barriles van a caer acostados.",
+      "descricao": "Ocho barriles de metal caen desde 25 m de altura en un círculo al frente.",
+      "controla": "Tu apuesta y la altura.",
+      "superar": "Acertar la apuesta.",
+      "materiais": [
+        "barrels"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Di en voz alta tu apuesta.",
+        "Toca Montar: los barriles aparecen en lo alto y caen.",
+        "Mira cuántos quedaron acostados."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "La mayoría cae acostada; algunos quedan de pie.",
+      "variacoes": [
+        "En la Luna.",
+        "Desde 50 m."
+      ],
+      "requisitos": [
+        "8 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "rain",
+        "material": "barrels",
+        "substitutes": [
+          "trafficbarrel",
+          "cardboard_box"
+        ],
+        "count": 8,
+        "radius": 5,
+        "height": 25,
+        "distance": 15,
+        "seed": 11,
+        "measure": "flipped",
+        "goal": 4,
+        "duration": 6,
+        "unit": "acostados"
+      },
+      "variaveis": [
+        {
+          "campo": "height",
+          "nome": "Altura",
+          "opcoes": [
+            10,
+            25,
+            50
+          ],
+          "unidade": "m"
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravedad",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-011",
+      "nome": "Lluvia de camiones",
+      "mecanica": "campos",
+      "dificuldade": 3,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 1 de 3 camionetas se volcó.",
+      "objetivo": "Ver tres camiones caer del cielo y contar los volcados.",
+      "descricao": "Tres camionetas Gavril aparecen a 20 m de altura.",
+      "controla": "La altura.",
+      "superar": "Adivinar cuántas se vuelcan.",
+      "materiais": [
+        "pickup"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar y confirma la escena pesada.",
+        "Aleja la cámara (tecla C).",
+        "Cuenta las volcadas."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Camionetas abolladas, algunas con las ruedas hacia arriba.",
+      "variacoes": [
+        "Gravedad lunar: caída suave."
+      ],
+      "requisitos": [
+        "3 vehículos",
+        "Unos 4 s de montaje"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "rain",
+        "material": "pickup",
+        "substitutes": [
+          "covet",
+          "van"
+        ],
+        "count": 3,
+        "radius": 6,
+        "height": 20,
+        "distance": 22,
+        "seed": 5,
+        "measure": "flipped",
+        "goal": 1,
+        "duration": 7,
+        "unit": "volcados"
+      }
+    },
+    {
+      "id": "pg-012",
+      "nome": "Tornado de barriles",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: los barriles llegaron a 11,6 m de altura.",
+      "objetivo": "Hacer que el tornado lleve algún barril a 10 m de altura.",
+      "descricao": "Diez barriles esparcidos; fuerzas que giran y empujan hacia arriba simulan un tornado.",
+      "controla": "La fuerza del tornado.",
+      "superar": "10 m de altura máxima.",
+      "materiais": [
+        "trafficbarrel"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El tornado empieza solo y dura 10 s.",
+        "Mira la mayor altura alcanzada."
+      ],
+      "comandos": [
+        "Ejecutar",
+        "Motor: fuerzas aplicadas en cada cuadro"
+      ],
+      "resultado": "Barriles girando y subiendo en espiral.",
+      "variacoes": [
+        "Fuerza 1,5×.",
+        "En la Luna."
+      ],
+      "requisitos": [
+        "10 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "scatter",
+        "material": "trafficbarrel",
+        "substitutes": [
+          "cones",
+          "cardboard_box"
+        ],
+        "count": 10,
+        "radius": 7,
+        "distance": 18,
+        "seed": 3,
+        "effect": "tornado",
+        "measure": "objectPeak",
+        "goal": 10,
+        "duration": 10
+      },
+      "variaveis": [
+        {
+          "campo": "effectPower",
+          "nome": "Fuerza",
+          "opcoes": [
+            0.7,
+            1,
+            1.5
+          ],
+          "unidade": "×"
+        }
+      ]
+    },
+    {
+      "id": "pg-013",
+      "nome": "Tornado de autos",
+      "mecanica": "campos",
+      "dificuldade": 3,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: los autos llegaron a 28,6 m de altura.",
+      "objetivo": "Levantar autos de verdad con el tornado.",
+      "descricao": "Cuatro autos pequeños en medio de un tornado más fuerte.",
+      "controla": "La fuerza.",
+      "superar": "6 m de altura.",
+      "materiais": [
+        "autobello"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar y confirma.",
+        "Aleja la cámara.",
+        "Mira los autos girando."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Autos arrastrados en círculo y levantados.",
+      "variacoes": [
+        "Fuerza 1,5×."
+      ],
+      "requisitos": [
+        "4 autos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "scatter",
+        "material": "autobello",
+        "substitutes": [
+          "covet",
+          "wigeon"
+        ],
+        "count": 4,
+        "radius": 9,
+        "distance": 22,
+        "seed": 9,
+        "effect": "tornado",
+        "effectPower": 1.4,
+        "measure": "objectPeak",
+        "goal": 6,
+        "duration": 10
+      }
+    },
+    {
+      "id": "pg-014",
+      "nome": "Vórtice de cajas",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 12 de 12 cajas terminaron en el centro.",
+      "objetivo": "Juntar 8 cajas en el centro con un campo de atracción.",
+      "descricao": "Doce cajas esparcidas en un radio de 14 m son jaladas hacia un punto.",
+      "controla": "La fuerza del campo.",
+      "superar": "8 cajas a menos de 6 m del centro.",
+      "materiais": [
+        "cardboard_box"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El vórtice se enciende solo.",
+        "Cuenta las cajas en el centro."
+      ],
+      "comandos": [
+        "Ejecutar",
+        "Motor: obj:setPlanets (el mismo recurso del campo de fuerza del juego)"
+      ],
+      "resultado": "Las cajas se deslizan y vuelan hacia el centro.",
+      "variacoes": [
+        "Fuerza 2×."
+      ],
+      "requisitos": [
+        "12 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "scatter",
+        "material": "cardboard_box",
+        "substitutes": [
+          "trafficbarrel"
+        ],
+        "count": 12,
+        "radius": 14,
+        "distance": 20,
+        "seed": 21,
+        "effect": "vortex",
+        "measure": "gathered",
+        "goal": 8,
+        "duration": 10,
+        "unit": "cajas"
+      },
+      "variaveis": [
+        {
+          "campo": "effectPower",
+          "nome": "Fuerza",
+          "opcoes": [
+            0.5,
+            1,
+            2
+          ],
+          "unidade": "×"
+        }
+      ]
+    },
+    {
+      "id": "pg-015",
+      "nome": "Campo de repulsión",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: las llantas sumaron 519,5 m de alejamiento.",
+      "objetivo": "Empujar un anillo de llantas lejos del centro.",
+      "descricao": "Diez pilas de llantas en círculo; un campo invisible las empuja hacia afuera.",
+      "controla": "La fuerza.",
+      "superar": "30 m de movimiento sumado.",
+      "materiais": [
+        "tirestacks"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El campo se enciende solo.",
+        "Mira las llantas huyendo."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Las llantas se alejan en todas direcciones.",
+      "variacoes": [
+        "Fuerza 2×."
+      ],
+      "requisitos": [
+        "10 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "ring",
+        "material": "tirestacks",
+        "substitutes": [
+          "trafficbarrel"
+        ],
+        "count": 10,
+        "radius": 6,
+        "distance": 18,
+        "effect": "repel",
+        "measure": "moved",
+        "goal": 30,
+        "duration": 8
+      }
+    },
+    {
+      "id": "pg-016",
+      "nome": "Onda expansiva",
+      "mecanica": "campos",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: los barriles sumaron 500,9 m.",
+      "objetivo": "Esparcir un anillo de barriles con una explosión de aire.",
+      "descricao": "Doce barriles alrededor de un punto al frente; una onda sale de tu auto.",
+      "controla": "La fuerza de la onda.",
+      "superar": "50 m de movimiento sumado.",
+      "materiais": [
+        "barrels"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "La onda se dispara después de 1 s.",
+        "Mira los barriles volando."
+      ],
+      "comandos": [
+        "Ejecutar",
+        "También en Poderes → Onda expansiva"
+      ],
+      "resultado": "Los barriles más cercanos vuelan más.",
+      "variacoes": [
+        "Fuerza 2×.",
+        "En la Luna."
+      ],
+      "requisitos": [
+        "12 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "ring",
+        "material": "barrels",
+        "substitutes": [
+          "trafficbarrel"
+        ],
+        "count": 12,
+        "radius": 5,
+        "distance": 9,
+        "effect": "shockwave",
+        "effectDelay": 1,
+        "measure": "moved",
+        "goal": 50,
+        "duration": 7
+      },
+      "variaveis": [
+        {
+          "campo": "effectPower",
+          "nome": "Fuerza",
+          "opcoes": [
+            0.5,
+            1,
+            2
+          ],
+          "unidade": "×"
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravedad",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-017",
+      "nome": "Autobús en gravedad cero",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: el autobús subió 17,6 m con gravedad cero; gravedad restaurada.",
+      "objetivo": "Hacer que un autobús entero flote 10 m.",
+      "descricao": "Un autobús urbano recibe un empujoncito hacia arriba con la gravedad apagada.",
+      "controla": "Nada: solo observa y adivina.",
+      "superar": "10 m de altura.",
+      "materiais": [
+        "citybus"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "La gravedad baja a cero y el autobús sube despacio.",
+        "Al final la gravedad vuelve."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "El autobús sube sin parar hasta que vuelve la gravedad.",
+      "variacoes": [
+        "Gravedad invertida suave."
+      ],
+      "requisitos": [
+        "1 autobús"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "citybus",
+        "substitutes": [
+          "van"
+        ],
+        "count": 1,
+        "distance": 20,
+        "gravity": 0,
+        "effect": "catapult",
+        "launch": {
+          "speed": 0,
+          "up": 3,
+          "target": "objects"
+        },
+        "measure": "objectPeak",
+        "goal": 10,
+        "duration": 6
+      }
+    },
+    {
+      "id": "pg-018",
+      "nome": "Catapulta de barriles",
+      "mecanica": "saltos",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: los barriles sumaron 271,6 m.",
+      "objetivo": "Lanzar cinco barriles lo más lejos posible.",
+      "descricao": "Barriles en fila reciben un impulso hacia adelante y hacia arriba, como en una catapulta.",
+      "controla": "El ángulo (fuerza hacia arriba).",
+      "superar": "150 m sumados.",
+      "materiais": [
+        "barrels"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "Los barriles salen lanzados.",
+        "Compara la distancia."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Más fuerza hacia arriba = vuelo más alto, pero no siempre más lejos.",
+      "variacoes": [
+        "Fuerza hacia arriba 8, 14 y 20 m/s.",
+        "En la Luna."
+      ],
+      "requisitos": [
+        "5 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "barrels",
+        "substitutes": [
+          "trafficbarrel"
+        ],
+        "count": 5,
+        "spacing": 1.5,
+        "distance": 10,
+        "effect": "catapult",
+        "launch": {
+          "speed": 60,
+          "up": 14,
+          "target": "objects"
+        },
+        "measure": "moved",
+        "goal": 150,
+        "duration": 8
+      },
+      "variaveis": [
+        {
+          "campo": "launch.up",
+          "nome": "Hacia arriba",
+          "opcoes": [
+            8,
+            14,
+            20
+          ],
+          "unidade": "m/s"
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravedad",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-019",
+      "nome": "Rampa a hipervelocidad",
+      "mecanica": "saltos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: pico de 2,4 m a 100 km/h (rampa baja, 7°).",
+      "objetivo": "Pasar de 2,5 m de altura saliendo de una rampa de metal.",
+      "descricao": "Una rampa de 10 m al frente; el auto sale lanzado directo hacia ella.",
+      "controla": "La velocidad.",
+      "superar": "2,5 m (la rampa es baja: 1,25 m en 10 m).",
+      "materiais": [
+        "metal_ramp"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Alinea el auto y toca Montar.",
+        "El auto sale lanzado.",
+        "Mira la altura máxima."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Medido: 2,4 m de pico a 100 km/h. La rampa tiene solo 7°, así que más velocidad da más distancia que altura.",
+      "variacoes": [
+        "100, 160 y 250 km/h.",
+        "En la Luna (siguiente tarjeta)."
+      ],
+      "requisitos": [
+        "Espacio de 80 m"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "metal_ramp",
+        "substitutes": [
+          "flipramp"
+        ],
+        "count": 1,
+        "distance": 25,
+        "launch": {
+          "speed": 100
+        },
+        "measure": "peak",
+        "goal": 2.5,
+        "duration": 7
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Velocidad",
+          "opcoes": [
+            100,
+            160,
+            250
+          ],
+          "unidade": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "pg-020",
+      "nome": "Rampa lunar",
+      "mecanica": "saltos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: pico de 7,6 m a 80 km/h con gravedad lunar.",
+      "objetivo": "Pasar de 7 m de altura con la misma rampa, pero en la Luna.",
+      "descricao": "Igual que la rampa, pero con la gravedad de la Luna durante el salto.",
+      "controla": "La velocidad.",
+      "superar": "7 m (medido: 7,6 m a 80 km/h — tres veces la rampa en la Tierra).",
+      "materiais": [
+        "metal_ramp"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "La gravedad se vuelve la de la Luna en el lanzamiento.",
+        "Compara con la rampa normal."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "En la Luna el mismo salto llega mucho más alto y tarda en caer.",
+      "variacoes": [
+        "Gravedad cero (¡cuidado!)."
+      ],
+      "requisitos": [
+        "Espacio de 80 m"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "metal_ramp",
+        "substitutes": [
+          "flipramp"
+        ],
+        "count": 1,
+        "distance": 25,
+        "launch": {
+          "speed": 80
+        },
+        "gravity": -1.62,
+        "measure": "peak",
+        "goal": 7,
+        "duration": 10
+      }
+    },
+    {
+      "id": "pg-021",
+      "nome": "Trampolín gigante",
+      "mecanica": "saltos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: pico de 5,1 m y aterrizaje sobre el trampolín.",
+      "objetivo": "Saltar 5 m y caer en un trampolín sin abollar el auto.",
+      "descricao": "Un trampolín de 12 m; el auto salta y cae sobre él.",
+      "controla": "La fuerza del salto.",
+      "superar": "5 m de pico y aterrizaje sin daños.",
+      "materiais": [
+        "trampoline"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El auto sale lanzado sobre el trampolín.",
+        "Mira la altura del rebote."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Medido: pico de 5,1 m (el propio salto). La lona se hunde, amortigua la caída y devuelve un rebote más pequeño.",
+      "variacoes": [
+        "En la Luna."
+      ],
+      "requisitos": [
+        "Espacio de 40 m"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "trampoline",
+        "count": 1,
+        "distance": 6,
+        "launch": {
+          "speed": 25,
+          "up": 10
+        },
+        "measure": "peak",
+        "goal": 5,
+        "duration": 8
+      }
+    },
+    {
+      "id": "pg-022",
+      "nome": "Auto cohete",
+      "mecanica": "campos",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 254 km/h (después de la corrección; antes el freno de mano limitaba a 73 km/h).",
+      "objetivo": "Llegar a 150 km/h solo con el cohete.",
+      "descricao": "Un empuje continuo de 25 m/s² durante 3 s.",
+      "controla": "La fuerza del cohete.",
+      "superar": "150 km/h.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Recta libre de 200 m",
+      "passos": [
+        "Apunta hacia una recta larga.",
+        "Toca Montar (no se crea nada).",
+        "El cohete se enciende solo."
+      ],
+      "comandos": [
+        "Ejecutar",
+        "También en Poderes → Cohete"
+      ],
+      "resultado": "3 s de cohete llevan a más de 200 km/h.",
+      "variacoes": [
+        "Fuerza 0,5×."
+      ],
+      "requisitos": [
+        "Recta libre"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "effect": "rocket",
+        "measure": "speed",
+        "goal": 150,
+        "duration": 6,
+        "unit": "km/h"
+      },
+      "variaveis": [
+        {
+          "campo": "effectPower",
+          "nome": "Fuerza",
+          "opcoes": [
+            0.5,
+            1
+          ],
+          "unidade": "×"
+        }
+      ]
+    },
+    {
+      "id": "pg-023",
+      "nome": "Vuelo de superhéroe",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: el auto flotó y subió 37,6 m.",
+      "objetivo": "Flotar en el aire y subir 20 m.",
+      "descricao": "El auto anula su propia gravedad durante 12 s y recibe un impulso hacia arriba.",
+      "controla": "Los empujones de Poderes durante el vuelo.",
+      "superar": "20 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Área abierta",
+      "passos": [
+        "Toca Montar.",
+        "El auto despega y flota.",
+        "Usa los empujones para maniobrar."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "El auto sube despacio y se queda flotando.",
+      "variacoes": [
+        "Sin impulso: solo flota."
+      ],
+      "requisitos": [
+        "Área abierta"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "effect": "hover",
+        "launch": {
+          "speed": 0,
+          "up": 3
+        },
+        "measure": "peak",
+        "goal": 20,
+        "duration": 12
+      }
+    },
+    {
+      "id": "pg-024",
+      "nome": "Meteorito automotriz",
+      "mecanica": "campos",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: pico de 8,0 m (teoría: 20²/(2·25) = 8 m).",
+      "objetivo": "Adivinar la altura de un salto con gravedad extrema.",
+      "descricao": "Salto de 20 m/s con gravedad de -25 m/s²: sube poco y se desploma.",
+      "controla": "Tu apuesta.",
+      "superar": "Acertar cerca de 8 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Área abierta",
+      "passos": [
+        "Adivina la altura.",
+        "Toca Montar.",
+        "Compara: h = v²/(2g) = 8 m."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Alrededor de 8 m y una caída violenta.",
+      "variacoes": [
+        "Gravedad terrestre: más de 20 m."
+      ],
+      "requisitos": [
+        "Área abierta"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "gravity": -25,
+        "launch": {
+          "speed": 0,
+          "up": 20
+        },
+        "measure": "peak",
+        "goal": 8,
+        "duration": 5
+      }
+    },
+    {
+      "id": "pg-025",
+      "nome": "Frenada en jabón",
+      "mecanica": "precisao",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: derrapó 86,2 m con fricción al 15%; fricción restaurada.",
+      "objetivo": "Ver cuánto derrapa el auto con el piso resbaloso.",
+      "descricao": "Fricción del piso al 15% de lo normal; el auto frena a fondo después de 0,5 s.",
+      "controla": "La velocidad.",
+      "superar": "Derrapar más de 40 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Recta libre",
+      "passos": [
+        "Toca Montar.",
+        "Lanzamiento a 50 km/h y freno total.",
+        "Al final la fricción vuelve a la normalidad."
+      ],
+      "comandos": [
+        "Ejecutar",
+        "Poderes → Jabón"
+      ],
+      "resultado": "Derrape varias veces mayor que en piso normal (medido: 41 m contra 13 m a 40 km/h).",
+      "variacoes": [
+        "Compara con Superadherencia."
+      ],
+      "requisitos": [
+        "Recta de 80 m"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "friction": 0.15,
+        "launch": {
+          "speed": 50
+        },
+        "effect": "brake",
+        "effectDelay": 0.5,
+        "measure": "distance",
+        "goal": 40,
+        "duration": 8
+      }
+    },
+    {
+      "id": "pg-026",
+      "nome": "Superadherencia",
+      "mecanica": "precisao",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: se detuvo en 3,4 m con fricción 2,5×.",
+      "objetivo": "Detenerse en menos de 12 m con llantas pegajosas.",
+      "descricao": "Fricción del piso 2,5×; la misma frenada del experimento del jabón.",
+      "controla": "La velocidad.",
+      "superar": "Menos de 12 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Recta libre",
+      "passos": [
+        "Toca Montar.",
+        "Compara con el jabón."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Parada corta y brusca.",
+      "variacoes": [
+        "En la Luna: la adherencia ayuda menos."
+      ],
+      "requisitos": [
+        "Recta de 40 m"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "friction": 2.5,
+        "launch": {
+          "speed": 50
+        },
+        "effect": "brake",
+        "effectDelay": 0.5,
+        "measure": "distance",
+        "goal": 12,
+        "lowerIsBetter": true,
+        "duration": 6
+      }
+    },
+    {
+      "id": "pg-027",
+      "nome": "Frenada en la Luna",
+      "mecanica": "precisao",
+      "dificuldade": 2,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: derrapó 90,3 m con gravedad lunar.",
+      "objetivo": "Descubrir por qué es difícil frenar con poca gravedad.",
+      "descricao": "La misma frenada, pero con gravedad lunar: la llanta aprieta menos el piso.",
+      "controla": "La velocidad.",
+      "superar": "Adivina: ¿más o menos de 30 m?",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Recta libre",
+      "passos": [
+        "Apuesta.",
+        "Toca Montar.",
+        "Compara con la Tierra."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "En la Luna el auto resbala mucho más.",
+      "variacoes": [
+        "Gravedad extrema (-25)."
+      ],
+      "requisitos": [
+        "Recta de 80 m"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "gravity": -1.62,
+        "launch": {
+          "speed": 50
+        },
+        "effect": "brake",
+        "effectDelay": 0.5,
+        "measure": "distance",
+        "goal": 30,
+        "duration": 10
+      },
+      "variaveis": [
+        {
+          "campo": "gravity",
+          "nome": "Gravedad",
+          "opcoes": [
+            -1.62,
+            -9.81,
+            -25
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-028",
+      "nome": "Escapa del perseguidor",
+      "mecanica": "ia",
+      "dificuldade": 3,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: la IA persiguió sin carreteras y alcanzó en 2,9 s al auto que iba derecho hacia ella (prueba automática).",
+      "objetivo": "Escapar de un auto de la IA durante 30 s sin que te alcance.",
+      "descricao": "Un Covet controlado por la IA aparece al frente y te persigue.",
+      "controla": "Tu auto.",
+      "superar": "30 s sin dejar que te toque (3 m).",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura (funciona sin carreteras)",
+      "passos": [
+        "Toca Montar.",
+        "Acelera para que empiece a contar.",
+        "¡Escapa! Termina si llega a 3 m."
+      ],
+      "comandos": [
+        "Prepáralo",
+        "IA: ai.setMode('chase')"
+      ],
+      "resultado": "La IA toma atajos; los zigzags ayudan.",
+      "variacoes": [
+        "Dos perseguidores (Arena)."
+      ],
+      "requisitos": [
+        "1 auto"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "covet",
+        "substitutes": [
+          "pessima"
+        ],
+        "count": 1,
+        "distance": 40,
+        "yaw": 3.1416,
+        "ai": {
+          "mode": "chase"
+        },
+        "measure": "survive",
+        "goal": 30,
+        "duration": 30,
+        "mode": "prepare"
+      }
+    },
+    {
+      "id": "pg-029",
+      "nome": "Atrapa al fugitivo",
+      "mecanica": "ia",
+      "dificuldade": 3,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: la IA huyó durante 40 s sin ser alcanzada a 35 km/h (prueba automática).",
+      "objetivo": "Alcanzar a un auto que huye de ti.",
+      "descricao": "Un Covet de la IA huye; tócalo (3 m) lo más rápido posible.",
+      "controla": "Tu auto.",
+      "superar": "Menos de 20 s.",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "Acelera y persíguelo."
+      ],
+      "comandos": [
+        "Prepáralo",
+        "IA: ai.setMode('flee')"
+      ],
+      "resultado": "Huye en línea recta; córtale camino por dentro de las curvas.",
+      "variacoes": [
+        "Usa Hiperaceleración (Poderes)."
+      ],
+      "requisitos": [
+        "1 auto"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "covet",
+        "substitutes": [
+          "pessima"
+        ],
+        "count": 1,
+        "distance": 15,
+        "ai": {
+          "mode": "flee"
+        },
+        "measure": "survive",
+        "goal": 20,
+        "lowerIsBetter": true,
+        "duration": 40,
+        "mode": "prepare",
+        "unit": "s"
+      }
+    },
+    {
+      "id": "pg-030",
+      "nome": "Arena de perseguidores",
+      "mecanica": "ia",
+      "dificuldade": 4,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 4 perseguidores alcanzaron en 1,3 s al auto que iba derecho.",
+      "objetivo": "Sobrevivir 20 s con cuatro autos de la IA detrás de ti.",
+      "descricao": "Cuatro autos en círculo al frente; todos te persiguen.",
+      "controla": "Tu auto.",
+      "superar": "20 s.",
+      "materiais": [
+        "autobello"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar y confirma.",
+        "Acelera: los perseguidores arrancan.",
+        "¡Esquiva!"
+      ],
+      "comandos": [
+        "Prepáralo"
+      ],
+      "resultado": "Chocan entre ellos tratando de atraparte.",
+      "variacoes": [
+        "Usa Repulsión (Poderes)."
+      ],
+      "requisitos": [
+        "4 autos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "ring",
+        "material": "autobello",
+        "substitutes": [
+          "covet",
+          "wigeon"
+        ],
+        "count": 4,
+        "radius": 18,
+        "distance": 30,
+        "ai": {
+          "mode": "chase"
+        },
+        "measure": "survive",
+        "goal": 20,
+        "duration": 30,
+        "mode": "prepare"
+      }
+    },
+    {
+      "id": "pg-031",
+      "nome": "Caravana",
+      "mecanica": "ia",
+      "dificuldade": 2,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 3 autos siguieron; el niño simulado solo dio un empujón (21,9 m).",
+      "objetivo": "Guiar a tres autos que te siguen durante 300 m.",
+      "descricao": "Tres autos de la IA en modo seguir.",
+      "controla": "El camino.",
+      "superar": "300 m recorridos.",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "Maneja despacio y haz curvas.",
+        "Mira la caravana."
+      ],
+      "comandos": [
+        "Prepáralo",
+        "IA: ai.setMode('follow')"
+      ],
+      "resultado": "Siguen tu rastro.",
+      "variacoes": [
+        "Haz un ocho."
+      ],
+      "requisitos": [
+        "3 autos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "covet",
+        "substitutes": [
+          "pessima"
+        ],
+        "count": 3,
+        "spacing": 6,
+        "distance": 12,
+        "ai": {
+          "mode": "follow"
+        },
+        "measure": "distance",
+        "goal": 300,
+        "duration": 45,
+        "mode": "prepare"
+      }
+    },
+    {
+      "id": "pg-032",
+      "nome": "Batalla de autitos",
+      "mecanica": "ia",
+      "dificuldade": 3,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 6 Autobellos persiguieron; 0 volcados en ese intento.",
+      "objetivo": "Hacer que dos autitos de la IA se vuelquen.",
+      "descricao": "Seis Autobellos te persiguen y chocan entre ellos.",
+      "controla": "Tu auto.",
+      "superar": "2 volcados.",
+      "materiais": [
+        "autobello"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar y confirma.",
+        "Pasa por en medio de ellos.",
+        "Cuenta los volcados al final."
+      ],
+      "comandos": [
+        "Prepáralo"
+      ],
+      "resultado": "Choques en grupo; a veces uno se vuelca.",
+      "variacoes": [
+        "Enciende Repulsión."
+      ],
+      "requisitos": [
+        "6 autos (pesado)"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "ring",
+        "material": "autobello",
+        "substitutes": [
+          "wigeon",
+          "covet"
+        ],
+        "count": 6,
+        "radius": 14,
+        "distance": 26,
+        "ai": {
+          "mode": "chase"
+        },
+        "measure": "flipped",
+        "goal": 2,
+        "duration": 40,
+        "mode": "prepare",
+        "unit": "volcados"
+      }
+    },
+    {
+      "id": "pg-033",
+      "nome": "Prueba de resistencia",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: el Covet fue empujado 23 m a 60 km/h.",
+      "objetivo": "Empujar 15 m un auto detenido con un choque.",
+      "descricao": "Un Covet detenido al frente; tú chocas contra él.",
+      "controla": "La velocidad (y el auto que usas).",
+      "superar": "15 m.",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "Lanzamiento a 60 km/h.",
+        "Cambia de auto y repite para comparar."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Los autos pesados empujan más lejos.",
+      "variacoes": [
+        "Usa un camión como tu auto."
+      ],
+      "requisitos": [
+        "1 auto"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "covet",
+        "substitutes": [
+          "pessima"
+        ],
+        "count": 1,
+        "distance": 18,
+        "launch": {
+          "speed": 60
+        },
+        "measure": "moved",
+        "goal": 15,
+        "duration": 8
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Velocidad",
+          "opcoes": [
+            30,
+            60,
+            90
+          ],
+          "unidade": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "pg-034",
+      "nome": "Pared de llantas",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: las llantas sumaron 98,1 m a 50 km/h.",
+      "objetivo": "Atravesar una pared de pilas de llantas.",
+      "descricao": "Ocho pilas de llantas en cuatro columnas y dos pisos.",
+      "controla": "La velocidad.",
+      "superar": "25 m sumados.",
+      "materiais": [
+        "tirestacks"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El auto sale lanzado.",
+        "Compara con el muro de cajas."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Las llantas amortiguan: el auto pierde velocidad rápido.",
+      "variacoes": [
+        "Más velocidad."
+      ],
+      "requisitos": [
+        "8 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "grid",
+        "material": "tirestacks",
+        "substitutes": [
+          "haybale"
+        ],
+        "count": 8,
+        "cols": 4,
+        "distance": 18,
+        "launch": {
+          "speed": 50
+        },
+        "measure": "moved",
+        "goal": 25,
+        "duration": 8
+      }
+    },
+    {
+      "id": "pg-035",
+      "nome": "Rompebarreras",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 2 de 5 barreras a 55 km/h.",
+      "objetivo": "Tumbar todas las barreras de plástico de una fila.",
+      "descricao": "Cinco barreras de plástico una al lado de otra.",
+      "controla": "La velocidad.",
+      "superar": "3 tumbadas (medido: 2 a 55 km/h).",
+      "materiais": [
+        "barrier_plastic"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El auto sale lanzado al centro de la fila."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Las del centro vuelan; las de las puntas a veces se quedan.",
+      "variacoes": [
+        "Más despacio: ¿cuántas caen?"
+      ],
+      "requisitos": [
+        "5 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "grid",
+        "material": "barrier_plastic",
+        "substitutes": [
+          "barrier",
+          "crowdbarrier"
+        ],
+        "count": 5,
+        "cols": 5,
+        "distance": 18,
+        "launch": {
+          "speed": 55
+        },
+        "measure": "knocked",
+        "goal": 3,
+        "duration": 7,
+        "unit": "barreras"
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Velocidad",
+          "opcoes": [
+            55,
+            90,
+            130
+          ],
+          "unidade": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "pg-036",
+      "nome": "Caída del piano",
+      "mecanica": "saltos",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: el piano se volcó al caer desde 15 m.",
+      "objetivo": "Apostar si el piano cae de pie o se voltea.",
+      "descricao": "Un piano soltado a 15 m de altura.",
+      "controla": "La altura.",
+      "superar": "Acertar la apuesta.",
+      "materiais": [
+        "piano"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Apuesta.",
+        "Toca Montar.",
+        "Mira cómo cae."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Depende de la altura y de cómo gira.",
+      "variacoes": [
+        "Refrigerador en lugar de piano."
+      ],
+      "requisitos": [
+        "1 objeto"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "rain",
+        "material": "piano",
+        "substitutes": [
+          "fridge"
+        ],
+        "count": 1,
+        "radius": 0,
+        "height": 15,
+        "distance": 12,
+        "seed": 2,
+        "measure": "flipped",
+        "goal": 0,
+        "lowerIsBetter": true,
+        "duration": 5,
+        "unit": "volcados"
+      },
+      "variaveis": [
+        {
+          "campo": "material",
+          "nome": "Objeto",
+          "opcoes": [
+            "piano",
+            "fridge"
+          ]
+        },
+        {
+          "campo": "height",
+          "nome": "Altura",
+          "opcoes": [
+            5,
+            15,
+            40
+          ],
+          "unidade": "m"
+        }
+      ]
+    },
+    {
+      "id": "pg-037",
+      "nome": "Dino volador",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: el dino voló 2,9 m a 70 km/h.",
+      "objetivo": "Hacer que el dinosaurio vuele 3 m de altura con un choque.",
+      "descricao": "Un dinosaurio de juguete gigante al frente.",
+      "controla": "La velocidad.",
+      "superar": "2,5 m de altura del dino (medido: 2,9 m a 70 km/h).",
+      "materiais": [
+        "dino"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El auto sale lanzado.",
+        "Mira la altura del vuelo del dino."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Los choques rápidos lanzan al dino por los aires.",
+      "variacoes": [
+        "40, 70, 100 km/h."
+      ],
+      "requisitos": [
+        "1 objeto"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "dino",
+        "substitutes": [
+          "christmas_tree"
+        ],
+        "count": 1,
+        "distance": 18,
+        "launch": {
+          "speed": 70
+        },
+        "measure": "objectPeak",
+        "goal": 2.5,
+        "duration": 7
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Velocidad",
+          "opcoes": [
+            40,
+            70,
+            100
+          ],
+          "unidade": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "pg-038",
+      "nome": "Dominó de refrigeradores",
+      "mecanica": "reacao",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 5 de 8 refrigeradores cayeron en cadena a 15 km/h.",
+      "objetivo": "Un choque suave tumba la fila entera de 8 refrigeradores.",
+      "descricao": "Refrigeradores altos y delgados en fila, como fichas de dominó.",
+      "controla": "La velocidad (¡despacio!).",
+      "superar": "5 tumbados (medido: 5 de 8 a 15 km/h); intenta con la fila completa.",
+      "materiais": [
+        "fridge"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El auto toca despacio el primero.",
+        "Mira la reacción en cadena."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Uno cae sobre el otro hasta el final de la fila.",
+      "variacoes": [
+        "Más espacio entre ellos.",
+        "En la Luna: dominó en cámara lenta natural."
+      ],
+      "requisitos": [
+        "8 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "fridge",
+        "substitutes": [
+          "porta_potty",
+          "trashbin"
+        ],
+        "count": 8,
+        "spacing": 0.55,
+        "distance": 12,
+        "launch": {
+          "speed": 15
+        },
+        "measure": "knocked",
+        "goal": 5,
+        "duration": 10,
+        "unit": "refrigeradores"
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Velocidad",
+          "opcoes": [
+            10,
+            15,
+            25
+          ],
+          "unidade": "km/h"
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravedad",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-039",
+      "nome": "Pelotas en cadena",
+      "mecanica": "reacao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: las pelotas sumaron 133,8 m.",
+      "objetivo": "Hacer que las pelotas gigantes rueden 40 m sumados.",
+      "descricao": "Cuatro pelotas gigantes en fila; el choque pasa de una a otra.",
+      "controla": "La velocidad.",
+      "superar": "40 m sumados.",
+      "materiais": [
+        "ball"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El auto choca contra la primera pelota."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Las pelotas ruedan lejos, casi sin perder energía.",
+      "variacoes": [
+        "Más rápido."
+      ],
+      "requisitos": [
+        "4 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "ball",
+        "count": 4,
+        "spacing": 0.4,
+        "distance": 14,
+        "launch": {
+          "speed": 35
+        },
+        "measure": "moved",
+        "goal": 40,
+        "duration": 10
+      }
+    },
+    {
+      "id": "pg-040",
+      "nome": "Torre de llantas gigantes",
+      "mecanica": "montagem",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 2 de 5 llantas a 40 km/h.",
+      "objetivo": "Tumbar una torre de 5 llantas de tractor.",
+      "descricao": "Llantas enormes acostadas, una sobre otra.",
+      "controla": "La velocidad.",
+      "superar": "3 llantas (medido: 2 a 40 km/h).",
+      "materiais": [
+        "large_tire"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar y espera a que se acomode.",
+        "El auto sale lanzado."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "La torre se resbala y se desparrama.",
+      "variacoes": [
+        "Gravedad lunar."
+      ],
+      "requisitos": [
+        "5 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "stack",
+        "material": "large_tire",
+        "substitutes": [
+          "tirestacks"
+        ],
+        "count": 5,
+        "distance": 16,
+        "launch": {
+          "speed": 40
+        },
+        "measure": "knocked",
+        "goal": 3,
+        "duration": 8,
+        "unit": "llantas"
+      }
+    },
+    {
+      "id": "pg-041",
+      "nome": "Lluvia congelada",
+      "mecanica": "campos",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 6 cajas congeladas en el aire; movimiento total 0,9 m.",
+      "objetivo": "Congelar cajas que caen en pleno aire.",
+      "descricao": "Las cajas caen y se congelan una por una con el congelamiento individual de vehículos.",
+      "controla": "Nada: solo observa y toma una foto (Ctrl+Alt+P).",
+      "superar": "Que ninguna caja se mueva después de congelarla.",
+      "materiais": [
+        "cardboard_box"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "Las cajas aparecen en lo alto y se congelan.",
+        "Usa el modo foto para sacar una imagen."
+      ],
+      "comandos": [
+        "Ejecutar",
+        "Motor: core_vehicleBridge setFreeze"
+      ],
+      "resultado": "Cajas quietas en el aire hasta el final.",
+      "variacoes": [
+        "Barriles en lugar de cajas."
+      ],
+      "requisitos": [
+        "6 objetos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "rain",
+        "material": "cardboard_box",
+        "substitutes": [
+          "barrels"
+        ],
+        "count": 6,
+        "radius": 4,
+        "height": 8,
+        "distance": 14,
+        "seed": 4,
+        "effect": "freeze",
+        "measure": "moved",
+        "goal": 1,
+        "lowerIsBetter": true,
+        "duration": 5
+      }
+    },
+    {
+      "id": "pg-042",
+      "nome": "Cámara lenta extrema",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 125,8 m en 5 s de simulación al 5% (94 s de reloj).",
+      "objetivo": "Adivinar cuánto avanza un auto a 100 km/h en 5 s de simulación.",
+      "descricao": "Tiempo al 5%: 5 s de simulación se vuelven 100 s de reloj.",
+      "controla": "Tu apuesta.",
+      "superar": "Apuesta cerca de 125 m (medido: 125,8 m).",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Recta libre de 200 m",
+      "passos": [
+        "Apuesta.",
+        "Toca Montar.",
+        "Espera (¡es lento!) o toca Terminar."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Unos 130 m: lo que cuenta es el reloj de la simulación.",
+      "variacoes": [
+        "Tiempo 25%."
+      ],
+      "requisitos": [
+        "Recta libre"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "time": 0.05,
+        "launch": {
+          "speed": 100
+        },
+        "measure": "distance",
+        "goal": 120,
+        "duration": 5
+      }
+    },
+    {
+      "id": "pg-043",
+      "nome": "Gravedad invertida",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: pico de 10 m (teoría ≈ 9 m).",
+      "objetivo": "Subir 9 m con la gravedad jalando hacia arriba durante 3 s.",
+      "descricao": "Gravedad +2 m/s² durante 3 s; después vuelve.",
+      "controla": "Tu apuesta.",
+      "superar": "9 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Área abierta",
+      "passos": [
+        "Toca Montar.",
+        "El auto cae hacia arriba.",
+        "La gravedad vuelve y el auto baja."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Alrededor de 9 m (½·2·3²).",
+      "variacoes": [
+        "Elevador invertido (misión)."
+      ],
+      "requisitos": [
+        "Mapa que permita cambiar la gravedad"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "gravity": 2,
+        "measure": "peak",
+        "goal": 9,
+        "duration": 3
+      }
+    },
+    {
+      "id": "pg-044",
+      "nome": "Imán de autos",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: los 3 autos se pegaron al tuyo (distancia 0 m); campo apagado al final.",
+      "objetivo": "Atraer tres autos hacia ti con el campo de fuerza.",
+      "descricao": "Tres autos en fila; se enciende el campo de fuerza del juego (modo atracción).",
+      "controla": "Puedes manejar para arrastrarlos.",
+      "superar": "El auto más cercano a menos de 4 m.",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar.",
+        "El imán se enciende.",
+        "Maneja y mira los autos que vienen detrás."
+      ],
+      "comandos": [
+        "Ejecutar",
+        "Menú radial del juego: Diversión → Fuerzas → Campo de fuerza"
+      ],
+      "resultado": "Los autos se deslizan hasta pegarse a ti.",
+      "variacoes": [
+        "Cambia a Repulsión en Poderes."
+      ],
+      "requisitos": [
+        "3 autos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "covet",
+        "substitutes": [
+          "pessima"
+        ],
+        "count": 3,
+        "spacing": 4,
+        "distance": 16,
+        "effect": "magnet",
+        "measure": "gap",
+        "goal": 4,
+        "lowerIsBetter": true,
+        "duration": 10,
+        "ai": null
+      }
+    },
+    {
+      "id": "pg-045",
+      "nome": "Torre de autos",
+      "mecanica": "montagem",
+      "dificuldade": 4,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: 2 de 3 autos tumbados.",
+      "objetivo": "Apilar tres autos y tumbar la torre.",
+      "descricao": "Tres autos pequeños apilados; tú chocas contra la base.",
+      "controla": "La velocidad.",
+      "superar": "2 autos tumbados (medido: 2 de 3).",
+      "materiais": [
+        "autobello"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar y confirma (los autos aparecen en lo alto).",
+        "Espera a que se asiente.",
+        "El auto sale lanzado."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "La torre se tambalea y se derrumba.",
+      "variacoes": [
+        "En la Luna."
+      ],
+      "requisitos": [
+        "3 autos"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "stack",
+        "material": "autobello",
+        "substitutes": [
+          "wigeon"
+        ],
+        "count": 3,
+        "distance": 18,
+        "launch": {
+          "speed": 45
+        },
+        "measure": "knocked",
+        "goal": 2,
+        "duration": 9,
+        "unit": "autos"
+      }
+    },
+    {
+      "id": "pg-046",
+      "nome": "Auto contra pila de autobuses",
+      "mecanica": "colisao",
+      "dificuldade": 4,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Cuadrícula Pequeña, 28/11/2026: los 3 autobuses sumaron solo 2 m: mucha masa.",
+      "objetivo": "Mover una pirámide de tres autobuses con tu auto.",
+      "descricao": "Dos autobuses en el piso y uno encima.",
+      "controla": "La velocidad.",
+      "superar": "2 m sumados (medido: 2 m a 120 km/h).",
+      "materiais": [
+        "citybus"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Toca Montar y confirma (pesado).",
+        "El auto sale lanzado a 120 km/h."
+      ],
+      "comandos": [
+        "Ejecutar"
+      ],
+      "resultado": "Los autobuses pesan mucho: el auto se abolla más que la pila.",
+      "variacoes": [
+        "Usa un camión."
+      ],
+      "requisitos": [
+        "3 autobuses (pesado)"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "grid",
+        "material": "citybus",
+        "count": 3,
+        "cols": 2,
+        "distance": 20,
+        "launch": {
+          "speed": 120
+        },
+        "measure": "moved",
+        "goal": 2,
+        "duration": 8
+      }
+    },
+    {
+      "id": "pg-047",
+      "nome": "Carrera caótica en el tránsito",
+      "mecanica": "ia",
+      "dificuldade": 3,
+      "duracaoMin": 10,
+      "evidencia": "Guía (Enséñame). La IA Pasear se comprobó en la Cuadrícula Gigante: el auto recorrió más de 90 m por las carreteras.",
+      "objetivo": "Correr en un mapa con carreteras rodeado de autos de la IA.",
+      "descricao": "Usa el tránsito del juego; necesita carreteras.",
+      "controla": "Todo.",
+      "superar": "Llegar a un punto elegido en el mapa (M).",
+      "materiais": [
+        "carros da IA do jogo"
+      ],
+      "mapa": "Cuadrícula Gigante (gridmap_v2) o West Coast",
+      "passos": [
+        "Carga Cuadrícula Gigante en Modo libre.",
+        "En el panel IA, crea 3 autos desde la Caja de juguetes.",
+        "Selecciónalos y elige Pasear (necesita carreteras).",
+        "Abre el mapa (M), marca un destino y corre."
+      ],
+      "comandos": [
+        "Enséñame",
+        "IA → Pasear",
+        "Teclado: M (mapa)"
+      ],
+      "resultado": "Autos circulando mientras tú corres.",
+      "variacoes": [
+        "Tránsito en tu auto: IA → Tu auto maneja."
+      ],
+      "requisitos": [
+        "Mapa con carreteras"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": false
+      }
+    },
+    {
+      "id": "pg-048",
+      "nome": "Teletransporte de regreso",
+      "mecanica": "ferramentas",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "Guía (Enséñame). Guardar punto y Teletransportar se comprobaron en el juego sin errores; atajos leídos de la configuración.",
+      "objetivo": "Guardar un punto y volver a él después de una locura.",
+      "descricao": "Enseña a guardar la posición en el juego y el teletransporte del panel.",
+      "controla": "Todo.",
+      "superar": "Volver al punto en menos de 2 s.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Cualquiera",
+      "passos": [
+        "Poderes → Guardar punto.",
+        "Haz cualquier locura.",
+        "Poderes → Teletransportar.",
+        "En el teclado: Ctrl+Home guarda y Home regresa (atajos del juego)."
+      ],
+      "comandos": [
+        "Enséñame",
+        "Teclado: Ctrl+Home / Home"
+      ],
+      "resultado": "El auto reaparece en el punto guardado.",
+      "variacoes": [
+        "Guarda en lo alto de una rampa."
+      ],
+      "requisitos": [
+        "Ninguno"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": false
+      }
+    },
+    {
+      "id": "pg-049",
+      "nome": "Construye tu catapulta",
+      "mecanica": "ferramentas",
+      "dificuldade": 5,
+      "duracaoMin": 20,
+      "evidencia": "Guía (Enséñame). Crear la rampa y los barriles desde la Caja se comprobó; los pasos en el editor (F11) no los probó el mod.",
+      "objetivo": "Armar una catapulta con una rampa y un bloque en el editor del mundo.",
+      "descricao": "Usa la Caja de juguetes para crear la rampa y el editor (F11) para acomodarla.",
+      "controla": "Todo.",
+      "superar": "Lanzar un barril a más de 20 m.",
+      "materiais": [
+        "metal_ramp",
+        "barrels",
+        "kickplate"
+      ],
+      "mapa": "Cuadrícula, Pequeña, Pura",
+      "passos": [
+        "Caja de juguetes → Rampas → crea la rampa de metal.",
+        "Crea un barril y llévalo arriba con F7 (soltar en la cámara) o con el mouse (el botón del medio arrastra nodos).",
+        "Baja por la rampa con velocidad contra el barril.",
+        "Ajusta la posición en el editor (F11) si quieres precisión."
+      ],
+      "comandos": [
+        "Enséñame",
+        "Teclado: F11 editor, F7 soltar en la cámara, Shift+C cámara libre"
+      ],
+      "resultado": "El barril sale volando por la rampa.",
+      "variacoes": [
+        "Usa el trampolín."
+      ],
+      "requisitos": [
+        "Paciencia y el editor del juego"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": false
+      }
+    },
+    {
+      "id": "pg-050",
+      "nome": "Desarma el auto",
+      "mecanica": "ferramentas",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "Guía (Enséñame). El preset Auto de Papel se comprobó en el juego sin errores.",
+      "objetivo": "Soltar todas las piezas del auto y repararlo otra vez.",
+      "descricao": "Modo Auto de Papel: el juego rompe todos los grupos de ruptura del vehículo.",
+      "controla": "Todo.",
+      "superar": "Andar con el auto desarmado hasta 20 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Cualquiera",
+      "passos": [
+        "Poderes → Auto de Papel.",
+        "Intenta manejar.",
+        "La tecla R (reiniciar) lo repara todo."
+      ],
+      "comandos": [
+        "Enséñame",
+        "Motor: beamstate.breakAllBreakgroups()",
+        "Teclado: R"
+      ],
+      "resultado": "Puertas, cofre y defensas se caen.",
+      "variacoes": [
+        "Hazlo antes de una rampa."
+      ],
+      "requisitos": [
+        "Ninguno"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": false
+      }
+    }
+  ]
+}

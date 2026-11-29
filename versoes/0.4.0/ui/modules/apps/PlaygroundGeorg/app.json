@@ -1,0 +1,13 @@
+{
+  "domElement": "<playground-georg></playground-georg>",
+  "name": "Playground: Física",
+  "types": ["ui.apps.categories.utility"],
+  "description": "Missões de física com placar, poderes e desafios para o modo livre.",
+  "css": {"left":"50px","top":"100px","width":"400px","height":"540px","min-width":"300px","min-height":"300px"},
+  "author": "Playground",
+  "version": "0.4.0",
+  "directive": "playgroundGeorg",
+  "category": "Gameplay",
+  "isAuxiliary": false,
+  "interactive": "required"
+}

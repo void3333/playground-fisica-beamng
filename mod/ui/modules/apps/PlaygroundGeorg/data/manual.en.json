@@ -1,0 +1,216 @@
+{
+  "versao": "1.0.0",
+  "nota": "Shortcuts in braces like {acao} are read live from your BeamNG control settings. If you changed a key, the manual shows the new one.",
+  "artigos": [
+    {
+      "id": "m-reset",
+      "categoria": "Essential controls",
+      "titulo": "Fix and start over",
+      "texto": "Reset the car where it is with {reset_physics}. To go back to the last safe spot, use {recover_vehicle}. All vehicles at once: {reset_all_physics}. Reload the car from scratch: {reload_vehicle}.",
+      "acoes": [
+        "reset_physics",
+        "recover_vehicle",
+        "reset_all_physics",
+        "reload_vehicle"
+      ]
+    },
+    {
+      "id": "m-pause",
+      "categoria": "Essential controls",
+      "titulo": "Pause the physics",
+      "texto": "{pause} freezes the whole simulation. In the panel, Universe → Freeze does the same. Playground experiments count simulation time, so pausing also pauses the scoreboard.",
+      "acoes": [
+        "pause"
+      ]
+    },
+    {
+      "id": "m-slow",
+      "categoria": "Slow motion",
+      "titulo": "The game's slow motion",
+      "texto": "{toggle_slow_motion} turns slow motion on and off. {slower_motion} and {faster_motion} change the speed. In the panel, Universe → Time goes from 1% to 100%, and the Restore Universe button remembers it.",
+      "acoes": [
+        "toggle_slow_motion",
+        "slower_motion",
+        "faster_motion"
+      ]
+    },
+    {
+      "id": "m-gravity",
+      "categoria": "Gravity",
+      "titulo": "Change gravity",
+      "texto": "Use Universe in the panel: Earth -9.81; Moon -1.62; Zero 0; Reverse +9.81 (the car falls up!). The value applies to the whole map. Restore Universe goes back to -9.81 and time 1×. Experiments put gravity back to what it was before, if nobody changed it afterward.",
+      "acoes": []
+    },
+    {
+      "id": "m-cam",
+      "categoria": "Free camera",
+      "titulo": "Free camera and car cameras",
+      "texto": "{switch_camera_next} switches the car camera. {toggleCamera} turns the free camera on and off (fly with WASD and the mouse). {dropPlayerAtCameraNoReset} moves the car to where the camera is — great for placing vehicles. {dropCameraAtPlayer} brings the camera back to the car.",
+      "acoes": [
+        "switch_camera_next",
+        "toggleCamera",
+        "dropPlayerAtCameraNoReset",
+        "dropCameraAtPlayer"
+      ]
+    },
+    {
+      "id": "m-nodes",
+      "categoria": "Physics nodes",
+      "titulo": "Grab and pull nodes with the mouse",
+      "texto": "BeamNG cars are made of nodes connected by beams. Hold {nodegrabberRender} to see the nodes, and drag with {nodegrabberGrab} to pull the car by that point. {nodegrabberStrength} changes the strength. You can lift a wheel, tip over a truck or pull a barrel.",
+      "acoes": [
+        "nodegrabberRender",
+        "nodegrabberGrab",
+        "nodegrabberStrength"
+      ]
+    },
+    {
+      "id": "m-couple",
+      "categoria": "Connecting objects",
+      "titulo": "Hook up trailers and objects",
+      "texto": "Touch the car's hitch to the trailer's hitch and use {couplersToggle} to attach or detach. {couplersLock} and {couplersUnlock} force each state. The Toy box has a Trailers category with the installed models.",
+      "acoes": [
+        "couplersToggle",
+        "couplersLock",
+        "couplersUnlock"
+      ]
+    },
+    {
+      "id": "m-ai",
+      "categoria": "AI control",
+      "titulo": "Cars that drive themselves",
+      "texto": "In the panel, AI: pick the drivers, a target and the behavior. Chase, flee and follow work even on Grid, Small (tested). Wander and traffic need roads. Without roads, the AI turns off and the mod stops the car safely. Give back the wheel turns off the AI and releases the brake and handbrake. The game also has {toggleAITraffic} for its built-in traffic.",
+      "acoes": [
+        "toggleAITraffic"
+      ]
+    },
+    {
+      "id": "m-editor",
+      "categoria": "World editor",
+      "titulo": "Open the world editor",
+      "texto": "{editorToggle} opens the editor. Select an object and use {editorSetTranslateMode} (move), {editorSetRotateMode} (rotate) and {editorSetScaleMode} (size). {editorUndo} undoes. Saving the map changes the level's files — to just play, don't save.",
+      "acoes": [
+        "editorToggle",
+        "editorSetTranslateMode",
+        "editorSetRotateMode",
+        "editorSetScaleMode",
+        "editorUndo"
+      ]
+    },
+    {
+      "id": "m-place",
+      "categoria": "Placing vehicles",
+      "titulo": "Put cars where you want",
+      "texto": "The Toy box creates the item 8 m in front of your car. For another spot: fly with the free camera ({toggleCamera}), switch to the object with {switch_next_vehicle} and use {dropPlayerAtCameraNoReset}. Go back to your car with {switch_next_vehicle}.",
+      "acoes": [
+        "toggleCamera",
+        "switch_next_vehicle",
+        "dropPlayerAtCameraNoReset"
+      ]
+    },
+    {
+      "id": "m-build",
+      "categoria": "Building machines",
+      "titulo": "Build a crazy machine",
+      "texto": "Mix Ramps, Machines and objects from the Toy box. Tips: create the ramp first, then the objects. Freeze (Powers → Freeze) anything that needs to stay still. Use slow motion to watch what happens. Experiment pg-049 shows a catapult step by step.",
+      "acoes": []
+    },
+    {
+      "id": "m-objects",
+      "categoria": "Handling objects",
+      "titulo": "Create, duplicate and remove",
+      "texto": "Toy box: tap an item, then Create. In the Created by the mod list, Duplicate makes a copy next to it and Remove deletes only that one. The mod never deletes cars you created from the game menu. Game vehicle menu: {vehicle_selector}; car parts: {parts_selector}.",
+      "acoes": [
+        "vehicle_selector",
+        "parts_selector"
+      ]
+    },
+    {
+      "id": "m-radial",
+      "categoria": "Hidden tools",
+      "titulo": "Fun radial menu",
+      "texto": "{toggleRadialMenuMulti} opens the radial menu. Under Fun Stuff there's explosion, fire, throw, force field and more. The Playground uses the same force field in Powers → Attract/Repel.",
+      "acoes": [
+        "toggleRadialMenuMulti"
+      ]
+    },
+    {
+      "id": "m-photo",
+      "categoria": "Hidden tools",
+      "titulo": "Photo mode",
+      "texto": "{photomode} opens photo mode with the physics stopped. Try it with the Frozen Rain experiment.",
+      "acoes": [
+        "photomode"
+      ]
+    },
+    {
+      "id": "m-replay",
+      "categoria": "Hidden tools",
+      "titulo": "Crash replay",
+      "texto": "{toggleReplayRecording} turns on replay recording. After a crash, open the replay from the Esc menu and watch it in slow motion.",
+      "acoes": [
+        "toggleReplayRecording"
+      ]
+    },
+    {
+      "id": "m-track",
+      "categoria": "Hidden tools",
+      "titulo": "Track builder",
+      "texto": "{toggleTrackBuilder} opens the game's track builder: draw a track with curves and loops in the air.",
+      "acoes": [
+        "toggleTrackBuilder"
+      ]
+    },
+    {
+      "id": "m-map",
+      "categoria": "Hidden tools",
+      "titulo": "Big map and destinations",
+      "texto": "{toggleBigMap} opens the map. Click to mark a destination and follow the route. Handy for races with the AI on maps with roads.",
+      "acoes": [
+        "toggleBigMap"
+      ]
+    },
+    {
+      "id": "m-home",
+      "categoria": "Placing vehicles",
+      "titulo": "Save and go home",
+      "texto": "{saveHome} saves your current position and {loadHome} takes you back to it. The panel has the same feature in Powers → Save point / Teleport.",
+      "acoes": [
+        "saveHome",
+        "loadHome"
+      ]
+    },
+    {
+      "id": "m-console",
+      "categoria": "Hidden tools",
+      "titulo": "Console (for curious grown-ups)",
+      "texto": "{toggleConsoleNG} opens the game console. Nothing in the Playground needs it. The full log is in beamng.log in the user folder.",
+      "acoes": [
+        "toggleConsoleNG"
+      ]
+    },
+    {
+      "id": "m-ui",
+      "categoria": "Essential controls",
+      "titulo": "Hide the interface",
+      "texto": "{toggleUi} hides and shows the whole interface (good for photos). The Playground panel has a minimize button and can be dragged by its title.",
+      "acoes": [
+        "toggleUi"
+      ]
+    },
+    {
+      "id": "m-safety",
+      "categoria": "Safety",
+      "titulo": "Stop everything",
+      "texto": "The red STOP button at the top of the panel ends the experiment, cancels anything scheduled, turns off fields, AI and freezes, and restores the gravity, time and friction the mod still controls. Settings → Clear all also removes the objects the mod created. Your cars are never deleted.",
+      "acoes": []
+    },
+    {
+      "id": "m-speed",
+      "categoria": "Superpowers",
+      "titulo": "Experimental speeds",
+      "texto": "Up to 288 km/h in normal mode. Turn on experimental mode in Settings to ask for 500, 1,000, 2,000 or 5,000 km/h. The panel shows the speed you asked for and the speed reached: in testing, 5,000 km/h reached 4,972 km/h for half a second. Air drag drops it to about 1,500 km/h in 2 s, and the car takes off.",
+      "acoes": []
+    }
+  ]
+}

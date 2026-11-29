@@ -1,0 +1,62 @@
+PLAYGROUND: FÍSICA — mod para BeamNG.drive (testado na 0.40.6)
+Português · English · Español (role para baixo / scroll down / desplázate)
+
+=== PORTUGUÊS ===
+INSTALAR
+  Feche o BeamNG.drive e dê dois cliques em "Instalar Playground.cmd".
+  (Sem instalador: copie playground_georg.zip para
+   %LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods\  — não descompacte.)
+USAR
+  1. Abra o BeamNG.drive e entre no Modo livre (ex.: mapa Grade, Pequena, Pura).
+  2. Esc → Aplicativos de interface → Editar → Adicionar → "Playground: Física".
+  3. Toque em "Jogar agora: Boliche de garagem".
+  Idioma do painel: 🌐 na tela inicial ou em Ajustes (na primeira vez, segue o idioma do jogo).
+ATUALIZAR
+  Feche o jogo e rode o instalador da versão nova. A anterior vai para
+  %LOCALAPPDATA%\BeamNG\BeamNG.drive\playground_georg_backups\
+VOLTAR À VERSÃO ANTERIOR
+  Dois cliques em "Voltar versao anterior.cmd" (restaura o último backup
+  ou, se não houver, a versão 0.4.0 incluída em reversao-0.4.0).
+DESINSTALAR
+  Dois cliques em "Desinstalar Playground.cmd" e reinicie o jogo.
+Funciona offline. Não altera nenhum arquivo do jogo.
+
+=== ENGLISH ===
+INSTALL
+  Close BeamNG.drive and double-click "Instalar Playground.cmd".
+  (No installer: copy playground_georg.zip into
+   %LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods\  — do not unzip it.)
+USE
+  1. Open BeamNG.drive and go to Free Roam (e.g. the map Grid, Small, Pure).
+  2. Esc → UI Apps → Edit → Add → "Playground: Física".
+  3. Tap "Play now: Garage bowling".
+  Panel language: 🌐 on the home screen or in Settings (the first time it follows the game language).
+UPDATE
+  Close the game and run the new version's installer. The previous one goes to
+  %LOCALAPPDATA%\BeamNG\BeamNG.drive\playground_georg_backups\
+ROLL BACK
+  Double-click "Voltar versao anterior.cmd" (restores the last backup or,
+  if there is none, the included version 0.4.0 in reversao-0.4.0).
+UNINSTALL
+  Double-click "Desinstalar Playground.cmd" and restart the game.
+Works offline. Does not change any game file.
+
+=== ESPAÑOL ===
+INSTALAR
+  Cierra BeamNG.drive y haz doble clic en "Instalar Playground.cmd".
+  (Sin instalador: copia playground_georg.zip a
+   %LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods\  — no lo descomprimas.)
+USAR
+  1. Abre BeamNG.drive y entra al Modo libre (ej.: mapa Cuadrícula, Pequeña, Pura).
+  2. Esc → Aplicaciones de interfaz → Editar → Agregar → "Playground: Física".
+  3. Toca "Jugar ahora: Bolos en el garaje".
+  Idioma del panel: 🌐 en la pantalla de inicio o en Ajustes (la primera vez sigue el idioma del juego).
+ACTUALIZAR
+  Cierra el juego y ejecuta el instalador de la versión nueva. La anterior va a
+  %LOCALAPPDATA%\BeamNG\BeamNG.drive\playground_georg_backups\
+VOLVER A LA VERSIÓN ANTERIOR
+  Doble clic en "Voltar versao anterior.cmd" (restaura el último respaldo o,
+  si no hay, la versión 0.4.0 incluida en reversao-0.4.0).
+DESINSTALAR
+  Doble clic en "Desinstalar Playground.cmd" y reinicia el juego.
+Funciona sin internet. No cambia ningún archivo del juego.

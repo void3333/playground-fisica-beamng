@@ -1,0 +1,12 @@
+# Pessoal / não público
+PROMPT-PARA-CLAUDE.txt
+docs/BRIEF-ORIGINAL.txt
+
+# Gerados (vão como anexos do Release)
+dist/
+
+# Material bruto de vídeo (grande)
+divulgacao/clips/
+divulgacao/arte/
+divulgacao/voz/
+divulgacao/*.mp4

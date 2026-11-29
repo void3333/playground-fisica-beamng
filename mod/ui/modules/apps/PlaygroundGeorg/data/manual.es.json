@@ -1,0 +1,216 @@
+{
+  "versao": "1.0.0",
+  "nota": "Los atajos entre llaves {acao} se leen en vivo de tu configuración de controles de BeamNG; si cambiaste una tecla, el manual muestra la nueva.",
+  "artigos": [
+    {
+      "id": "m-reset",
+      "categoria": "Comandos esenciales",
+      "titulo": "Reparar y volver a empezar",
+      "texto": "Reinicia el auto en su lugar con {reset_physics}. Para volver al último lugar seguro usa {recover_vehicle}. Todos los vehículos a la vez: {reset_all_physics}. Recargar el auto desde cero: {reload_vehicle}.",
+      "acoes": [
+        "reset_physics",
+        "recover_vehicle",
+        "reset_all_physics",
+        "reload_vehicle"
+      ]
+    },
+    {
+      "id": "m-pause",
+      "categoria": "Comandos esenciales",
+      "titulo": "Pausar la física",
+      "texto": "{pause} congela toda la simulación. En el panel, Universo → Congelar hace lo mismo. Los experimentos del Playground cuentan tiempo de simulación, así que pausar también pausa el marcador.",
+      "acoes": [
+        "pause"
+      ]
+    },
+    {
+      "id": "m-slow",
+      "categoria": "Cámara lenta",
+      "titulo": "Cámara lenta del juego",
+      "texto": "{toggle_slow_motion} enciende y apaga la cámara lenta; {slower_motion} y {faster_motion} ajustan la velocidad. En el panel, Universo → Tiempo va de 1% a 100% y queda guardado para el botón Restaurar universo.",
+      "acoes": [
+        "toggle_slow_motion",
+        "slower_motion",
+        "faster_motion"
+      ]
+    },
+    {
+      "id": "m-gravity",
+      "categoria": "Gravedad",
+      "titulo": "Cambiar la gravedad",
+      "texto": "Usa Universo en el panel: Tierra -9,81; Luna -1,62; Cero 0; Inversa +9,81 (¡el auto cae hacia arriba!). El valor se aplica a todo el mapa. Restaurar universo vuelve a -9,81 y tiempo 1×. Los experimentos devuelven la gravedad que había antes, si nadie la cambió después.",
+      "acoes": []
+    },
+    {
+      "id": "m-cam",
+      "categoria": "Cámara libre",
+      "titulo": "Cámara libre y cámaras del auto",
+      "texto": "{switch_camera_next} cambia la cámara del auto. {toggleCamera} entra y sale de la cámara libre (vuela con WASD y el mouse). {dropPlayerAtCameraNoReset} lleva el auto hasta donde está la cámara — genial para acomodar vehículos. {dropCameraAtPlayer} trae la cámara de vuelta al auto.",
+      "acoes": [
+        "switch_camera_next",
+        "toggleCamera",
+        "dropPlayerAtCameraNoReset",
+        "dropCameraAtPlayer"
+      ]
+    },
+    {
+      "id": "m-nodes",
+      "categoria": "Nodos físicos",
+      "titulo": "Agarrar y jalar nodos con el mouse",
+      "texto": "Los autos de BeamNG están hechos de nodos unidos por vigas. Mantén {nodegrabberRender} para ver los nodos y arrastra con {nodegrabberGrab} para jalar el auto desde ese punto. {nodegrabberStrength} cambia la fuerza. Puedes levantar una rueda, voltear un camión o jalar un barril.",
+      "acoes": [
+        "nodegrabberRender",
+        "nodegrabberGrab",
+        "nodegrabberStrength"
+      ]
+    },
+    {
+      "id": "m-couple",
+      "categoria": "Conexión de objetos",
+      "titulo": "Enganchar remolques y objetos",
+      "texto": "Acerca el enganche del auto al del remolque y usa {couplersToggle} para enganchar o soltar. {couplersLock} y {couplersUnlock} fuerzan cada estado. La Caja de juguetes tiene la categoría Remolques con los modelos instalados.",
+      "acoes": [
+        "couplersToggle",
+        "couplersLock",
+        "couplersUnlock"
+      ]
+    },
+    {
+      "id": "m-ai",
+      "categoria": "Control de IA",
+      "titulo": "Autos que se manejan solos",
+      "texto": "En el panel, IA: elige participantes, un objetivo y el comportamiento. Perseguir, huir y seguir funcionan incluso en la Cuadrícula Pequeña (probado). Pasear y tránsito necesitan carreteras; sin ellas la IA se apaga y el mod detiene el auto de forma segura. Devolver el volante apaga la IA y suelta el freno y el freno de mano. El juego también tiene {toggleAITraffic} para el tránsito propio del juego.",
+      "acoes": [
+        "toggleAITraffic"
+      ]
+    },
+    {
+      "id": "m-editor",
+      "categoria": "Editor del mundo",
+      "titulo": "Abrir el editor del mundo",
+      "texto": "{editorToggle} abre el editor. Selecciona un objeto y usa {editorSetTranslateMode} (mover), {editorSetRotateMode} (girar) y {editorSetScaleMode} (tamaño). {editorUndo} deshace. Guardar el mapa cambia archivos del nivel — para jugar, simplemente no guardes.",
+      "acoes": [
+        "editorToggle",
+        "editorSetTranslateMode",
+        "editorSetRotateMode",
+        "editorSetScaleMode",
+        "editorUndo"
+      ]
+    },
+    {
+      "id": "m-place",
+      "categoria": "Colocación de vehículos",
+      "titulo": "Poner autos donde tú quieras",
+      "texto": "La Caja de juguetes crea el objeto 8 m delante de tu auto. Para otro lugar: vuela con la cámara libre ({toggleCamera}), cambia al objeto con {switch_next_vehicle} y usa {dropPlayerAtCameraNoReset}. Vuelve a tu auto con {switch_next_vehicle}.",
+      "acoes": [
+        "toggleCamera",
+        "switch_next_vehicle",
+        "dropPlayerAtCameraNoReset"
+      ]
+    },
+    {
+      "id": "m-build",
+      "categoria": "Construcción de máquinas",
+      "titulo": "Armar una máquina loca",
+      "texto": "Combina Rampas, Máquinas y objetos de la Caja de juguetes. Consejos: crea la rampa primero y después los objetos; congela (Poderes → Congelar) lo que debe quedarse quieto; usa la cámara lenta para ver la reacción. El experimento pg-049 muestra una catapulta paso a paso.",
+      "acoes": []
+    },
+    {
+      "id": "m-objects",
+      "categoria": "Manejo de objetos",
+      "titulo": "Crear, duplicar y quitar",
+      "texto": "Caja de juguetes: toca un objeto y luego Crear. En la lista Creados por el mod, Duplicar hace una copia al lado y Quitar borra solo ese. El mod nunca borra autos que creaste desde el menú del juego. Menú de vehículos del juego: {vehicle_selector}; piezas del auto: {parts_selector}.",
+      "acoes": [
+        "vehicle_selector",
+        "parts_selector"
+      ]
+    },
+    {
+      "id": "m-radial",
+      "categoria": "Herramientas escondidas",
+      "titulo": "Menú radial de diversión",
+      "texto": "{toggleRadialMenuMulti} abre el menú radial. En Diversión (Fun Stuff) hay explosión, fuego, lanzamiento, campo de fuerza y más. El Playground usa el mismo campo de fuerza en Poderes → Atracción/Repulsión.",
+      "acoes": [
+        "toggleRadialMenuMulti"
+      ]
+    },
+    {
+      "id": "m-photo",
+      "categoria": "Herramientas escondidas",
+      "titulo": "Modo foto",
+      "texto": "{photomode} abre el modo foto con la física detenida. Combínalo con el experimento Lluvia congelada.",
+      "acoes": [
+        "photomode"
+      ]
+    },
+    {
+      "id": "m-replay",
+      "categoria": "Herramientas escondidas",
+      "titulo": "Repetición del choque",
+      "texto": "{toggleReplayRecording} enciende la grabación de repeticiones. Después de un choque, abre la repetición en el menú Esc y mírala en cámara lenta.",
+      "acoes": [
+        "toggleReplayRecording"
+      ]
+    },
+    {
+      "id": "m-track",
+      "categoria": "Herramientas escondidas",
+      "titulo": "Constructor de pistas",
+      "texto": "{toggleTrackBuilder} abre el constructor de pistas del juego: dibuja una pista con curvas y loops en el aire.",
+      "acoes": [
+        "toggleTrackBuilder"
+      ]
+    },
+    {
+      "id": "m-map",
+      "categoria": "Herramientas escondidas",
+      "titulo": "Mapa grande y destinos",
+      "texto": "{toggleBigMap} abre el mapa; haz clic para marcar un destino y seguir la ruta. Útil para carreras con la IA en mapas con carreteras.",
+      "acoes": [
+        "toggleBigMap"
+      ]
+    },
+    {
+      "id": "m-home",
+      "categoria": "Colocación de vehículos",
+      "titulo": "Guardar y volver a casa",
+      "texto": "{saveHome} guarda la posición actual y {loadHome} vuelve a ella. El panel tiene lo mismo en Poderes → Guardar punto / Teletransportar.",
+      "acoes": [
+        "saveHome",
+        "loadHome"
+      ]
+    },
+    {
+      "id": "m-console",
+      "categoria": "Herramientas escondidas",
+      "titulo": "Consola (para adultos curiosos)",
+      "texto": "{toggleConsoleNG} abre la consola del juego. Nada del Playground la necesita; el registro completo queda en beamng.log en la carpeta de usuario.",
+      "acoes": [
+        "toggleConsoleNG"
+      ]
+    },
+    {
+      "id": "m-ui",
+      "categoria": "Comandos esenciales",
+      "titulo": "Ocultar la interfaz",
+      "texto": "{toggleUi} oculta y muestra toda la interfaz (bueno para fotos). El panel del Playground tiene un botón para minimizar y se puede arrastrar desde el título.",
+      "acoes": [
+        "toggleUi"
+      ]
+    },
+    {
+      "id": "m-safety",
+      "categoria": "Seguridad",
+      "titulo": "Detener todo",
+      "texto": "El botón rojo DETENER en la parte de arriba del panel termina el experimento, cancela lo programado, apaga campos, IA y congelamientos, y devuelve la gravedad, el tiempo y la fricción que el mod todavía controla. Ajustes → Limpiar todo también quita los objetos creados por el mod. Tus autos nunca se borran.",
+      "acoes": []
+    },
+    {
+      "id": "m-speed",
+      "categoria": "Superpoderes",
+      "titulo": "Velocidades experimentales",
+      "texto": "Hasta 288 km/h en el modo normal. Activa el modo experimental en Ajustes para pedir 500, 1.000, 2.000 o 5.000 km/h. El panel muestra la velocidad pedida y la alcanzada: en una prueba, 5.000 km/h llegaron a 4.972 km/h durante medio segundo; el arrastre la baja a unos 1.500 km/h en 2 s y el auto despega.",
+      "acoes": []
+    }
+  ]
+}

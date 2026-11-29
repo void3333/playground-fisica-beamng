@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground: Física — mod grátis para BeamNG.drive</title>
+<meta name="description" content="Caixa de brinquedos de física para BeamNG.drive: boliche de carros, tornado, chuva de caminhões, gravidade da Lua e 50 experiências. Grátis, em português, inglês e espanhol.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Playground: Física — mod grátis para BeamNG.drive">
+<meta property="og:description" content="Boliche de carros, tornado, chuva de caminhões, gravidade da Lua e 50 experiências. PT · EN · ES.">
+<meta property="og:image" content="https://void3333.github.io/playground-fisica-beamng/img/og.jpg">
+<meta property="og:url" content="https://void3333.github.io/playground-fisica-beamng/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121417'/%3E%3Cpath d='M18 46V18h16a10 10 0 0 1 0 20h-8v8z' fill='%23ff8a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1113; --bg2: #16191d; --card: #1b1f24; --line: #2a3038; --text: #eef0f3; --muted: #a3abb6;
+    --o: #ff8a1f; --o2: #ffb347; --o3: #b85a00; --ok: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--o2); }
+  img, video { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .display { font-family: 'Barlow Condensed', Impact, sans-serif; text-transform: uppercase; letter-spacing: .3px; line-height: .98; }
+  em.o { font-style: normal; color: var(--o); }
+
+  /* topo */
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(15,17,19,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 800 22px 'Barlow Condensed'; text-transform: uppercase; }
+  .logo i { width: 30px; height: 30px; border-radius: 8px; background: var(--o); display: grid; place-items: center; color: #16110b; font-style: normal; font-weight: 900; }
+  .logo span { color: var(--o); }
+  nav.links { margin-left: auto; display: flex; gap: 18px; }
+  nav.links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
+  nav.links a:hover { color: var(--text); }
+  .langs { display: flex; gap: 4px; }
+  .langs button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font: 600 13px Inter; cursor: pointer; }
+  .langs button[aria-pressed="true"] { color: #16110b; background: var(--o); border-color: var(--o); }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+    background: radial-gradient(900px 500px at 15% -10%, rgba(255,138,31,.22), transparent 60%),
+                repeating-linear-gradient(135deg, #121417 0 18px, #101214 18px 36px); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+  .kicker { display: inline-flex; gap: 8px; align-items: center; font: 700 13px Inter; letter-spacing: 2px; text-transform: uppercase; color: var(--o2);
+    border: 1px solid rgba(255,138,31,.45); padding: 6px 12px; border-radius: 999px; background: rgba(255,138,31,.08); }
+  .hero h1 { font-size: clamp(48px, 7vw, 92px); margin: 18px 0 14px; }
+  .hero p.lead { font-size: 19px; color: #d3d8de; max-width: 560px; margin: 0 0 26px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 20px 'Barlow Condensed'; letter-spacing: .5px; text-transform: uppercase;
+    padding: 16px 26px; border-radius: 14px; border: 0; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+  .btn.primary { color: #16110b; background: linear-gradient(180deg, var(--o2), var(--o)); box-shadow: 0 6px 0 var(--o3), 0 14px 30px rgba(255,138,31,.25); }
+  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--o3), 0 18px 36px rgba(255,138,31,.32); }
+  .btn.primary:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--o3); }
+  .btn.ghost { color: var(--text); background: var(--card); border: 1px solid var(--line); font-size: 17px; padding: 14px 20px; }
+  .btn small { display: block; font: 500 12px Inter; text-transform: none; letter-spacing: 0; opacity: .8; }
+  .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 14px; }
+  .meta b { color: var(--text); }
+  .phone { justify-self: center; width: min(330px, 100%); aspect-ratio: 9/16; border-radius: 34px; padding: 10px; background: #050607;
+    border: 1px solid #2c3138; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 6px #191c20; }
+  .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; background: #000; }
+
+  section { padding: 76px 0; border-bottom: 1px solid var(--line); }
+  section h2 { font-size: clamp(36px, 5vw, 56px); margin: 0 0 10px; }
+  section p.sub { color: var(--muted); margin: 0 0 34px; max-width: 680px; font-size: 17px; }
+
+  /* recursos */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .feat img { aspect-ratio: 16/10; object-fit: cover; width: 100%; }
+  .feat div { padding: 16px 18px 20px; }
+  .feat h3 { margin: 0 0 6px; font: 800 24px 'Barlow Condensed'; text-transform: uppercase; }
+  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+  .stat { background: var(--bg2); border: 1px solid var(--line); border-left: 4px solid var(--o); border-radius: 14px; padding: 16px 18px; }
+  .stat b { display: block; font: 900 40px/1 'Barlow Condensed'; color: var(--o); }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  /* passos */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  .step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px 22px; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -18px; left: 20px; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--o); color: #16110b; font: 900 26px/44px 'Barlow Condensed'; text-align: center; box-shadow: 0 4px 0 var(--o3); }
+  .step h3 { margin: 10px 0 8px; font: 800 26px 'Barlow Condensed'; text-transform: uppercase; }
+  .step p { margin: 0; color: #c8cdd4; font-size: 15px; }
+  kbd, code { font: 600 13px ui-monospace, Consolas, monospace; background: #0b0c0e; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: #f5d5b0; }
+  .note { margin-top: 22px; background: rgba(255,138,31,.07); border: 1px solid rgba(255,138,31,.35); border-radius: 14px; padding: 16px 18px; color: #e5d3bf; font-size: 15px; }
+  .note b { color: var(--o2); }
+
+  /* uso */
+  .use { display: grid; grid-template-columns: .9fr 1.1fr; gap: 34px; align-items: start; }
+  .use img { border-radius: 16px; border: 1px solid var(--line); }
+  .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .list li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .list li b { display: block; font: 800 20px 'Barlow Condensed'; text-transform: uppercase; color: var(--text); }
+  .list li span { color: var(--muted); font-size: 15px; }
+
+  /* faq */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 14px 0; font-weight: 700; list-style: none; }
+  summary::after { content: '+'; float: right; color: var(--o); font-weight: 900; }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 0 0 16px; color: #c8cdd4; }
+
+  /* compartilhar */
+  .share { text-align: center; background: radial-gradient(700px 300px at 50% 0%, rgba(255,138,31,.16), transparent 70%); }
+  .share h2 { margin-bottom: 8px; }
+  .share p.sub { margin: 0 auto 26px; }
+  .sharebar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .sharebar a, .sharebar button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; font: 700 15px Inter; text-decoration: none;
+    color: #fff; border: 1px solid var(--line); background: var(--card); cursor: pointer; }
+  .sharebar .wa { background: #1f8f4e; border-color: #1f8f4e; }
+  .sharebar .tg { background: #2481cc; border-color: #2481cc; }
+  .sharebar .rd { background: #d93a00; border-color: #d93a00; }
+  .sharebar .x { background: #000; }
+  .sharebar .fb { background: #1b5fd1; border-color: #1b5fd1; }
+  .copied { color: var(--ok); font-size: 14px; min-height: 22px; margin-top: 10px; }
+  .tagline { margin-top: 18px; color: var(--muted); font-size: 15px; }
+
+  footer { padding: 34px 0 50px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; }
+  .sticky-dl { display: none; }
+
+  @media (max-width: 860px) {
+    nav.links { display: none; }
+    .hero .wrap, .use { grid-template-columns: 1fr; }
+    .phone { width: min(300px, 82vw); }
+    .grid, .steps { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .steps { gap: 30px; }
+    section { padding: 56px 0; }
+    .sticky-dl { display: flex; position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 30; justify-content: center; }
+    .sticky-dl .btn { width: 100%; justify-content: center; }
+    footer { padding-bottom: 100px; }
+  }
+  @media (max-width: 420px) { header.top .logo b { display: none; } .btn { font-size: 18px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><i>P</i><b>Playground: <span>Física</span></b></a>
+    <nav class="links">
+      <a href="#recursos" data-t="nav1"></a><a href="#instalar" data-t="nav2"></a><a href="#usar" data-t="nav3"></a><a href="#faq" data-t="nav4"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button data-lang="pt">PT</button><button data-lang="en">EN</button><button data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker" data-t="kicker"></span>
+        <h1 class="display" data-t="h1"></h1>
+        <p class="lead" data-t="lead"></p>
+        <div class="cta">
+          <a class="btn primary dl-exe" href="#"><span>⬇</span><span><span data-t="dl"></span><small data-t="dlsmall"></small></span></a>
+          <a class="btn ghost" href="#instalar" data-t="how"></a>
+        </div>
+        <div class="meta" data-t="meta"></div>
+      </div>
+      <div class="phone"><video id="vid" autoplay muted loop playsinline controls preload="metadata" poster="img/boliche.jpg"></video></div>
+    </div>
+  </div>
+
+  <section id="recursos">
+    <div class="wrap">
+      <h2 class="display" data-t="fh"></h2>
+      <p class="sub" data-t="fsub"></p>
+      <div class="grid">
+        <article class="feat"><img src="img/boliche.jpg" alt="" loading="lazy"><div><h3 data-t="f1h"></h3><p data-t="f1"></p></div></article>
+        <article class="feat"><img src="img/tornado.jpg" alt="" loading="lazy"><div><h3 data-t="f2h"></h3><p data-t="f2"></p></div></article>
+        <article class="feat"><img src="img/chuva.jpg" alt="" loading="lazy"><div><h3 data-t="f3h"></h3><p data-t="f3"></p></div></article>
+        <article class="feat"><img src="img/rampa.jpg" alt="" loading="lazy"><div><h3 data-t="f4h"></h3><p data-t="f4"></p></div></article>
+        <article class="feat"><img src="img/onda.jpg" alt="" loading="lazy"><div><h3 data-t="f5h"></h3><p data-t="f5"></p></div></article>
+        <article class="feat"><img src="img/brinquedos.jpg" alt="" loading="lazy"><div><h3 data-t="f6h"></h3><p data-t="f6"></p></div></article>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>50</b><span data-t="s1"></span></div>
+        <div class="stat"><b>10</b><span data-t="s2"></span></div>
+        <div class="stat"><b>125+</b><span data-t="s3"></span></div>
+        <div class="stat"><b>3</b><span data-t="s4"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <div class="wrap">
+      <h2 class="display" data-t="ih"></h2>
+      <p class="sub" data-t="isub"></p>
+      <div class="steps">
+        <div class="step"><h3 data-t="i1h"></h3><p data-t="i1"></p></div>
+        <div class="step"><h3 data-t="i2h"></h3><p data-t="i2"></p></div>
+        <div class="step"><h3 data-t="i3h"></h3><p data-t="i3"></p></div>
+      </div>
+      <div class="note" data-t="smart"></div>
+      <div class="cta" style="margin-top:22px">
+        <a class="btn primary dl-exe" href="#"><span>⬇</span><span data-t="dl"></span></a>
+        <a class="btn ghost dl-zip" href="#"><span data-t="dlzip"></span></a>
+        <a class="btn ghost dl-mod" href="#"><span data-t="dlmod"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="usar">
+    <div class="wrap use">
+      <img src="img/painel.jpg" alt="" loading="lazy">
+      <div>
+        <h2 class="display" data-t="uh"></h2>
+        <p class="sub" data-t="usub"></p>
+        <ul class="list">
+          <li><b data-t="u1h"></b><span data-t="u1"></span></li>
+          <li><b data-t="u2h"></b><span data-t="u2"></span></li>
+          <li><b data-t="u3h"></b><span data-t="u3"></span></li>
+          <li><b data-t="u4h"></b><span data-t="u4"></span></li>
+          <li><b data-t="u5h"></b><span data-t="u5"></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="display" data-t="qh"></h2>
+      <p class="sub"></p>
+      <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+      <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+      <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+      <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+      <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+      <details><summary data-t="q6"></summary><p data-t="a6"></p></details>
+    </div>
+  </section>
+
+  <section class="share" id="compartilhar">
+    <div class="wrap">
+      <h2 class="display" data-t="shh"></h2>
+      <p class="sub" data-t="shsub"></p>
+      <div class="sharebar">
+        <a class="wa" target="_blank" rel="noopener" data-share="wa">WhatsApp</a>
+        <a class="tg" target="_blank" rel="noopener" data-share="tg">Telegram</a>
+        <a class="rd" target="_blank" rel="noopener" data-share="rd">Reddit</a>
+        <a class="x" target="_blank" rel="noopener" data-share="x">X</a>
+        <a class="fb" target="_blank" rel="noopener" data-share="fb">Facebook</a>
+        <button id="copy" type="button" data-t="copy"></button>
+        <button id="native" type="button" hidden data-t="sharebtn"></button>
+      </div>
+      <div class="copied" id="copied" aria-live="polite"></div>
+      <p class="tagline" data-t="tag"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot"></span>
+    <span><a class="gh" href="#">GitHub</a> · <a class="issues" href="#" data-t="bug"></a> · <span class="ver"></span></span>
+  </div>
+</footer>
+<div class="sticky-dl"><a class="btn primary dl-exe" href="#"><span>⬇</span><span data-t="dl"></span></a></div>
+
+<script>
+// Repositório no GitHub: preenchido na publicação; em *.github.io é deduzido do endereço.
+var REPO = 'void3333/playground-fisica-beamng';
+var VERSION = '1.1.0';
+(function () {
+  var h = location.hostname, seg = location.pathname.split('/').filter(Boolean)[0];
+  if (/\.github\.io$/.test(h) && seg && REPO.indexOf('__') === 0) REPO = h.split('.')[0] + '/' + seg;
+})();
+var GH = 'https://github.com/' + REPO;
+var DL = GH + '/releases/latest/download/';
+
+var T = {
+  pt: {
+    title: 'Playground: Física — mod grátis para BeamNG.drive',
+    nav1: 'Recursos', nav2: 'Instalar', nav3: 'Como usar', nav4: 'Dúvidas',
+    kicker: '🧪 Mod grátis · BeamNG.drive',
+    h1: 'O BeamNG virou uma <em class="o">caixa de brinquedos</em>',
+    lead: 'Boliche de carros com um toque, tornado de carros, chuva de caminhões, gravidade da Lua e 50 experiências prontas. Um painel em português, inglês e espanhol, feito para brincar sem console.',
+    dl: 'Baixar grátis', dlsmall: 'Instalador para Windows · 312 KB',
+    how: 'Como instalar',
+    meta: '<span>Versão <b>' + VERSION + '</b></span><span>Testado no <b>BeamNG.drive 0.40</b></span><span><b>Offline</b>, não altera o jogo</span><span>🇧🇷 🇺🇸 🇪🇸</span>',
+    fh: 'O que dá pra <em class="o">fazer</em>',
+    fsub: 'Tudo com objetos reais do seu jogo, placar ao vivo e um botão de PARAR sempre à mão.',
+    f1h: 'Boliche de garagem', f1: 'Um toque monta 10 barris, lança o seu carro e conta os pinos. Jogar de novo mudando a velocidade ou o material.',
+    f2h: 'Tornado de carros', f2: 'Forças físicas giram e levantam carros e barris. Veja até onde eles vão.',
+    f3h: 'Chuva de veículos', f3: 'Caminhões, barris e até um piano caindo do céu, cada um girando de um jeito.',
+    f4h: 'Gravidade da Lua', f4: 'Gravidade lunar, zero, invertida ou extrema, câmera lenta e congelar a física.',
+    f5h: 'Gerar caos', f5: 'Cinco intensidades e uma seed: a mesma seed repete a mesma bagunça para disputar com os amigos.',
+    f6h: 'Caixa de brinquedos', f6: 'Os veículos e objetos da sua instalação (e dos seus mods) para criar, duplicar e remover.',
+    s1: 'experiências prontas', s2: 'superpoderes temáticos', s3: 'brinquedos do seu jogo', s4: 'idiomas: PT, EN, ES',
+    ih: 'Instale em <em class="o">3 passos</em>',
+    isub: 'Leva menos de um minuto. Feche o BeamNG antes de instalar ou atualizar.',
+    i1h: 'Baixe', i1: 'Clique em <b>Baixar grátis</b>. Vem o arquivo <code>InstalarPlayground.exe</code>.',
+    i2h: 'Instale', i2: 'Dê dois cliques no arquivo. Ele copia o mod para a pasta <code>mods</code> do jogo e guarda a versão anterior.',
+    i3h: 'Abra no jogo', i3: 'Entre no <b>Modo livre</b>, aperte <kbd>Esc</kbd> → <b>Aplicativos de interface</b> → <b>Editar</b> → <b>Adicionar</b> → “Playground: Física”.',
+    smart: '<b>O Windows avisou “O Windows protegeu o computador”?</b> É normal para programas pequenos sem assinatura paga. Clique em <b>Mais informações</b> → <b>Executar assim mesmo</b>. Prefere não usar o .exe? Baixe o pacote <b>.zip</b> e rode <code>Instalar Playground.cmd</code>, ou copie <code>playground_georg.zip</code> para <code>%LOCALAPPDATA%\\BeamNG\\BeamNG.drive\\current\\mods\\</code> (sem descompactar).',
+    dlzip: 'Pacote .zip (com .cmd)', dlmod: 'Só o mod (manual)',
+    uh: 'Como <em class="o">usar</em>',
+    usub: 'Abra o painel e toque em “Jogar agora”. O resto você descobre brincando.',
+    u1h: '▶ Jogar agora', u1: 'Na tela inicial, o Boliche de garagem começa com um toque. No fim, o placar convida a jogar de novo mudando uma variável.',
+    u2h: '📚 Biblioteca', u2: '50 experiências com busca por nome, material e dificuldade. Cada ficha tem “Ensine-me” (passo a passo), “Prepare para mim” e “Execute”.',
+    u3h: '⚡ Poderes e 🌍 Universo', u3: 'Foguete, OVNI, Sabonete, Pipoca, Tornado… e gravidade, tempo e congelamento do mundo inteiro.',
+    u4h: '🎲 Caos', u4: 'Escolha a intensidade, veja o plano antes de executar e repita a mesma seed quando quiser.',
+    u5h: '⏹ PARAR', u5: 'O botão vermelho no topo encerra tudo, remove só o que o mod criou e devolve a gravidade e o tempo normais.',
+    qh: 'Dúvidas',
+    q1: 'Funciona na minha versão do BeamNG?', a1: 'Foi testado no BeamNG.drive 0.40.6. Versões próximas devem funcionar; se algo falhar, abra um aviso no GitHub com a sua versão.',
+    q2: 'Altera arquivos do jogo? É seguro?', a2: 'Não altera nada do jogo. É um mod comum na pasta mods, funciona offline e você pode desinstalar com um clique.',
+    q3: 'Como atualizo?', a3: 'Baixe a versão nova e rode o instalador com o jogo fechado. A versão anterior fica guardada como backup.',
+    q4: 'Como volto para a versão anterior ou desinstalo?', a4: 'No pacote .zip há “Voltar versao anterior.cmd” e “Desinstalar Playground.cmd”. Também dá para apagar playground_georg.zip da pasta mods.',
+    q5: 'Como troco o idioma?', a5: 'Na tela inicial do painel (🌐) ou em Ajustes. Na primeira vez ele usa o idioma do jogo.',
+    q6: 'Posso jogar com uma criança?', a6: 'Foi feito para isso: botões grandes, frases curtas, nada de corrida ou violência realista, e um botão de PARAR que desfaz tudo.',
+    shh: 'Gostou? <em class="o">Manda pra um amigo</em>',
+    shsub: 'Cada compartilhamento ajuda o mod a chegar em mais gente. Leva 2 segundos.',
+    copy: '🔗 Copiar link', sharebtn: '📤 Compartilhar', copied: 'Link copiado!',
+    msg: 'Olha esse mod grátis pro BeamNG: boliche de carros, tornado, chuva de caminhões e gravidade da Lua 🤯',
+    tag: 'Gravou uma bagunça? Poste com <b>#PlaygroundFisica</b> e marque o canal!',
+    foot: 'Projeto de fã, sem afiliação com a BeamNG GmbH. BeamNG.drive é marca dos seus donos.',
+    bug: 'Reportar problema'
+  },
+  en: {
+    title: 'Playground: Física — free BeamNG.drive mod',
+    nav1: 'Features', nav2: 'Install', nav3: 'How to use', nav4: 'FAQ',
+    kicker: '🧪 Free mod · BeamNG.drive',
+    h1: 'BeamNG just became a <em class="o">toy box</em>',
+    lead: 'One-tap car bowling, car tornadoes, raining trucks, Moon gravity and 50 ready-made experiments. A panel in English, Spanish and Portuguese, made for playing without the console.',
+    dl: 'Free download', dlsmall: 'Windows installer · 312 KB',
+    how: 'How to install',
+    meta: '<span>Version <b>' + VERSION + '</b></span><span>Tested on <b>BeamNG.drive 0.40</b></span><span><b>Offline</b>, game files untouched</span><span>🇺🇸 🇪🇸 🇧🇷</span>',
+    fh: 'What you can <em class="o">do</em>',
+    fsub: 'Everything uses real objects from your game, with a live scoreboard and a STOP button always at hand.',
+    f1h: 'Garage bowling', f1: 'One tap sets up 10 barrels, launches your car and counts the pins. Play again with a different speed or material.',
+    f2h: 'Car tornado', f2: 'Physics forces spin and lift cars and barrels. See how far they fly.',
+    f3h: 'Vehicle rain', f3: 'Trucks, barrels and even a piano falling from the sky, each spinning its own way.',
+    f4h: 'Moon gravity', f4: 'Moon, zero, upside-down or extreme gravity, slow motion and frozen physics.',
+    f5h: 'Generate chaos', f5: 'Five intensities and a seed: the same seed repeats the same mayhem so you can compete with friends.',
+    f6h: 'Toy box', f6: 'The vehicles and objects of your install (and your mods) to create, duplicate and remove.',
+    s1: 'ready-made experiments', s2: 'themed superpowers', s3: 'toys from your game', s4: 'languages: EN, ES, PT',
+    ih: 'Install in <em class="o">3 steps</em>',
+    isub: 'Takes less than a minute. Close BeamNG before installing or updating.',
+    i1h: 'Download', i1: 'Click <b>Free download</b>. You get <code>InstalarPlayground.exe</code>.',
+    i2h: 'Install', i2: 'Double-click the file. It copies the mod into the game’s <code>mods</code> folder and keeps your previous version.',
+    i3h: 'Open it in game', i3: 'Go to <b>Free Roam</b>, press <kbd>Esc</kbd> → <b>UI Apps</b> → <b>Edit</b> → <b>Add</b> → “Playground: Física”.',
+    smart: '<b>Windows says “Windows protected your PC”?</b> That is normal for small unsigned programs. Click <b>More info</b> → <b>Run anyway</b>. Rather not use the .exe? Get the <b>.zip</b> package and run <code>Instalar Playground.cmd</code>, or copy <code>playground_georg.zip</code> into <code>%LOCALAPPDATA%\\BeamNG\\BeamNG.drive\\current\\mods\\</code> (don’t unzip it).',
+    dlzip: '.zip package (with .cmd)', dlmod: 'Mod only (manual)',
+    uh: 'How to <em class="o">use</em>',
+    usub: 'Open the panel and tap “Play now”. You’ll figure out the rest by playing.',
+    u1h: '▶ Play now', u1: 'On the home screen, Garage bowling starts with one tap. At the end, the score invites you to play again changing one variable.',
+    u2h: '📚 Library', u2: '50 experiments, searchable by name, material and difficulty. Each card has “Teach me” (step by step), “Set it up” and “Run”.',
+    u3h: '⚡ Powers & 🌍 Universe', u3: 'Rocket, UFO, Soap, Popcorn, Tornado… plus gravity, time and freezing the whole world.',
+    u4h: '🎲 Chaos', u4: 'Pick an intensity, read the plan before running it and replay the same seed whenever you want.',
+    u5h: '⏹ STOP', u5: 'The red button on top ends everything, removes only what the mod created and restores normal gravity and time.',
+    qh: 'FAQ',
+    q1: 'Does it work on my BeamNG version?', a1: 'Tested on BeamNG.drive 0.40.6. Nearby versions should work; if something breaks, open an issue on GitHub with your version.',
+    q2: 'Does it change game files? Is it safe?', a2: 'It doesn’t touch the game. It’s a regular mod in the mods folder, works offline and uninstalls with one click.',
+    q3: 'How do I update?', a3: 'Download the new version and run the installer with the game closed. The previous version is kept as a backup.',
+    q4: 'How do I roll back or uninstall?', a4: 'The .zip package has “Voltar versao anterior.cmd” (roll back) and “Desinstalar Playground.cmd” (uninstall). You can also delete playground_georg.zip from the mods folder.',
+    q5: 'How do I change the language?', a5: 'On the panel’s home screen (🌐) or in Settings. The first time, it follows the game’s language.',
+    q6: 'Can I play with a kid?', a6: 'That’s what it was made for: big buttons, short sentences, no racing or realistic violence, and a STOP button that undoes everything.',
+    shh: 'Like it? <em class="o">Send it to a friend</em>',
+    shsub: 'Every share helps the mod reach more players. It takes 2 seconds.',
+    copy: '🔗 Copy link', sharebtn: '📤 Share', copied: 'Link copied!',
+    msg: 'Check out this free BeamNG mod: car bowling, car tornadoes, raining trucks and Moon gravity 🤯',
+    tag: 'Recorded some mayhem? Post it with <b>#PlaygroundFisica</b> and tag the channel!',
+    foot: 'Fan project, not affiliated with BeamNG GmbH. BeamNG.drive is a trademark of its owners.',
+    bug: 'Report a problem'
+  },
+  es: {
+    title: 'Playground: Física — mod gratis para BeamNG.drive',
+    nav1: 'Funciones', nav2: 'Instalar', nav3: 'Cómo usar', nav4: 'Preguntas',
+    kicker: '🧪 Mod gratis · BeamNG.drive',
+    h1: 'BeamNG se volvió una <em class="o">caja de juguetes</em>',
+    lead: 'Bolos con autos en un toque, tornado de autos, lluvia de camionetas, gravedad lunar y 50 experimentos listos. Un panel en español, inglés y portugués, hecho para jugar sin consola.',
+    dl: 'Descargar gratis', dlsmall: 'Instalador para Windows · 312 KB',
+    how: 'Cómo instalar',
+    meta: '<span>Versión <b>' + VERSION + '</b></span><span>Probado en <b>BeamNG.drive 0.40</b></span><span><b>Sin internet</b>, no toca el juego</span><span>🇪🇸 🇺🇸 🇧🇷</span>',
+    fh: 'Qué puedes <em class="o">hacer</em>',
+    fsub: 'Todo con objetos reales de tu juego, marcador en vivo y un botón DETENER siempre a mano.',
+    f1h: 'Bolos en el garaje', f1: 'Un toque arma 10 barriles, lanza tu auto y cuenta los bolos. Juega otra vez cambiando la velocidad o el material.',
+    f2h: 'Tornado de autos', f2: 'Fuerzas físicas hacen girar y levantan autos y barriles. Mira hasta dónde llegan.',
+    f3h: 'Lluvia de vehículos', f3: 'Camionetas, barriles y hasta un piano cayendo del cielo, cada uno girando a su manera.',
+    f4h: 'Gravedad lunar', f4: 'Gravedad lunar, cero, invertida o extrema, cámara lenta y física congelada.',
+    f5h: 'Generar caos', f5: 'Cinco intensidades y una semilla: la misma semilla repite el mismo desastre para competir con amigos.',
+    f6h: 'Caja de juguetes', f6: 'Los vehículos y objetos de tu instalación (y de tus mods) para crear, duplicar y quitar.',
+    s1: 'experimentos listos', s2: 'superpoderes temáticos', s3: 'juguetes de tu juego', s4: 'idiomas: ES, EN, PT',
+    ih: 'Instálalo en <em class="o">3 pasos</em>',
+    isub: 'Toma menos de un minuto. Cierra BeamNG antes de instalar o actualizar.',
+    i1h: 'Descarga', i1: 'Haz clic en <b>Descargar gratis</b>. Obtienes <code>InstalarPlayground.exe</code>.',
+    i2h: 'Instala', i2: 'Haz doble clic en el archivo. Copia el mod a la carpeta <code>mods</code> del juego y guarda la versión anterior.',
+    i3h: 'Ábrelo en el juego', i3: 'Entra al <b>Modo libre</b>, pulsa <kbd>Esc</kbd> → <b>Aplicaciones de interfaz</b> → <b>Editar</b> → <b>Agregar</b> → “Playground: Física”.',
+    smart: '<b>¿Windows dice “Windows protegió su PC”?</b> Es normal en programas pequeños sin firma paga. Haz clic en <b>Más información</b> → <b>Ejecutar de todas formas</b>. ¿Prefieres no usar el .exe? Descarga el paquete <b>.zip</b> y ejecuta <code>Instalar Playground.cmd</code>, o copia <code>playground_georg.zip</code> a <code>%LOCALAPPDATA%\\BeamNG\\BeamNG.drive\\current\\mods\\</code> (sin descomprimir).',
+    dlzip: 'Paquete .zip (con .cmd)', dlmod: 'Solo el mod (manual)',
+    uh: 'Cómo <em class="o">usarlo</em>',
+    usub: 'Abre el panel y toca “Jugar ahora”. Lo demás lo descubres jugando.',
+    u1h: '▶ Jugar ahora', u1: 'En la pantalla de inicio, los Bolos en el garaje empiezan con un toque. Al final, el marcador te invita a jugar otra vez cambiando una variable.',
+    u2h: '📚 Biblioteca', u2: '50 experimentos con búsqueda por nombre, material y dificultad. Cada ficha tiene “Enséñame” (paso a paso), “Prepáralo” y “Ejecutar”.',
+    u3h: '⚡ Poderes y 🌍 Universo', u3: 'Cohete, OVNI, Jabón, Palomitas, Tornado… y gravedad, tiempo y congelar el mundo entero.',
+    u4h: '🎲 Caos', u4: 'Elige la intensidad, mira el plan antes de ejecutarlo y repite la misma semilla cuando quieras.',
+    u5h: '⏹ DETENER', u5: 'El botón rojo de arriba termina todo, quita solo lo que creó el mod y devuelve la gravedad y el tiempo normales.',
+    qh: 'Preguntas',
+    q1: '¿Funciona en mi versión de BeamNG?', a1: 'Probado en BeamNG.drive 0.40.6. Versiones cercanas deberían funcionar; si algo falla, abre un aviso en GitHub con tu versión.',
+    q2: '¿Cambia archivos del juego? ¿Es seguro?', a2: 'No toca el juego. Es un mod normal en la carpeta mods, funciona sin internet y se desinstala con un clic.',
+    q3: '¿Cómo actualizo?', a3: 'Descarga la versión nueva y ejecuta el instalador con el juego cerrado. La versión anterior queda como respaldo.',
+    q4: '¿Cómo vuelvo a la versión anterior o desinstalo?', a4: 'El paquete .zip trae “Voltar versao anterior.cmd” (volver) y “Desinstalar Playground.cmd” (desinstalar). También puedes borrar playground_georg.zip de la carpeta mods.',
+    q5: '¿Cómo cambio el idioma?', a5: 'En la pantalla de inicio del panel (🌐) o en Ajustes. La primera vez usa el idioma del juego.',
+    q6: '¿Puedo jugar con un niño?', a6: 'Para eso se hizo: botones grandes, frases cortas, nada de carreras ni violencia realista, y un botón DETENER que lo deshace todo.',
+    shh: '¿Te gustó? <em class="o">Mándaselo a un amigo</em>',
+    shsub: 'Cada vez que lo compartes, el mod llega a más jugadores. Toma 2 segundos.',
+    copy: '🔗 Copiar link', sharebtn: '📤 Compartir', copied: '¡Link copiado!',
+    msg: 'Mira este mod gratis para BeamNG: bolos con autos, tornado de autos, lluvia de camionetas y gravedad lunar 🤯',
+    tag: '¿Grabaste un desastre? Publícalo con <b>#PlaygroundFisica</b> y etiqueta al canal.',
+    foot: 'Proyecto de fans, sin afiliación con BeamNG GmbH. BeamNG.drive es marca de sus dueños.',
+    bug: 'Reportar un problema'
+  }
+};
+
+function pickLang() {
+  var q = new URLSearchParams(location.search).get('lang');
+  if (T[q]) return q;
+  try { var s = localStorage.getItem('pg-lang'); if (T[s]) return s; } catch (e) {}
+  var n = (navigator.language || 'pt').toLowerCase();
+  return n.indexOf('pt') === 0 ? 'pt' : n.indexOf('es') === 0 ? 'es' : 'en';
+}
+function setLang(l) {
+  var d = T[l];
+  document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
+  document.title = d.title;
+  document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (d[k] !== undefined) el.innerHTML = d[k]; });
+  document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+  var v = document.getElementById('vid'), src = 'video/short-' + l + '.mp4';
+  if (v.getAttribute('src') !== src) { v.setAttribute('src', src); v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  var url = location.origin + location.pathname, text = d.msg;
+  var enc = encodeURIComponent;
+  var links = {
+    wa: 'https://wa.me/?text=' + enc(text + ' ' + url),
+    tg: 'https://t.me/share/url?url=' + enc(url) + '&text=' + enc(text),
+    rd: 'https://www.reddit.com/submit?url=' + enc(url) + '&title=' + enc(text),
+    x: 'https://twitter.com/intent/tweet?url=' + enc(url) + '&text=' + enc(text) + '&hashtags=BeamNG,PlaygroundFisica',
+    fb: 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url)
+  };
+  document.querySelectorAll('[data-share]').forEach(function (a) { a.href = links[a.getAttribute('data-share')]; });
+  window.__lang = l;
+  try { localStorage.setItem('pg-lang', l); } catch (e) {}
+}
+document.querySelectorAll('.dl-exe').forEach(function (a) { a.href = DL + 'InstalarPlayground.exe'; });
+document.querySelectorAll('.dl-zip').forEach(function (a) { a.href = DL + 'Playground-' + VERSION + '-instalador.zip'; });
+document.querySelectorAll('.dl-mod').forEach(function (a) { a.href = DL + 'playground_georg.zip'; });
+document.querySelectorAll('.gh').forEach(function (a) { a.href = GH; });
+document.querySelectorAll('.issues').forEach(function (a) { a.href = GH + '/issues'; });
+document.querySelector('.ver').textContent = 'v' + VERSION;
+document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+document.getElementById('copy').addEventListener('click', function () {
+  var url = location.origin + location.pathname, out = document.getElementById('copied');
+  var done = function () { out.textContent = T[window.__lang].copied; setTimeout(function () { out.textContent = ''; }, 2500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
+});
+if (navigator.share) {
+  var nb = document.getElementById('native'); nb.hidden = false;
+  nb.addEventListener('click', function () { navigator.share({title: document.title, text: T[window.__lang].msg, url: location.origin + location.pathname}).catch(function () {}); });
+}
+setLang(pickLang());
+</script>
+</body>
+</html>

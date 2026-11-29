@@ -1,0 +1,13 @@
+{
+  "domElement": "<playground-georg></playground-georg>",
+  "name": "Playground: Física",
+  "types": ["ui.apps.categories.utility"],
+  "description": "Caixa de brinquedos de física · Physics toy box · Caja de juguetes de física (PT/EN/ES)",
+  "css": {"left":"50px","top":"80px","width":"520px","height":"760px","min-width":"300px","min-height":"300px"},
+  "author": "Playground",
+  "version": "1.1.0",
+  "directive": "playgroundGeorg",
+  "category": "Gameplay",
+  "isAuxiliary": false,
+  "interactive": "required"
+}

@@ -1,0 +1,2829 @@
+{
+  "versao": "1.0.0",
+  "esquema": 1,
+  "nota": "Stable IDs in the format pg-NNN (up to pg-999 and beyond). To add experiments, add objects to 'experiencias'; the interface and the scene engine read everything from this file.",
+  "mecanicas": {
+    "saltos": "Jumps and landings",
+    "precisao": "Precision",
+    "colisao": "Crashes and slow motion",
+    "montagem": "Building and towers",
+    "reacao": "Chain reactions",
+    "campos": "Physics fields and the universe",
+    "ia": "Games with AI",
+    "ferramentas": "BeamNG tools"
+  },
+  "experiencias": [
+    {
+      "id": "pg-001",
+      "nome": "Garage Bowling",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 10/10 pins at 45 km/h (reached 44–45) in 4 runs, including from the interface and from the ZIP; cancelling in the middle of the build removed the 7 already created.",
+      "objetivo": "Knock down all 10 barrels with one launch.",
+      "descricao": "Ten traffic barrels in a triangle, like bowling pins, 22 m in front of the car.",
+      "controla": "The launch speed and the type of pins.",
+      "superar": "Get a strike: 10 out of 10.",
+      "materiais": [
+        "trafficbarrel"
+      ],
+      "mapa": "Grid, Small, Pure (smallgrid)",
+      "passos": [
+        "Stop the car in an open area, facing where you want the lane.",
+        "Tap Build and look at the orange ghost pins.",
+        "Confirm the build. The car launches by itself.",
+        "See how many pins fell and tap Play again."
+      ],
+      "comandos": [
+        "Panel: Build, Launch, Play again, End",
+        "Engine: core_vehicles.spawnNewVehicle, applyClusterVelocityScaleAdd"
+      ],
+      "resultado": "Between 6 and 10 pins knocked down at 45 km/h. Faster scatters more.",
+      "variacoes": [
+        "Swap the barrels for cones.",
+        "Launch at 30 and 60 km/h and compare.",
+        "Use Moon gravity."
+      ],
+      "requisitos": [
+        "27 m of free space ahead",
+        "10 objects from the mod's limit"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "triangle",
+        "material": "trafficbarrel",
+        "substitutes": [
+          "cones",
+          "barrels",
+          "cardboard_box"
+        ],
+        "count": 10,
+        "spacing": 0.35,
+        "distance": 22,
+        "launch": {
+          "speed": 45
+        },
+        "measure": "knocked",
+        "goal": 10,
+        "duration": 8,
+        "unit": "pins"
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Speed",
+          "opcoes": [
+            30,
+            45,
+            60
+          ],
+          "unidade": "km/h"
+        },
+        {
+          "campo": "material",
+          "nome": "Pins",
+          "opcoes": [
+            "trafficbarrel",
+            "cones",
+            "barrels"
+          ]
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravity",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-002",
+      "nome": "Moon Jump",
+      "mecanica": "saltos",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 7 m/s gave peaks of 13.2 m and 13.8 m (from the ZIP); gravity went back to -9.81.",
+      "objetivo": "Make the car go up to 10 m in Moon gravity.",
+      "descricao": "Gravity turns into Moon gravity, and the car gets an upward jump that you choose.",
+      "controla": "How strong the jump is (5, 6 or 7 m/s).",
+      "superar": "Get as close to 10 m as you can.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Any flat area",
+      "passos": [
+        "Stop the car.",
+        "Pick 5, 6 or 7 m/s.",
+        "Tap Start attempt and watch the height graph."
+      ],
+      "comandos": [
+        "Missions → Moon Jump",
+        "Engine: core_environment.setGravity(-1.62), thrusters.applyVelocity"
+      ],
+      "resultado": "At 7 m/s the car goes past 13 m. At 5 m/s it stays near 7 m.",
+      "variacoes": [
+        "Try to guess the height before you jump.",
+        "Compare with a truck."
+      ],
+      "requisitos": [
+        "Car stopped and game unpaused"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "missao": "moon"
+    },
+    {
+      "id": "pg-003",
+      "nome": "Precision Brake",
+      "mecanica": "precisao",
+      "dificuldade": 2,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: braking at 36.3 m, the car stopped at 38.9 m (1.1 m from the target). Before the handbrake was released, the car got stuck at 15.7 m.",
+      "objetivo": "Stop the car exactly 40 m from the start.",
+      "descricao": "The car takes off by itself at 50 km/h. The brake button stops everything right away.",
+      "controla": "When to brake.",
+      "superar": "Get within 1 m of 40 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "60 m clear straight",
+      "passos": [
+        "Point the car at a clear straight.",
+        "Tap Start attempt.",
+        "Press Brake now when the meter gets close to 40 m."
+      ],
+      "comandos": [
+        "Missions → Precision Brake",
+        "Engine: input.event('parkingbrake'), thrusters.applyVelocity"
+      ],
+      "resultado": "Braking at 36 m leaves the car near 39 m.",
+      "variacoes": [
+        "Try it on the Moon.",
+        "Challenge someone else."
+      ],
+      "requisitos": [
+        "Car stopped and game unpaused"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "missao": "brakes"
+    },
+    {
+      "id": "pg-004",
+      "nome": "Upside-Down Elevator",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: with +3 m/s², releasing at 9.2 m (2.4 s going up) took the peak to 12.3 m, 0.3 m from the target. In 0.4 (+5 m/s²) the climb was too fast (releasing at 11.4 m gave 17.2 m).",
+      "objetivo": "Touch 12 m high by releasing the elevator at the right moment.",
+      "descricao": "Gravity starts pulling up (+3 m/s²). When you release it, normal gravity comes back and the car still rises a little.",
+      "controla": "When to release.",
+      "superar": "Get within 1 m of 12 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Any open area",
+      "passos": [
+        "Stop the car.",
+        "Tap Start attempt.",
+        "Press Release the elevator before 12 m."
+      ],
+      "comandos": [
+        "Missions → Upside-Down Elevator",
+        "Engine: core_environment.setGravity(3)"
+      ],
+      "resultado": "Releasing near 9 m makes the peak reach about 12 m.",
+      "variacoes": [
+        "Release earlier and see the difference."
+      ],
+      "requisitos": [
+        "A map that allows changing gravity"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "missao": "lift"
+    },
+    {
+      "id": "pg-005",
+      "nome": "Cone Slalom",
+      "mecanica": "precisao",
+      "dificuldade": 2,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: building 6 cones and measuring both work; driving straight (automatic test) knocked down all 6, as expected.",
+      "objetivo": "Zigzag through the line of cones without knocking any down.",
+      "descricao": "Six cones in a line, one every 7 m. You drive.",
+      "controla": "The steering and the speed.",
+      "superar": "Zero cones knocked down.",
+      "materiais": [
+        "cones"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "Zigzag between the cones.",
+        "Measuring starts when the car moves and ends after 25 s."
+      ],
+      "comandos": [
+        "Set it up",
+        "Keyboard: arrows/WASD"
+      ],
+      "resultado": "The first time, it's normal to knock down 1 or 2 cones.",
+      "variacoes": [
+        "In Soap mode (Powers).",
+        "With the cones closer together."
+      ],
+      "requisitos": [
+        "45 m of free space"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "cones",
+        "substitutes": [
+          "trafficbarrel"
+        ],
+        "count": 6,
+        "spacing": 7,
+        "distance": 10,
+        "measure": "knocked",
+        "goal": 0,
+        "lowerIsBetter": true,
+        "duration": 25,
+        "mode": "prepare",
+        "unit": "cones"
+      }
+    },
+    {
+      "id": "pg-006",
+      "nome": "Box Wall",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 12 boxes moved 235.2 m in total at 50 km/h.",
+      "objetivo": "Scatter the cardboard box wall as far as you can.",
+      "descricao": "Twelve boxes stacked in four columns and three levels.",
+      "controla": "The launch speed.",
+      "superar": "Boxes move 40 m in total.",
+      "materiais": [
+        "cardboard_box"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The boxes settle. Then the car is launched.",
+        "See how many meters the boxes moved in total."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "At 50 km/h the boxes usually add up to dozens of meters.",
+      "variacoes": [
+        "Swap them for wooden crates.",
+        "In slow motion (time 25%)."
+      ],
+      "requisitos": [
+        "12 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "grid",
+        "material": "cardboard_box",
+        "substitutes": [
+          "metal_box",
+          "haybale"
+        ],
+        "count": 12,
+        "cols": 4,
+        "distance": 18,
+        "launch": {
+          "speed": 50
+        },
+        "measure": "moved",
+        "goal": 40,
+        "duration": 8
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Speed",
+          "opcoes": [
+            30,
+            50,
+            80
+          ],
+          "unidade": "km/h"
+        },
+        {
+          "campo": "time",
+          "nome": "Time",
+          "opcoes": [
+            1,
+            0.25
+          ],
+          "unidade": "×"
+        }
+      ]
+    },
+    {
+      "id": "pg-007",
+      "nome": "Metal Box Tower",
+      "mecanica": "montagem",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 3 of 5 boxes at 35 km/h; faster knocks down more.",
+      "objetivo": "Knock down the whole tower of 5 metal boxes.",
+      "descricao": "A tower of five 1 m boxes stacked up.",
+      "controla": "The speed.",
+      "superar": "5 of 5 boxes knocked down.",
+      "materiais": [
+        "metal_box"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build and wait for the tower to settle.",
+        "The car is launched at the bottom."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "A slow hit knocks down the top. A fast hit knocks down everything.",
+      "variacoes": [
+        "Start at 20 km/h and go up from there.",
+        "Moon gravity: the tower falls slowly."
+      ],
+      "requisitos": [
+        "5 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "stack",
+        "material": "metal_box",
+        "substitutes": [
+          "cardboard_box"
+        ],
+        "count": 5,
+        "distance": 16,
+        "launch": {
+          "speed": 35
+        },
+        "measure": "knocked",
+        "goal": 5,
+        "duration": 8,
+        "unit": "boxes"
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Speed",
+          "opcoes": [
+            20,
+            35,
+            60
+          ],
+          "unidade": "km/h"
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravity",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-008",
+      "nome": "Car Dominoes",
+      "mecanica": "reacao",
+      "dificuldade": 3,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 5 Covets moved 11.7 m in total at 40 km/h (build ~7 s, heavy scene confirmation).",
+      "objetivo": "Push a line of five cars with a single crash.",
+      "descricao": "Five Ibishu Covet cars in a line, almost touching. Your car hits the last one.",
+      "controla": "The crash speed.",
+      "superar": "Cars move 10 m in total (measured: 11.7 m at 40 km/h).",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build (heavy scene: confirm).",
+        "Wait for the cars to spawn (about 7 s).",
+        "Your car is launched and the energy passes from car to car."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "The crash travels down the line, and the first car moves less than the last one.",
+      "variacoes": [
+        "Faster.",
+        "In slow motion."
+      ],
+      "requisitos": [
+        "5 cars (heavy)",
+        "About 7 s to build"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "covet",
+        "substitutes": [
+          "pessima",
+          "autobello"
+        ],
+        "count": 5,
+        "spacing": 0.8,
+        "distance": 14,
+        "launch": {
+          "speed": 40
+        },
+        "measure": "moved",
+        "goal": 10,
+        "duration": 10
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Speed",
+          "opcoes": [
+            25,
+            40,
+            70
+          ],
+          "unidade": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "pg-009",
+      "nome": "Slow-Motion Pileup",
+      "mecanica": "colisao",
+      "dificuldade": 2,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 18.8 m in total with time at 25%; time went back to 1× at the end.",
+      "objetivo": "Watch every dent happen at 25% speed.",
+      "descricao": "Four sedans in a line, with simulation time at 25%.",
+      "controla": "The speed and the time.",
+      "superar": "15 m moved in total.",
+      "materiais": [
+        "pessima"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "Time slows down at launch.",
+        "Watch. At the end, time goes back to normal."
+      ],
+      "comandos": [
+        "Run",
+        "Keyboard: Alt+↓ also turns on slow motion"
+      ],
+      "resultado": "The cars crumple one after another, slowly.",
+      "variacoes": [
+        "Time at 10%.",
+        "Higher speed."
+      ],
+      "requisitos": [
+        "4 cars"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "pessima",
+        "substitutes": [
+          "covet",
+          "midsize"
+        ],
+        "count": 4,
+        "spacing": 1,
+        "distance": 16,
+        "launch": {
+          "speed": 60
+        },
+        "time": 0.25,
+        "measure": "moved",
+        "goal": 15,
+        "duration": 6
+      },
+      "variaveis": [
+        {
+          "campo": "time",
+          "nome": "Time",
+          "opcoes": [
+            0.25,
+            0.1
+          ],
+          "unidade": "×"
+        }
+      ]
+    },
+    {
+      "id": "pg-010",
+      "nome": "Barrel Rain",
+      "mecanica": "campos",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 8 of 8 barrels landed on their side (after fixing the starting tilt; before, they all landed standing up).",
+      "objetivo": "Bet how many barrels will land on their side.",
+      "descricao": "Eight metal barrels fall from 25 m high in a circle ahead.",
+      "controla": "Your bet and the height.",
+      "superar": "Get your bet right.",
+      "materiais": [
+        "barrels"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Say your guess out loud.",
+        "Tap Build: the barrels spawn up high and fall.",
+        "See how many ended up on their side."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "Most land on their side. Some stay standing.",
+      "variacoes": [
+        "On the Moon.",
+        "From 50 m."
+      ],
+      "requisitos": [
+        "8 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "rain",
+        "material": "barrels",
+        "substitutes": [
+          "trafficbarrel",
+          "cardboard_box"
+        ],
+        "count": 8,
+        "radius": 5,
+        "height": 25,
+        "distance": 15,
+        "seed": 11,
+        "measure": "flipped",
+        "goal": 4,
+        "duration": 6,
+        "unit": "on their side"
+      },
+      "variaveis": [
+        {
+          "campo": "height",
+          "nome": "Height",
+          "opcoes": [
+            10,
+            25,
+            50
+          ],
+          "unidade": "m"
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravity",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-011",
+      "nome": "Truck Rain",
+      "mecanica": "campos",
+      "dificuldade": 3,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 1 of 3 pickups flipped.",
+      "objetivo": "Watch three trucks fall from the sky and count the flipped ones.",
+      "descricao": "Three Gavril pickups spawn 20 m up in the air.",
+      "controla": "The height.",
+      "superar": "Guess how many flip.",
+      "materiais": [
+        "pickup"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build and confirm the heavy scene.",
+        "Move the camera back (C key).",
+        "Count the flips."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "Crushed pickups, some with their wheels up.",
+      "variacoes": [
+        "Moon gravity: a soft fall."
+      ],
+      "requisitos": [
+        "3 vehicles",
+        "About 4 s to build"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "rain",
+        "material": "pickup",
+        "substitutes": [
+          "covet",
+          "van"
+        ],
+        "count": 3,
+        "radius": 6,
+        "height": 20,
+        "distance": 22,
+        "seed": 5,
+        "measure": "flipped",
+        "goal": 1,
+        "duration": 7,
+        "unit": "flipped"
+      }
+    },
+    {
+      "id": "pg-012",
+      "nome": "Barrel Tornado",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: barrels reached 11.6 m high.",
+      "objetivo": "Make the tornado lift a barrel 10 m high.",
+      "descricao": "Ten scattered barrels. Spinning and upward forces act like a tornado.",
+      "controla": "How strong the tornado is.",
+      "superar": "10 m max height.",
+      "materiais": [
+        "trafficbarrel"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The tornado starts by itself and lasts 10 s.",
+        "See the highest point reached."
+      ],
+      "comandos": [
+        "Run",
+        "Engine: forces applied every frame"
+      ],
+      "resultado": "Barrels spinning and rising in a spiral.",
+      "variacoes": [
+        "Power 1.5×.",
+        "On the Moon."
+      ],
+      "requisitos": [
+        "10 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "scatter",
+        "material": "trafficbarrel",
+        "substitutes": [
+          "cones",
+          "cardboard_box"
+        ],
+        "count": 10,
+        "radius": 7,
+        "distance": 18,
+        "seed": 3,
+        "effect": "tornado",
+        "measure": "objectPeak",
+        "goal": 10,
+        "duration": 10
+      },
+      "variaveis": [
+        {
+          "campo": "effectPower",
+          "nome": "Power",
+          "opcoes": [
+            0.7,
+            1,
+            1.5
+          ],
+          "unidade": "×"
+        }
+      ]
+    },
+    {
+      "id": "pg-013",
+      "nome": "Car Tornado",
+      "mecanica": "campos",
+      "dificuldade": 3,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: cars reached 28.6 m high.",
+      "objetivo": "Lift real cars with the tornado.",
+      "descricao": "Four small cars in the middle of a stronger tornado.",
+      "controla": "The power.",
+      "superar": "6 m high.",
+      "materiais": [
+        "autobello"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build and confirm.",
+        "Move the camera back.",
+        "Watch the cars spin."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "Cars dragged in a circle and lifted up.",
+      "variacoes": [
+        "Power 1.5×."
+      ],
+      "requisitos": [
+        "4 cars"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "scatter",
+        "material": "autobello",
+        "substitutes": [
+          "covet",
+          "wigeon"
+        ],
+        "count": 4,
+        "radius": 9,
+        "distance": 22,
+        "seed": 9,
+        "effect": "tornado",
+        "effectPower": 1.4,
+        "measure": "objectPeak",
+        "goal": 6,
+        "duration": 10
+      }
+    },
+    {
+      "id": "pg-014",
+      "nome": "Box Vortex",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 12 of 12 boxes ended up in the center.",
+      "objetivo": "Pull 8 boxes to the center with an attraction field.",
+      "descricao": "Twelve boxes spread over a 14 m radius get pulled to one point.",
+      "controla": "How strong the field is.",
+      "superar": "8 boxes less than 6 m from the center.",
+      "materiais": [
+        "cardboard_box"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The vortex turns on by itself.",
+        "Count the boxes in the center."
+      ],
+      "comandos": [
+        "Run",
+        "Engine: obj:setPlanets (same feature as the built-in force field)"
+      ],
+      "resultado": "The boxes slide and fly to the center.",
+      "variacoes": [
+        "Power 2×."
+      ],
+      "requisitos": [
+        "12 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "scatter",
+        "material": "cardboard_box",
+        "substitutes": [
+          "trafficbarrel"
+        ],
+        "count": 12,
+        "radius": 14,
+        "distance": 20,
+        "seed": 21,
+        "effect": "vortex",
+        "measure": "gathered",
+        "goal": 8,
+        "duration": 10,
+        "unit": "boxes"
+      },
+      "variaveis": [
+        {
+          "campo": "effectPower",
+          "nome": "Power",
+          "opcoes": [
+            0.5,
+            1,
+            2
+          ],
+          "unidade": "×"
+        }
+      ]
+    },
+    {
+      "id": "pg-015",
+      "nome": "Repel Field",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: tires moved 519.5 m away in total.",
+      "objetivo": "Push a ring of tires away from the center.",
+      "descricao": "Ten tire stacks in a circle. An invisible field pushes them out.",
+      "controla": "The power.",
+      "superar": "30 m moved in total.",
+      "materiais": [
+        "tirestacks"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The field turns on by itself.",
+        "Watch the tires run away."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "The tires spread out in every direction.",
+      "variacoes": [
+        "Power 2×."
+      ],
+      "requisitos": [
+        "10 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "ring",
+        "material": "tirestacks",
+        "substitutes": [
+          "trafficbarrel"
+        ],
+        "count": 10,
+        "radius": 6,
+        "distance": 18,
+        "effect": "repel",
+        "measure": "moved",
+        "goal": 30,
+        "duration": 8
+      }
+    },
+    {
+      "id": "pg-016",
+      "nome": "Shockwave",
+      "mecanica": "campos",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: barrels moved 500.9 m in total.",
+      "objetivo": "Scatter a ring of barrels with a blast of air.",
+      "descricao": "Twelve barrels around a spot ahead. A wave comes out of your car.",
+      "controla": "How strong the wave is.",
+      "superar": "50 m moved in total.",
+      "materiais": [
+        "barrels"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The wave fires after 1 s.",
+        "Watch the barrels fly."
+      ],
+      "comandos": [
+        "Run",
+        "Also in Powers → Shockwave"
+      ],
+      "resultado": "The closest barrels fly the farthest.",
+      "variacoes": [
+        "Power 2×.",
+        "On the Moon."
+      ],
+      "requisitos": [
+        "12 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "ring",
+        "material": "barrels",
+        "substitutes": [
+          "trafficbarrel"
+        ],
+        "count": 12,
+        "radius": 5,
+        "distance": 9,
+        "effect": "shockwave",
+        "effectDelay": 1,
+        "measure": "moved",
+        "goal": 50,
+        "duration": 7
+      },
+      "variaveis": [
+        {
+          "campo": "effectPower",
+          "nome": "Power",
+          "opcoes": [
+            0.5,
+            1,
+            2
+          ],
+          "unidade": "×"
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravity",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-017",
+      "nome": "Zero-Gravity Bus",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: the bus rose 17.6 m with zero gravity; gravity restored.",
+      "objetivo": "Make a whole bus float 10 m up.",
+      "descricao": "A city bus gets a little push up with gravity turned off.",
+      "controla": "Nothing: just watch and predict.",
+      "superar": "10 m high.",
+      "materiais": [
+        "citybus"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "Gravity goes to zero and the bus rises slowly.",
+        "At the end, gravity comes back."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "The bus keeps rising until gravity comes back.",
+      "variacoes": [
+        "Light reverse gravity."
+      ],
+      "requisitos": [
+        "1 bus"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "citybus",
+        "substitutes": [
+          "van"
+        ],
+        "count": 1,
+        "distance": 20,
+        "gravity": 0,
+        "effect": "catapult",
+        "launch": {
+          "speed": 0,
+          "up": 3,
+          "target": "objects"
+        },
+        "measure": "objectPeak",
+        "goal": 10,
+        "duration": 6
+      }
+    },
+    {
+      "id": "pg-018",
+      "nome": "Barrel Catapult",
+      "mecanica": "saltos",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: barrels moved 271.6 m in total.",
+      "objetivo": "Throw five barrels as far as you can.",
+      "descricao": "Barrels in a line get a push forward and up, like a catapult.",
+      "controla": "The angle (upward force).",
+      "superar": "150 m in total.",
+      "materiais": [
+        "barrels"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The barrels are thrown.",
+        "Compare the distance."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "More upward force = a higher flight, but not always a longer one.",
+      "variacoes": [
+        "Upward force 8, 14 and 20 m/s.",
+        "On the Moon."
+      ],
+      "requisitos": [
+        "5 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "barrels",
+        "substitutes": [
+          "trafficbarrel"
+        ],
+        "count": 5,
+        "spacing": 1.5,
+        "distance": 10,
+        "effect": "catapult",
+        "launch": {
+          "speed": 60,
+          "up": 14,
+          "target": "objects"
+        },
+        "measure": "moved",
+        "goal": 150,
+        "duration": 8
+      },
+      "variaveis": [
+        {
+          "campo": "launch.up",
+          "nome": "Upward",
+          "opcoes": [
+            8,
+            14,
+            20
+          ],
+          "unidade": "m/s"
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravity",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-019",
+      "nome": "Hyperspeed Ramp",
+      "mecanica": "saltos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: peak of 2.4 m at 100 km/h (low ramp, 7°).",
+      "objetivo": "Fly higher than 2.5 m off a metal ramp.",
+      "descricao": "A 10 m ramp ahead. The car is launched straight at it.",
+      "controla": "The speed.",
+      "superar": "2.5 m (the ramp is low: 1.25 m over 10 m).",
+      "materiais": [
+        "metal_ramp"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Line up the car and tap Build.",
+        "The car is launched.",
+        "Read the max height."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "Measured: 2.4 m peak at 100 km/h. The ramp is only 7°, so more speed gives you more distance than height.",
+      "variacoes": [
+        "100, 160 and 250 km/h.",
+        "On the Moon (next card)."
+      ],
+      "requisitos": [
+        "80 m of space"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "metal_ramp",
+        "substitutes": [
+          "flipramp"
+        ],
+        "count": 1,
+        "distance": 25,
+        "launch": {
+          "speed": 100
+        },
+        "measure": "peak",
+        "goal": 2.5,
+        "duration": 7
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Speed",
+          "opcoes": [
+            100,
+            160,
+            250
+          ],
+          "unidade": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "pg-020",
+      "nome": "Moon Ramp",
+      "mecanica": "saltos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: peak of 7.6 m at 80 km/h in Moon gravity.",
+      "objetivo": "Fly higher than 7 m with the same ramp, but on the Moon.",
+      "descricao": "Just like the ramp, but with Moon gravity during the jump.",
+      "controla": "The speed.",
+      "superar": "7 m (measured: 7.6 m at 80 km/h — three times the ramp on Earth).",
+      "materiais": [
+        "metal_ramp"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "Gravity turns into Moon gravity at launch.",
+        "Compare with the normal ramp."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "On the Moon the same jump goes much higher and takes longer to come down.",
+      "variacoes": [
+        "Zero gravity (careful!)."
+      ],
+      "requisitos": [
+        "80 m of space"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "metal_ramp",
+        "substitutes": [
+          "flipramp"
+        ],
+        "count": 1,
+        "distance": 25,
+        "launch": {
+          "speed": 80
+        },
+        "gravity": -1.62,
+        "measure": "peak",
+        "goal": 7,
+        "duration": 10
+      }
+    },
+    {
+      "id": "pg-021",
+      "nome": "Giant Trampoline",
+      "mecanica": "saltos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: peak of 5.1 m and a landing on the trampoline.",
+      "objetivo": "Jump 5 m and land on a trampoline without denting the car.",
+      "descricao": "A 12 m trampoline. The car jumps and lands on it.",
+      "controla": "How strong the jump is.",
+      "superar": "5 m peak and a clean landing.",
+      "materiais": [
+        "trampoline"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The car is launched onto the trampoline.",
+        "See how high it bounces."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "Measured: 5.1 m peak (the jump itself). The mat sinks, softens the fall and gives back a smaller bounce.",
+      "variacoes": [
+        "On the Moon."
+      ],
+      "requisitos": [
+        "40 m of space"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "trampoline",
+        "count": 1,
+        "distance": 6,
+        "launch": {
+          "speed": 25,
+          "up": 10
+        },
+        "measure": "peak",
+        "goal": 5,
+        "duration": 8
+      }
+    },
+    {
+      "id": "pg-022",
+      "nome": "Rocket Car",
+      "mecanica": "campos",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 254 km/h (after the fix; before, the handbrake limited it to 73 km/h).",
+      "objetivo": "Reach 150 km/h using only the rocket.",
+      "descricao": "A steady push of 25 m/s² for 3 s.",
+      "controla": "How strong the rocket is.",
+      "superar": "150 km/h.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "200 m clear straight",
+      "passos": [
+        "Point at a long straight.",
+        "Tap Build (nothing is created).",
+        "The rocket turns on by itself."
+      ],
+      "comandos": [
+        "Run",
+        "Also in Powers → Rocket"
+      ],
+      "resultado": "3 s of rocket takes you past 200 km/h.",
+      "variacoes": [
+        "Power 0.5×."
+      ],
+      "requisitos": [
+        "Clear straight"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "effect": "rocket",
+        "measure": "speed",
+        "goal": 150,
+        "duration": 6,
+        "unit": "km/h"
+      },
+      "variaveis": [
+        {
+          "campo": "effectPower",
+          "nome": "Power",
+          "opcoes": [
+            0.5,
+            1
+          ],
+          "unidade": "×"
+        }
+      ]
+    },
+    {
+      "id": "pg-023",
+      "nome": "Superhero Flight",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: the car hovered and rose 37.6 m.",
+      "objetivo": "Hover in the air and rise 20 m.",
+      "descricao": "The car cancels its own gravity for 12 s and gets an upward push.",
+      "controla": "The pushes in Powers during the flight.",
+      "superar": "20 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Open area",
+      "passos": [
+        "Tap Build.",
+        "The car takes off and hovers.",
+        "Use the pushes to steer."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "The car rises slowly and keeps floating.",
+      "variacoes": [
+        "No push: it just floats."
+      ],
+      "requisitos": [
+        "Open area"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "effect": "hover",
+        "launch": {
+          "speed": 0,
+          "up": 3
+        },
+        "measure": "peak",
+        "goal": 20,
+        "duration": 12
+      }
+    },
+    {
+      "id": "pg-024",
+      "nome": "Car Meteor",
+      "mecanica": "campos",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: peak of 8.0 m (theory: 20²/(2·25) = 8 m).",
+      "objetivo": "Predict how high a jump goes with extreme gravity.",
+      "descricao": "A 20 m/s jump with -25 m/s² gravity: it goes up a little and crashes down.",
+      "controla": "Your guess.",
+      "superar": "Guess close to 8 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Open area",
+      "passos": [
+        "Guess the height.",
+        "Tap Build.",
+        "Compare: h = v²/(2g) = 8 m."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "About 8 m and a really hard fall.",
+      "variacoes": [
+        "Earth gravity: more than 20 m."
+      ],
+      "requisitos": [
+        "Open area"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "gravity": -25,
+        "launch": {
+          "speed": 0,
+          "up": 20
+        },
+        "measure": "peak",
+        "goal": 8,
+        "duration": 5
+      }
+    },
+    {
+      "id": "pg-025",
+      "nome": "Soap Braking",
+      "mecanica": "precisao",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: slid 86.2 m with friction at 15%; friction restored.",
+      "objetivo": "See how far the car slides on a slippery floor.",
+      "descricao": "Ground friction at 15% of normal. The car brakes hard after 0.5 s.",
+      "controla": "The speed.",
+      "superar": "Slide more than 40 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Clear straight",
+      "passos": [
+        "Tap Build.",
+        "Launch at 50 km/h, then full brakes.",
+        "At the end, friction goes back to normal."
+      ],
+      "comandos": [
+        "Run",
+        "Powers → Soap"
+      ],
+      "resultado": "It slides many times farther than on normal ground (measured: 41 m vs. 13 m at 40 km/h).",
+      "variacoes": [
+        "Compare with Super Grip."
+      ],
+      "requisitos": [
+        "80 m straight"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "friction": 0.15,
+        "launch": {
+          "speed": 50
+        },
+        "effect": "brake",
+        "effectDelay": 0.5,
+        "measure": "distance",
+        "goal": 40,
+        "duration": 8
+      }
+    },
+    {
+      "id": "pg-026",
+      "nome": "Super Grip",
+      "mecanica": "precisao",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: stopped in 3.4 m with 2.5× friction.",
+      "objetivo": "Stop in less than 12 m with sticky tires.",
+      "descricao": "Ground friction 2.5×. Same braking as the soap experiment.",
+      "controla": "The speed.",
+      "superar": "Less than 12 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Clear straight",
+      "passos": [
+        "Tap Build.",
+        "Compare with the soap one."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "A short, sudden stop.",
+      "variacoes": [
+        "On the Moon: grip helps less."
+      ],
+      "requisitos": [
+        "40 m straight"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "friction": 2.5,
+        "launch": {
+          "speed": 50
+        },
+        "effect": "brake",
+        "effectDelay": 0.5,
+        "measure": "distance",
+        "goal": 12,
+        "lowerIsBetter": true,
+        "duration": 6
+      }
+    },
+    {
+      "id": "pg-027",
+      "nome": "Moon Braking",
+      "mecanica": "precisao",
+      "dificuldade": 2,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: slid 90.3 m in Moon gravity.",
+      "objetivo": "Find out why it's hard to brake with little gravity.",
+      "descricao": "Same braking, but in Moon gravity: the tire presses less on the ground.",
+      "controla": "The speed.",
+      "superar": "Predict: more or less than 30 m?",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Clear straight",
+      "passos": [
+        "Guess.",
+        "Tap Build.",
+        "Compare with Earth."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "On the Moon the car slides a lot more.",
+      "variacoes": [
+        "Extreme gravity (-25)."
+      ],
+      "requisitos": [
+        "80 m straight"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "gravity": -1.62,
+        "launch": {
+          "speed": 50
+        },
+        "effect": "brake",
+        "effectDelay": 0.5,
+        "measure": "distance",
+        "goal": 30,
+        "duration": 10
+      },
+      "variaveis": [
+        {
+          "campo": "gravity",
+          "nome": "Gravity",
+          "opcoes": [
+            -1.62,
+            -9.81,
+            -25
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-028",
+      "nome": "Escape the Chaser",
+      "mecanica": "ia",
+      "dificuldade": 3,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: the AI chased without roads and caught the car driving straight toward it in 2.9 s (automatic test).",
+      "objetivo": "Escape from an AI car for 30 s without getting caught.",
+      "descricao": "An AI-controlled Covet spawns ahead and chases you.",
+      "controla": "Your car.",
+      "superar": "30 s without letting it touch you (3 m).",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Grid, Small, Pure (works without roads)",
+      "passos": [
+        "Tap Build.",
+        "Speed up to start the clock.",
+        "Get away! It ends if it gets within 3 m."
+      ],
+      "comandos": [
+        "Set it up",
+        "AI: ai.setMode('chase')"
+      ],
+      "resultado": "The AI takes shortcuts. Zigzags help.",
+      "variacoes": [
+        "Two chasers (Arena)."
+      ],
+      "requisitos": [
+        "1 car"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "covet",
+        "substitutes": [
+          "pessima"
+        ],
+        "count": 1,
+        "distance": 40,
+        "yaw": 3.1416,
+        "ai": {
+          "mode": "chase"
+        },
+        "measure": "survive",
+        "goal": 30,
+        "duration": 30,
+        "mode": "prepare"
+      }
+    },
+    {
+      "id": "pg-029",
+      "nome": "Catch the Runaway",
+      "mecanica": "ia",
+      "dificuldade": 3,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: the AI ran away for 40 s without being caught at 35 km/h (automatic test).",
+      "objetivo": "Catch a car that runs away from you.",
+      "descricao": "An AI Covet runs away. Get close to it (3 m) as fast as you can.",
+      "controla": "Your car.",
+      "superar": "Less than 20 s.",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "Speed up and chase it."
+      ],
+      "comandos": [
+        "Set it up",
+        "AI: ai.setMode('flee')"
+      ],
+      "resultado": "It runs in a straight line. Cut inside the turns.",
+      "variacoes": [
+        "Use Hyperacceleration (Powers)."
+      ],
+      "requisitos": [
+        "1 car"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "covet",
+        "substitutes": [
+          "pessima"
+        ],
+        "count": 1,
+        "distance": 15,
+        "ai": {
+          "mode": "flee"
+        },
+        "measure": "survive",
+        "goal": 20,
+        "lowerIsBetter": true,
+        "duration": 40,
+        "mode": "prepare",
+        "unit": "s"
+      }
+    },
+    {
+      "id": "pg-030",
+      "nome": "Chaser Arena",
+      "mecanica": "ia",
+      "dificuldade": 4,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 4 chasers caught the car driving straight in 1.3 s.",
+      "objetivo": "Survive 20 s with four AI cars after you.",
+      "descricao": "Four cars in a circle ahead. All of them chase you.",
+      "controla": "Your car.",
+      "superar": "20 s.",
+      "materiais": [
+        "autobello"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build and confirm.",
+        "Speed up: the chasers take off.",
+        "Dodge!"
+      ],
+      "comandos": [
+        "Set it up"
+      ],
+      "resultado": "They crash into each other trying to catch you.",
+      "variacoes": [
+        "Use Repel (Powers)."
+      ],
+      "requisitos": [
+        "4 cars"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "ring",
+        "material": "autobello",
+        "substitutes": [
+          "covet",
+          "wigeon"
+        ],
+        "count": 4,
+        "radius": 18,
+        "distance": 30,
+        "ai": {
+          "mode": "chase"
+        },
+        "measure": "survive",
+        "goal": 20,
+        "duration": 30,
+        "mode": "prepare"
+      }
+    },
+    {
+      "id": "pg-031",
+      "nome": "Convoy",
+      "mecanica": "ia",
+      "dificuldade": 2,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 3 cars followed; the simulated child only gave one push (21.9 m).",
+      "objetivo": "Lead three cars that follow you for 300 m.",
+      "descricao": "Three AI cars in follow mode.",
+      "controla": "The path.",
+      "superar": "300 m driven.",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "Drive slowly and make turns.",
+        "Watch the convoy."
+      ],
+      "comandos": [
+        "Set it up",
+        "AI: ai.setMode('follow')"
+      ],
+      "resultado": "They follow your trail.",
+      "variacoes": [
+        "Drive a figure eight."
+      ],
+      "requisitos": [
+        "3 cars"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "covet",
+        "substitutes": [
+          "pessima"
+        ],
+        "count": 3,
+        "spacing": 6,
+        "distance": 12,
+        "ai": {
+          "mode": "follow"
+        },
+        "measure": "distance",
+        "goal": 300,
+        "duration": 45,
+        "mode": "prepare"
+      }
+    },
+    {
+      "id": "pg-032",
+      "nome": "Bumper Car Battle",
+      "mecanica": "ia",
+      "dificuldade": 3,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 6 Autobellos chased; 0 flipped in that attempt.",
+      "objetivo": "Make two little AI cars flip over.",
+      "descricao": "Six Autobellos chase you and bump into each other.",
+      "controla": "Your car.",
+      "superar": "2 flipped.",
+      "materiais": [
+        "autobello"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build and confirm.",
+        "Drive right through them.",
+        "Count the flipped ones at the end."
+      ],
+      "comandos": [
+        "Set it up"
+      ],
+      "resultado": "Group crashes. Sometimes one flips.",
+      "variacoes": [
+        "Turn on Repel."
+      ],
+      "requisitos": [
+        "6 cars (heavy)"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": false
+      },
+      "cena": {
+        "pattern": "ring",
+        "material": "autobello",
+        "substitutes": [
+          "wigeon",
+          "covet"
+        ],
+        "count": 6,
+        "radius": 14,
+        "distance": 26,
+        "ai": {
+          "mode": "chase"
+        },
+        "measure": "flipped",
+        "goal": 2,
+        "duration": 40,
+        "mode": "prepare",
+        "unit": "flipped"
+      }
+    },
+    {
+      "id": "pg-033",
+      "nome": "Strength Test",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: the Covet was pushed 23 m at 60 km/h.",
+      "objetivo": "Push a parked car 15 m with one crash.",
+      "descricao": "A parked Covet ahead. You crash into it.",
+      "controla": "The speed (and the car you use).",
+      "superar": "15 m.",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "Launch at 60 km/h.",
+        "Switch cars and do it again to compare."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "Heavy cars push it farther.",
+      "variacoes": [
+        "Use a truck as your car."
+      ],
+      "requisitos": [
+        "1 car"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "covet",
+        "substitutes": [
+          "pessima"
+        ],
+        "count": 1,
+        "distance": 18,
+        "launch": {
+          "speed": 60
+        },
+        "measure": "moved",
+        "goal": 15,
+        "duration": 8
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Speed",
+          "opcoes": [
+            30,
+            60,
+            90
+          ],
+          "unidade": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "pg-034",
+      "nome": "Tire Wall",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: tires moved 98.1 m in total at 50 km/h.",
+      "objetivo": "Smash through a wall of tire stacks.",
+      "descricao": "Eight tire stacks in four columns and two levels.",
+      "controla": "The speed.",
+      "superar": "25 m in total.",
+      "materiais": [
+        "tirestacks"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The car is launched.",
+        "Compare with the box wall."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "Tires cushion the hit: the car loses speed fast.",
+      "variacoes": [
+        "Higher speed."
+      ],
+      "requisitos": [
+        "8 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "grid",
+        "material": "tirestacks",
+        "substitutes": [
+          "haybale"
+        ],
+        "count": 8,
+        "cols": 4,
+        "distance": 18,
+        "launch": {
+          "speed": 50
+        },
+        "measure": "moved",
+        "goal": 25,
+        "duration": 8
+      }
+    },
+    {
+      "id": "pg-035",
+      "nome": "Barrier Breaker",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 2 of 5 barriers at 55 km/h.",
+      "objetivo": "Knock down all the plastic barriers in a row.",
+      "descricao": "Five plastic barriers side by side.",
+      "controla": "The speed.",
+      "superar": "3 knocked down (measured: 2 at 55 km/h).",
+      "materiais": [
+        "barrier_plastic"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The car is launched at the middle of the row."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "The middle ones fly. The ones at the ends sometimes stay.",
+      "variacoes": [
+        "Slower: how many fall?"
+      ],
+      "requisitos": [
+        "5 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "grid",
+        "material": "barrier_plastic",
+        "substitutes": [
+          "barrier",
+          "crowdbarrier"
+        ],
+        "count": 5,
+        "cols": 5,
+        "distance": 18,
+        "launch": {
+          "speed": 55
+        },
+        "measure": "knocked",
+        "goal": 3,
+        "duration": 7,
+        "unit": "barriers"
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Speed",
+          "opcoes": [
+            55,
+            90,
+            130
+          ],
+          "unidade": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "pg-036",
+      "nome": "Piano Drop",
+      "mecanica": "saltos",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: the piano tipped over when dropped from 15 m.",
+      "objetivo": "Bet whether the piano lands upright or tips over.",
+      "descricao": "A piano dropped from 15 m high.",
+      "controla": "The height.",
+      "superar": "Get your bet right.",
+      "materiais": [
+        "piano"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Place your bet.",
+        "Tap Build.",
+        "See how it falls."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "It depends on the height and how it spins.",
+      "variacoes": [
+        "A fridge instead of a piano."
+      ],
+      "requisitos": [
+        "1 object"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "rain",
+        "material": "piano",
+        "substitutes": [
+          "fridge"
+        ],
+        "count": 1,
+        "radius": 0,
+        "height": 15,
+        "distance": 12,
+        "seed": 2,
+        "measure": "flipped",
+        "goal": 0,
+        "lowerIsBetter": true,
+        "duration": 5,
+        "unit": "tipped over"
+      },
+      "variaveis": [
+        {
+          "campo": "material",
+          "nome": "Object",
+          "opcoes": [
+            "piano",
+            "fridge"
+          ]
+        },
+        {
+          "campo": "height",
+          "nome": "Height",
+          "opcoes": [
+            5,
+            15,
+            40
+          ],
+          "unidade": "m"
+        }
+      ]
+    },
+    {
+      "id": "pg-037",
+      "nome": "Flying Dino",
+      "mecanica": "colisao",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: the dino flew 2.9 m at 70 km/h.",
+      "objetivo": "Make the dinosaur fly 3 m high with one crash.",
+      "descricao": "A giant toy dinosaur ahead.",
+      "controla": "The speed.",
+      "superar": "2.5 m dino height (measured: 2.9 m at 70 km/h).",
+      "materiais": [
+        "dino"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The car is launched.",
+        "Read how high the dino flew."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "Fast crashes send the dino flying.",
+      "variacoes": [
+        "40, 70, 100 km/h."
+      ],
+      "requisitos": [
+        "1 object"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "single",
+        "material": "dino",
+        "substitutes": [
+          "christmas_tree"
+        ],
+        "count": 1,
+        "distance": 18,
+        "launch": {
+          "speed": 70
+        },
+        "measure": "objectPeak",
+        "goal": 2.5,
+        "duration": 7
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Speed",
+          "opcoes": [
+            40,
+            70,
+            100
+          ],
+          "unidade": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "pg-038",
+      "nome": "Fridge Dominoes",
+      "mecanica": "reacao",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 5 of 8 fridges fell in a chain at 15 km/h.",
+      "objetivo": "One gentle bump knocks down the whole line of 8 fridges.",
+      "descricao": "Tall, thin fridges in a line, like dominoes.",
+      "controla": "The speed (go slow!).",
+      "superar": "5 knocked down (measured: 5 of 8 at 15 km/h). Try for the whole line.",
+      "materiais": [
+        "fridge"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The car slowly bumps the first one.",
+        "Watch the chain reaction."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "Each one falls on the next until the end of the line.",
+      "variacoes": [
+        "More space between them.",
+        "On the Moon: natural slow-motion dominoes."
+      ],
+      "requisitos": [
+        "8 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "fridge",
+        "substitutes": [
+          "porta_potty",
+          "trashbin"
+        ],
+        "count": 8,
+        "spacing": 0.55,
+        "distance": 12,
+        "launch": {
+          "speed": 15
+        },
+        "measure": "knocked",
+        "goal": 5,
+        "duration": 10,
+        "unit": "fridges"
+      },
+      "variaveis": [
+        {
+          "campo": "launch.speed",
+          "nome": "Speed",
+          "opcoes": [
+            10,
+            15,
+            25
+          ],
+          "unidade": "km/h"
+        },
+        {
+          "campo": "gravity",
+          "nome": "Gravity",
+          "opcoes": [
+            -9.81,
+            -1.62
+          ],
+          "unidade": "m/s²"
+        }
+      ]
+    },
+    {
+      "id": "pg-039",
+      "nome": "Chain of Balls",
+      "mecanica": "reacao",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: balls moved 133.8 m in total.",
+      "objetivo": "Make the giant balls roll 40 m in total.",
+      "descricao": "Four giant balls in a line. The hit passes from one to the next.",
+      "controla": "The speed.",
+      "superar": "40 m in total.",
+      "materiais": [
+        "ball"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The car hits the first ball."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "The balls roll far, losing almost no energy.",
+      "variacoes": [
+        "Faster."
+      ],
+      "requisitos": [
+        "4 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "ball",
+        "count": 4,
+        "spacing": 0.4,
+        "distance": 14,
+        "launch": {
+          "speed": 35
+        },
+        "measure": "moved",
+        "goal": 40,
+        "duration": 10
+      }
+    },
+    {
+      "id": "pg-040",
+      "nome": "Giant Tire Tower",
+      "mecanica": "montagem",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 2 of 5 tires at 40 km/h.",
+      "objetivo": "Knock down a tower of 5 tractor tires.",
+      "descricao": "Huge tires lying flat, one on top of another.",
+      "controla": "The speed.",
+      "superar": "3 tires (measured: 2 at 40 km/h).",
+      "materiais": [
+        "large_tire"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build and wait for it to settle.",
+        "The car is launched."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "The tower slides and spreads out.",
+      "variacoes": [
+        "Moon gravity."
+      ],
+      "requisitos": [
+        "5 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "stack",
+        "material": "large_tire",
+        "substitutes": [
+          "tirestacks"
+        ],
+        "count": 5,
+        "distance": 16,
+        "launch": {
+          "speed": 40
+        },
+        "measure": "knocked",
+        "goal": 3,
+        "duration": 8,
+        "unit": "tires"
+      }
+    },
+    {
+      "id": "pg-041",
+      "nome": "Frozen Rain",
+      "mecanica": "campos",
+      "dificuldade": 1,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 6 boxes frozen in the air; total movement 0.9 m.",
+      "objetivo": "Freeze falling boxes in mid-air.",
+      "descricao": "Boxes fall and get frozen one by one, using per-vehicle freezing.",
+      "controla": "Nothing: just watch and take a photo (Ctrl+Alt+P).",
+      "superar": "No box moves after freezing.",
+      "materiais": [
+        "cardboard_box"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The boxes spawn up high and get frozen.",
+        "Use photo mode to take a picture."
+      ],
+      "comandos": [
+        "Run",
+        "Engine: core_vehicleBridge setFreeze"
+      ],
+      "resultado": "Boxes stay still in the air until the end.",
+      "variacoes": [
+        "Barrels instead of boxes."
+      ],
+      "requisitos": [
+        "6 objects"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "rain",
+        "material": "cardboard_box",
+        "substitutes": [
+          "barrels"
+        ],
+        "count": 6,
+        "radius": 4,
+        "height": 8,
+        "distance": 14,
+        "seed": 4,
+        "effect": "freeze",
+        "measure": "moved",
+        "goal": 1,
+        "lowerIsBetter": true,
+        "duration": 5
+      }
+    },
+    {
+      "id": "pg-042",
+      "nome": "Extreme Slow Motion",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 125.8 m in 5 s of simulation at 5% (94 s of real time).",
+      "objetivo": "Predict how far a car at 100 km/h goes in 5 s of simulation.",
+      "descricao": "Time at 5%: 5 s of simulation become 100 s of real time.",
+      "controla": "Your guess.",
+      "superar": "Guess close to 125 m (measured: 125.8 m).",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "200 m clear straight",
+      "passos": [
+        "Guess.",
+        "Tap Build.",
+        "Wait (it's slow!) or tap End."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "About 130 m: simulation time is what counts.",
+      "variacoes": [
+        "Time 25%."
+      ],
+      "requisitos": [
+        "Clear straight"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "time": 0.05,
+        "launch": {
+          "speed": 100
+        },
+        "measure": "distance",
+        "goal": 120,
+        "duration": 5
+      }
+    },
+    {
+      "id": "pg-043",
+      "nome": "Reverse Gravity",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 1,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: peak of 10 m (theory ≈ 9 m).",
+      "objetivo": "Rise 9 m with gravity pulling up for 3 s.",
+      "descricao": "Gravity +2 m/s² for 3 s. Then it goes back.",
+      "controla": "Your guess.",
+      "superar": "9 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Open area",
+      "passos": [
+        "Tap Build.",
+        "The car falls up.",
+        "Gravity comes back and it comes down."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "About 9 m (½·2·3²).",
+      "variacoes": [
+        "Upside-Down Elevator (mission)."
+      ],
+      "requisitos": [
+        "A map that allows changing gravity"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "none",
+        "count": 0,
+        "distance": 5,
+        "gravity": 2,
+        "measure": "peak",
+        "goal": 9,
+        "duration": 3
+      }
+    },
+    {
+      "id": "pg-044",
+      "nome": "Car Magnet",
+      "mecanica": "campos",
+      "dificuldade": 2,
+      "duracaoMin": 2,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: all 3 cars stuck to yours (distance 0 m); field turned off at the end.",
+      "objetivo": "Pull three cars to you with the force field.",
+      "descricao": "Three cars in a line. The game's built-in force field (attract mode) turns on.",
+      "controla": "You can drive to drag them along.",
+      "superar": "Closest car less than 4 m away.",
+      "materiais": [
+        "covet"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build.",
+        "The magnet turns on.",
+        "Drive and watch the cars come after you."
+      ],
+      "comandos": [
+        "Run",
+        "Game radial menu: Fun Stuff → Forces → Force Field"
+      ],
+      "resultado": "The cars slide until they stick to you.",
+      "variacoes": [
+        "Switch to Repel in Powers."
+      ],
+      "requisitos": [
+        "3 cars"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "line",
+        "material": "covet",
+        "substitutes": [
+          "pessima"
+        ],
+        "count": 3,
+        "spacing": 4,
+        "distance": 16,
+        "effect": "magnet",
+        "measure": "gap",
+        "goal": 4,
+        "lowerIsBetter": true,
+        "duration": 10,
+        "ai": null
+      }
+    },
+    {
+      "id": "pg-045",
+      "nome": "Car Tower",
+      "mecanica": "montagem",
+      "dificuldade": 4,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: 2 of 3 cars knocked down.",
+      "objetivo": "Stack three cars and knock the tower down.",
+      "descricao": "Three small cars stacked up. You hit the bottom.",
+      "controla": "The speed.",
+      "superar": "2 cars knocked down (measured: 2 of 3).",
+      "materiais": [
+        "autobello"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build and confirm (the cars spawn up high).",
+        "Wait for it to settle.",
+        "The car is launched."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "The tower wobbles and collapses.",
+      "variacoes": [
+        "On the Moon."
+      ],
+      "requisitos": [
+        "3 cars"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "stack",
+        "material": "autobello",
+        "substitutes": [
+          "wigeon"
+        ],
+        "count": 3,
+        "distance": 18,
+        "launch": {
+          "speed": 45
+        },
+        "measure": "knocked",
+        "goal": 2,
+        "duration": 9,
+        "unit": "cars"
+      }
+    },
+    {
+      "id": "pg-046",
+      "nome": "Car vs. Bus Pile",
+      "mecanica": "colisao",
+      "dificuldade": 4,
+      "duracaoMin": 3,
+      "evidencia": "BeamNG 0.40.6, Grid, Small, 2026-11-28: the 3 buses moved only 2 m in total: lots of mass.",
+      "objetivo": "Move a pyramid of three buses with your car.",
+      "descricao": "Two buses on the ground and one on top.",
+      "controla": "The speed.",
+      "superar": "2 m in total (measured: 2 m at 120 km/h).",
+      "materiais": [
+        "citybus"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Tap Build and confirm (heavy).",
+        "The car is launched at 120 km/h."
+      ],
+      "comandos": [
+        "Run"
+      ],
+      "resultado": "Buses are very heavy: the car crumples more than the pile.",
+      "variacoes": [
+        "Use a truck."
+      ],
+      "requisitos": [
+        "3 buses (heavy)"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": true,
+        "execute": true
+      },
+      "cena": {
+        "pattern": "grid",
+        "material": "citybus",
+        "count": 3,
+        "cols": 2,
+        "distance": 20,
+        "launch": {
+          "speed": 120
+        },
+        "measure": "moved",
+        "goal": 2,
+        "duration": 8
+      }
+    },
+    {
+      "id": "pg-047",
+      "nome": "Chaotic Traffic Race",
+      "mecanica": "ia",
+      "dificuldade": 3,
+      "duracaoMin": 10,
+      "evidencia": "Guide (Teach me). AI Wander was checked on Grid, Huge: the car drove more than 90 m along the roads.",
+      "objetivo": "Race on a map with roads, surrounded by AI cars.",
+      "descricao": "Uses the game's built-in traffic. Needs roads.",
+      "controla": "Everything.",
+      "superar": "Reach a spot you pick on the map (M).",
+      "materiais": [
+        "carros da IA do jogo"
+      ],
+      "mapa": "Grid, Huge (gridmap_v2) or West Coast",
+      "passos": [
+        "Load Grid, Huge in Free Roam.",
+        "In the AI panel, create 3 cars from the Toy box.",
+        "Select them and pick Wander (needs roads).",
+        "Open the map (M), mark a destination and race."
+      ],
+      "comandos": [
+        "Teach me",
+        "AI → Wander",
+        "Keyboard: M (map)"
+      ],
+      "resultado": "Cars drive around while you race.",
+      "variacoes": [
+        "Traffic AI on your own car: AI → Your car drives."
+      ],
+      "requisitos": [
+        "Map with roads"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": false
+      }
+    },
+    {
+      "id": "pg-048",
+      "nome": "Teleport Back",
+      "mecanica": "ferramentas",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "Guide (Teach me). Save point and Teleport checked in the game with no errors; shortcuts read from the settings.",
+      "objetivo": "Save a spot and go back to it after something crazy.",
+      "descricao": "Teaches the game's position saving and the panel's teleport.",
+      "controla": "Everything.",
+      "superar": "Get back to the spot in less than 2 s.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Any",
+      "passos": [
+        "Powers → Save point.",
+        "Do anything crazy.",
+        "Powers → Teleport.",
+        "On the keyboard: Ctrl+Home saves and Home takes you back (game shortcuts)."
+      ],
+      "comandos": [
+        "Teach me",
+        "Keyboard: Ctrl+Home / Home"
+      ],
+      "resultado": "The car shows up again at the saved spot.",
+      "variacoes": [
+        "Save at the top of a ramp."
+      ],
+      "requisitos": [
+        "None"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": false
+      }
+    },
+    {
+      "id": "pg-049",
+      "nome": "Build Your Catapult",
+      "mecanica": "ferramentas",
+      "dificuldade": 5,
+      "duracaoMin": 20,
+      "evidencia": "Guide (Teach me). Creating a ramp and barrels from the Toy box was checked; the editor steps (F11) were not tested by the mod.",
+      "objetivo": "Build a catapult with a ramp and a block in the world editor.",
+      "descricao": "Uses the Toy box to create the ramp and the editor (F11) to place things.",
+      "controla": "Everything.",
+      "superar": "Throw a barrel more than 20 m.",
+      "materiais": [
+        "metal_ramp",
+        "barrels",
+        "kickplate"
+      ],
+      "mapa": "Grid, Small, Pure",
+      "passos": [
+        "Toy box → Ramps → create the metal ramp.",
+        "Create a barrel and move it to the top with F7 (drop at camera) or with the mouse (the middle button drags nodes).",
+        "Drive down the ramp fast into the barrel.",
+        "Adjust the position in the editor (F11) if you want it exact."
+      ],
+      "comandos": [
+        "Teach me",
+        "Keyboard: F11 editor, F7 drop at camera, Shift+C free camera"
+      ],
+      "resultado": "The barrel flies off the ramp.",
+      "variacoes": [
+        "Use the trampoline."
+      ],
+      "requisitos": [
+        "Patience and the game's editor"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": false
+      }
+    },
+    {
+      "id": "pg-050",
+      "nome": "Take the Car Apart",
+      "mecanica": "ferramentas",
+      "dificuldade": 1,
+      "duracaoMin": 2,
+      "evidencia": "Guide (Teach me). The Paper Car preset was checked in the game with no errors.",
+      "objetivo": "Make all the car's parts fall off, then fix it again.",
+      "descricao": "Paper Car mode: the game breaks all of the vehicle's break groups.",
+      "controla": "Everything.",
+      "superar": "Drive the broken-apart car up to 20 m.",
+      "materiais": [
+        "seu carro"
+      ],
+      "mapa": "Any",
+      "passos": [
+        "Powers → Paper Car.",
+        "Try to drive.",
+        "The R key (reset) fixes everything."
+      ],
+      "comandos": [
+        "Teach me",
+        "Engine: beamstate.breakAllBreakgroups()",
+        "Keyboard: R"
+      ],
+      "resultado": "Doors, hood and bumpers fall off.",
+      "variacoes": [
+        "Do it before a ramp."
+      ],
+      "requisitos": [
+        "None"
+      ],
+      "modos": {
+        "ensine": true,
+        "prepare": false,
+        "execute": false
+      }
+    }
+  ]
+}

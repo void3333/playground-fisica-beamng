@@ -1,0 +1,10 @@
+[
+  {"cena": "abertura", "titulo": "O BeamNG virou uma *caixa de brinquedos*", "fala": "E se o BeamNG virasse uma caixa de brinquedos de física?"},
+  {"cena": "painel", "titulo": "Um painel *pra brincar*", "fala": "Esse é o Playground Física: um mod grátis, em português, com um painel feito pra brincar."},
+  {"cena": "boliche", "titulo": "Boliche com *1 toque*", "fala": "Com um toque, ele monta um boliche de garagem, lança o carro e conta os pinos."},
+  {"cena": "gravidade", "titulo": "Gravidade *da Lua*", "fala": "Mude a gravidade pra da Lua, inverta tudo ou deixe em câmera lenta."},
+  {"cena": "tornado", "titulo": "Tornado *de carros*", "fala": "Tem tornado de carros, chuva de veículos e modo foguete."},
+  {"cena": "caos", "titulo": "50 experiências + *GERAR CAOS*", "fala": "São cinquenta experiências prontas, e o botão Gerar Caos inventa uma bagunça nova a cada seed."},
+  {"cena": "instalar", "titulo": "Instale em 3 passos", "fala": "Pra jogar, é só baixar pelo link, rodar o instalador e abrir o app no jogo."},
+  {"cena": "final", "titulo": "Baixe grátis", "fala": "O link está na descrição. Manda pra aquele amigo que precisa ver isso e se inscreve pra mais!"}
+]

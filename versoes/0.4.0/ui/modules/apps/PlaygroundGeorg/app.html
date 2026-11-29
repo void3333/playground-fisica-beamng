@@ -1,0 +1,101 @@
+<div style="box-sizing:border-box;width:100%;height:100%;overflow:auto;background:#1b1d20;color:#f4f4f4;font:14px Arial,sans-serif;padding:12px;">
+  <style>
+    .pg-title {font-size:19px;font-weight:bold;color:#ff9d32;margin-bottom:10px}
+    .pg-label {display:block;font-weight:bold;margin:10px 0 5px}
+    .pg-row {display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}
+    .pg-button {background:#3d4146;color:white;border:1px solid #777;border-radius:4px;padding:8px;cursor:pointer;flex:1;min-width:65px}
+    .pg-button:hover {background:#765021}
+    .pg-input {width:72px;background:#303338;color:white;border:1px solid #888;padding:5px}
+    .pg-range {flex:1;min-width:90px;accent-color:#ff9d32}
+    .pg-stop {background:#a0441d;width:100%;font-weight:bold;margin-top:10px}
+  </style>
+  <style>
+    .pg-head {border-top:4px solid #ffa43d;padding:9px 0 6px;font:900 21px/1 Roboto,Arial,sans-serif;letter-spacing:-.5px}
+    .pg-nav,.pg-picks {display:flex;flex-wrap:wrap;gap:4px;margin:7px 0}
+    .pg-nav button,.pg-picks button {font:600 13px Roboto,Arial;color:#e4e7eb;background:#30363c;border:1px solid #535a60;border-radius:5px;padding:7px 9px;cursor:pointer}
+    .pg-nav .chosen,.pg-picks .chosen {background:#ffc16b;color:#211910;border-color:#ffc16b}
+    .pg-scene {position:relative;isolation:isolate;overflow:hidden;padding:16px 12px 12px;border-radius:8px;background:#232939;color:white}
+    .pg-scene:before {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101720 15%,rgba(15,20,28,.56)),url('/levels/smallgrid/smallgrid_preview.jpg') center 58%/cover}
+    .pg-scene.moon:after,.pg-scene.lift:after {content:'';position:absolute;z-index:-1;right:12px;top:-26px;width:94px;height:94px;border-radius:50%;background:radial-gradient(circle at 68% 38%,#c5c4b4 8%,transparent 9%),radial-gradient(circle at 32% 65%,#aaa99a 12%,transparent 13%),linear-gradient(135deg,#f3e7cb,#75756e);opacity:.85}
+    .pg-scene.lift:after {border-radius:3px;transform:rotate(45deg);background:repeating-linear-gradient(90deg,#ff9c36 0 10px,#171b21 10px 20px)}
+    .pg-scene.brakes:after {content:'';position:absolute;top:0;bottom:0;right:12px;width:28px;background:repeating-conic-gradient(#eee 0 25%,#14191f 0 50%) 0 0/14px 14px;z-index:-1}
+    .pg-scene strong {display:block;font:800 23px Roboto,Arial;margin-top:6px}.pg-goal {color:#ffd29b;font-weight:bold}
+    .pg-meter {display:block;width:100%;height:14px;accent-color:#ffab46;margin:6px 0}.pg-read {font-variant-numeric:tabular-nums}
+    .pg-go {background:#ffac4c;color:#21170c;border:0;font-weight:800;min-height:38px}
+    .pg-picks button:disabled,.pg-nav button:disabled {opacity:.55}
+    .pg-picks button:focus-visible,.pg-nav button:focus-visible,.pg-button:focus-visible {outline:2px solid white;outline-offset:1px}
+  </style>
+  <header class="pg-head">Playground <span style="color:#ffad50">/ Física</span></header>
+  <nav class="pg-nav" aria-label="Ferramentas"><button ng-repeat="route in routes" ng-class="{chosen:tab===route[0]}" ng-disabled="lab.phase==='running' && route[0]!=='lab'" ng-click="$parent.tab=route[0]">{{route[1]}}</button></nav>
+  <section ng-show="tab==='lab'">
+    <div class="pg-picks" aria-label="Experimentos"><button ng-repeat="m in missions" ng-disabled="lab.phase==='running'" ng-class="{chosen:mission.id===m.id}" ng-click="choose(m)">{{m.name}}</button></div>
+    <div class="pg-scene" ng-class="mission.id"><span class="pg-goal">{{mission.goal}}</span><strong>{{mission.name}}</strong></div>
+    <p>{{mission.hint}}</p>
+    <div class="pg-picks" ng-show="mission.id==='moon' && lab.phase!=='running'"><button ng-repeat="v in [5,6,7]" ng-class="{chosen:launchSpeed===v}" ng-click="$parent.launchSpeed=v">{{v}} m/s</button></div>
+    <div ng-show="lab.phase==='connecting'">Conectando ao jogo… <button class="pg-button" ng-click="connectLab()">Reconectar</button></div>
+    <div class="pg-row" ng-show="lab.phase!=='running' && lab.phase!=='connecting'"><button class="pg-button pg-go" ng-click="startLab()">Iniciar tentativa</button></div>
+    <div ng-if="lab.phase==='running'" class="pg-read">
+      <strong>{{mission.metric}} · {{lab.value | number:1}} m</strong>
+      <progress class="pg-meter" ng-attr-max="{{mission.target}}" ng-attr-value="{{lab.value}}"></progress>
+      <span>Restam {{lab.left | number:1}} s de simulação</span>
+      <div class="pg-row"><button ng-if="mission.action" ng-disabled="lab.acted" class="pg-button pg-go" ng-click="actLab()">{{mission.action}}</button><button class="pg-button" ng-click="cancelLab()">Encerrar</button></div>
+    </div>
+    <p ng-if="lab.phase==='done' && lab.kind===mission.id" aria-live="polite">Resultado: <b>{{lab.value | number:1}} m</b>. Diferença da meta: {{lab.errorM | number:1}} m.</p>
+    <div ng-if="lab.phase==='done' && lab.kind===mission.id && trace.length">
+      <small>{{mission.id==='brakes' ? 'Distância' : 'Altura'}} durante a tentativa</small>
+      <div style="height:36px;display:flex;align-items:flex-end;gap:1px;background:#252c34"><span ng-repeat="h in trace track by $index" ng-style="{height:h+'%'}" style="background:#ffbd67;flex:1"></span></div>
+    </div>
+    <p ng-if="lab.phase==='cancelled'" aria-live="polite">{{lab.note}}</p>
+    <small ng-if="records[mission.id]!==undefined">Seu melhor resultado ficou a {{records[mission.id] | number:1}} m da meta.</small>
+  </section>
+  <div ng-show="tab==='brincar'">
+    <label class="pg-label" title="Cada clique aplica um empurrão curto no veículo atual.">Potência do empurrão (1–30)</label>
+    <div class="pg-row"><input class="pg-range" type="range" min="1" max="30" step="1" ng-model="power"><input class="pg-input" type="number" min="1" max="30" step="1" ng-model="power"></div>
+    <div class="pg-row"><button class="pg-button" ng-click="push('front')">🚀 FOGUETE</button><button class="pg-button" ng-click="push('up')">⬆ PULAR</button><button class="pg-button" ng-click="push('back')">⬇ RÉ</button></div>
+    <div class="pg-row"><button class="pg-button" ng-click="push('left')">⬅ LADO</button><button class="pg-button" ng-click="push('right')">LADO ➡</button><button class="pg-button" ng-click="push('down')">☄ DESCER</button></div>
+    <label class="pg-label" title="Define uma velocidade inicial na direção do carro; não garante que ela seja mantida.">Velocidade-alvo (km/h)</label>
+    <div class="pg-row"><input class="pg-range" type="range" min="0" max="288" step="1" ng-model="targetSpeed"><input class="pg-input" type="number" min="0" max="288" step="1" ng-model="targetSpeed"><button class="pg-button" ng-click="setSpeed(targetSpeed)">IR!</button></div>
+    <div class="pg-row"><button class="pg-button" ng-click="setSpeed(50)">50</button><button class="pg-button" ng-click="setSpeed(100)">100</button><button class="pg-button" ng-click="setSpeed(150)">150</button><button class="pg-button" ng-click="setSpeed(200)">200</button></div>
+    <button class="pg-button" style="width:100%;background:#733c25" ng-click="stopCar()">🛑 PARAR CARRO</button>
+  </div>
+  <div ng-show="tab==='caos'">
+    <label class="pg-label">Gerador de caos</label>
+    <p>Prepare um plano e veja o que acontecerá antes de executar. A mesma seed e intensidade geram o mesmo plano.</p>
+    <label>Seed <input class="pg-input" type="number" min="0" max="2147483647" step="1" ng-model="seed"></label>
+    <label> Intensidade <select class="pg-input" ng-model="intensity" ng-options="n for n in [1,2,3,4,5]"></select></label>
+    <div class="pg-row"><button class="pg-button" ng-click="prepareChaos()">🎲 PREPARAR CAOS</button></div>
+    <p ng-if="chaos">{{chaos.description}}</p>
+    <div class="pg-row"><button class="pg-button" ng-if="chaos" ng-click="runChaos()">⚡ EXECUTAR CAOS</button></div>
+    <p>O plano afeta o universo e o carro atual. Use uma área aberta.</p>
+  </div>
+  <div ng-show="tab==='desafios'">
+    <label class="pg-label">📚 Desafio {{challengeIndex + 1}} de {{challenges.length}}</label>
+    <strong>{{challenges[challengeIndex].name}}</strong>
+    <p>{{challenges[challengeIndex].steps}}</p><p><b>Variação:</b> {{challenges[challengeIndex].variation}}</p>
+    <div class="pg-row"><button class="pg-button" ng-click="nextChallenge(-1)">⬅ ANTERIOR</button><button class="pg-button" ng-click="nextChallenge(1)">PRÓXIMO ➡</button></div>
+    <p>São ideias para montar manualmente; não criam objetos automaticamente.</p>
+  </div>
+  <div ng-show="tab==='oficina'">
+    <label class="pg-label">Motorista robô</label><p>Controla apenas o veículo atual. A IA de trânsito precisa de vias navegáveis e pode dirigir sozinha.</p>
+    <div class="pg-row"><button class="pg-button" ng-click="setAI('traffic')">🤖 IA TRÂNSITO</button><button class="pg-button" ng-click="setAI('stop')">⏹ PARAR IA</button></div>
+    <label class="pg-label">Relógio do universo</label>
+    <div class="pg-row"><button class="pg-button" ng-click="physicsPause(true)">❄ CONGELAR</button><button class="pg-button" ng-click="physicsPause(false)">▶ CONTINUAR</button></div>
+    <p>O congelamento afeta toda a simulação. Se necessário, use também o controle de pausa do jogo.</p>
+  </div>
+  <div ng-show="tab==='modos'">
+    <label class="pg-label">Escolha uma aventura!</label>
+    <div class="pg-row"><button class="pg-button" title="Empurrão para a frente." ng-click="preset('foguete')">🚀 FOGUETE</button><button class="pg-button" title="Gravidade lunar e salto." ng-click="preset('lua')">🌙 LUA</button><button class="pg-button" title="Gravidade zero e salto." ng-click="preset('ovni')">🛸 OVNI</button></div>
+    <div class="pg-row"><button class="pg-button" title="Gravidade forte e impulso para baixo." ng-click="preset('meteoro')">☄ METEORO</button><button class="pg-button" title="Um salto forte." ng-click="preset('pipoca')">🍿 PIPOCA</button><button class="pg-button" title="Tempo lento e impulso para a frente." ng-click="preset('cinema')">🎬 CINEMA</button></div>
+    <p>Modos são ações rápidas. Restaure o universo ao terminar.</p>
+  </div>
+  <div ng-show="tab==='universo'">
+  <label class="pg-label" title="Valores negativos puxam para baixo; positivos puxam para cima.">Gravidade (m/s²)</label>
+  <div class="pg-row"><input class="pg-range" type="range" min="-30" max="10" step="0.01" ng-model="gravity"><input class="pg-input" type="number" min="-30" max="10" step="0.01" ng-model="gravity"><button class="pg-button" ng-click="applyGravity(gravity)">Aplicar</button></div>
+  <div class="pg-row"><button class="pg-button" ng-click="applyGravity(-9.81)">Terra</button><button class="pg-button" ng-click="applyGravity(-1.62)">Lua</button><button class="pg-button" ng-click="applyGravity(0)">Zero</button><button class="pg-button" ng-click="applyGravity(9.81)">Inversa</button></div>
+  <label class="pg-label" title="Controla a velocidade da simulação, não a velocidade máxima do veículo.">Tempo da simulação</label>
+  <div class="pg-row"><input class="pg-range" type="range" min="0.01" max="1" step="0.01" ng-model="rate"><input class="pg-input" type="number" min="0.01" max="1" step="0.01" ng-model="rate"><button class="pg-button" ng-click="applyRate(rate)">Aplicar</button></div>
+  <div class="pg-row"><button class="pg-button" ng-click="applyRate(0.1)">10%</button><button class="pg-button" ng-click="applyRate(0.5)">50%</button><button class="pg-button" ng-click="applyRate(1)">Normal</button></div>
+  </div>
+  <div class="pg-row" ng-show="lab.phase!=='running'"><button class="pg-button pg-stop" title="Define gravidade terrestre e tempo normal. Não para o carro." ng-click="reset()">⏹ RESTAURAR UNIVERSO</button><button class="pg-button" style="background:#733c25" ng-click="stopCar()">🛑 PARAR CARRO</button></div>
+  <p ng-show="tab!=='lab'" aria-live="polite">{{message}}</p>
+</div>
