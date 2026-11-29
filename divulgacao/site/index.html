@@ -93,6 +93,40 @@
   .note { margin-top: 22px; background: rgba(255,138,31,.07); border: 1px solid rgba(255,138,31,.35); border-radius: 14px; padding: 16px 18px; color: #e5d3bf; font-size: 15px; }
   .note b { color: var(--o2); }
 
+  /* caminho A (sem .exe) e B (instalador) */
+  .path-a { position: relative; background: linear-gradient(180deg, rgba(74,222,128,.08), transparent 70%); border: 2px solid rgba(74,222,128,.55);
+    border-radius: 22px; padding: 34px 24px 26px; }
+  .ribbon { position: absolute; top: -15px; left: 22px; background: var(--ok); color: #06210f; font: 800 14px Inter; letter-spacing: 1px;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+  .pa-h { margin: 0 0 30px; font: 800 28px 'Barlow Condensed'; text-transform: uppercase; }
+  .path-a .steps .btn { font-size: 18px; padding: 12px 18px; }
+  .pathbox { display: flex; gap: 6px; margin-top: 12px; align-items: stretch; flex-wrap: wrap; }
+  .pathbox code { flex: 1 1 200px; padding: 9px 10px; font-size: 12px; word-break: break-all; }
+  .pathbox button { background: var(--o); color: #16110b; border: 0; border-radius: 8px; font: 800 13px Inter; padding: 8px 12px; cursor: pointer; }
+  .path-b { margin-top: 18px; padding: 6px 20px; }
+  .path-b summary { font: 800 20px 'Barlow Condensed'; text-transform: uppercase; }
+  .path-b summary small { font: 500 13px Inter; text-transform: none; color: var(--muted); }
+  .path-b p { margin: 0 0 6px; }
+  /* segurança */
+  .trust { background: radial-gradient(700px 320px at 85% 0%, rgba(74,222,128,.10), transparent 70%); }
+  .tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tcard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .tcard i { font-style: normal; font-size: 30px; }
+  .tcard h3 { margin: 8px 0 6px; font: 800 22px 'Barlow Condensed'; text-transform: uppercase; }
+  .tcard p { margin: 0; color: #c8cdd4; font-size: 15px; }
+  .why { margin-top: 18px; background: var(--bg2); border: 1px solid var(--line); border-left: 4px solid var(--o2); border-radius: 14px; padding: 18px 20px; }
+  .why h3, .hashes h3 { margin: 0 0 6px; font: 800 22px 'Barlow Condensed'; text-transform: uppercase; }
+  .why p { margin: 0; color: #d3d8de; }
+  .hashes { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; overflow: hidden; }
+  .hashes p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .hashes table { width: 100%; border-collapse: collapse; }
+  .hashes td { padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  .hashes td:first-child { white-space: nowrap; width: 1%; }
+  .hashes code.h { font-size: 11px; word-break: break-all; color: #b9f5cc; }
+  .hcmd { margin-top: 12px !important; }
+  @media (max-width: 860px) { .tgrid { grid-template-columns: 1fr 1fr; } .hashes td:first-child { white-space: normal; } }
+  @media (max-width: 520px) { .tgrid { grid-template-columns: 1fr; } .hashes tr { display: grid; } .hashes td { border: 0; padding: 4px 0; } .hashes tr + tr { border-top: 1px solid var(--line); } }
+
   /* uso */
   .use { display: grid; grid-template-columns: .9fr 1.1fr; gap: 34px; align-items: start; }
   .use img { border-radius: 16px; border: 1px solid var(--line); }
@@ -148,7 +182,7 @@
   <div class="wrap">
     <a class="logo" href="#"><i>P</i><b>Playground: <span>Física</span></b></a>
     <nav class="links">
-      <a href="#recursos" data-t="nav1"></a><a href="#instalar" data-t="nav2"></a><a href="#usar" data-t="nav3"></a><a href="#faq" data-t="nav4"></a>
+      <a href="#recursos" data-t="nav1"></a><a href="#instalar" data-t="nav2"></a><a href="#usar" data-t="nav3"></a><a href="#seguro" data-t="nav5"></a><a href="#faq" data-t="nav4"></a>
     </nav>
     <div class="langs" role="group" aria-label="Idioma / Language">
       <button data-lang="pt">PT</button><button data-lang="en">EN</button><button data-lang="es">ES</button>
@@ -164,7 +198,7 @@
         <h1 class="display" data-t="h1"></h1>
         <p class="lead" data-t="lead"></p>
         <div class="cta">
-          <a class="btn primary dl-exe" href="#"><span>⬇</span><span><span data-t="dl"></span><small data-t="dlsmall"></small></span></a>
+          <a class="btn primary dl-mod go-install" href="#"><span>⬇</span><span><span data-t="dl"></span><small data-t="dlsmall"></small></span></a>
           <a class="btn ghost" href="#instalar" data-t="how"></a>
         </div>
         <div class="meta" data-t="meta"></div>
@@ -198,16 +232,53 @@
     <div class="wrap">
       <h2 class="display" data-t="ih"></h2>
       <p class="sub" data-t="isub"></p>
-      <div class="steps">
-        <div class="step"><h3 data-t="i1h"></h3><p data-t="i1"></p></div>
-        <div class="step"><h3 data-t="i2h"></h3><p data-t="i2"></p></div>
-        <div class="step"><h3 data-t="i3h"></h3><p data-t="i3"></p></div>
+      <div class="path-a">
+        <div class="ribbon" data-t="rec"></div>
+        <h3 class="pa-h" data-t="pah"></h3>
+        <div class="steps">
+          <div class="step"><h3 data-t="i1h"></h3><p data-t="i1"></p>
+            <a class="btn primary dl-mod" href="#" style="margin-top:14px"><span>⬇</span><span><span data-t="dl"></span><small data-t="dlsmall"></small></span></a></div>
+          <div class="step"><h3 data-t="i2h"></h3><p data-t="i2"></p>
+            <div class="pathbox"><code id="modpath">%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods</code><button type="button" id="copypath" data-t="copypath"></button></div>
+            <div class="copied" id="pathok" aria-live="polite"></div></div>
+          <div class="step"><h3 data-t="i3h"></h3><p data-t="i3"></p></div>
+        </div>
       </div>
-      <div class="note" data-t="smart"></div>
-      <div class="cta" style="margin-top:22px">
-        <a class="btn primary dl-exe" href="#"><span>⬇</span><span data-t="dl"></span></a>
-        <a class="btn ghost dl-zip" href="#"><span data-t="dlzip"></span></a>
-        <a class="btn ghost dl-mod" href="#"><span data-t="dlmod"></span></a>
+      <details class="path-b">
+        <summary><span data-t="pbh"></span> <small data-t="pbsmall"></small></summary>
+        <p data-t="pb"></p>
+        <div class="note" data-t="smart"></div>
+        <div class="cta" style="margin-top:16px">
+          <a class="btn ghost dl-zip" href="#"><span data-t="dlzip"></span></a>
+          <a class="btn ghost dl-exe" href="#"><span data-t="dlexe"></span></a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="seguro" class="trust">
+    <div class="wrap">
+      <h2 class="display" data-t="th"></h2>
+      <p class="sub" data-t="tsub"></p>
+      <div class="tgrid">
+        <div class="tcard"><i>🛡️</i><h3 data-t="t1h"></h3><p data-t="t1"></p></div>
+        <div class="tcard"><i>🔍</i><h3 data-t="t2h"></h3><p data-t="t2"></p></div>
+        <div class="tcard"><i>📦</i><h3 data-t="t3h"></h3><p data-t="t3"></p></div>
+        <div class="tcard"><i>🚫</i><h3 data-t="t4h"></h3><p data-t="t4"></p></div>
+      </div>
+      <div class="why">
+        <h3 data-t="wh"></h3>
+        <p data-t="w"></p>
+      </div>
+      <div class="hashes">
+        <h3 data-t="hh"></h3>
+        <p data-t="hsub"></p>
+        <table>
+          <tr><td><code>playground_georg.zip</code></td><td><code class="h">44213046CD3AB7DADA5C0CEBEBE9440CE2937C4EE3626BA42EBD10302CCD3F77</code></td></tr>
+          <tr><td><code>Playground-1.1.0-instalador.zip</code></td><td><code class="h">4C2BEC8FF75ED351047A64C4EE2FF663C1836B86B286193EC4E8C492B400D731</code></td></tr>
+          <tr><td><code>InstalarPlayground.exe</code></td><td><code class="h">F60DBA1EDE371C7FB58DA273D06B15EE3E5C4DFFE416682F3F6475A8892BD2EF</code></td></tr>
+        </table>
+        <p class="hcmd" data-t="hcmd"></p>
       </div>
     </div>
   </section>
@@ -267,7 +338,7 @@
     <span><a class="gh" href="#">GitHub</a> · <a class="issues" href="#" data-t="bug"></a> · <span class="ver"></span></span>
   </div>
 </footer>
-<div class="sticky-dl"><a class="btn primary dl-exe" href="#"><span>⬇</span><span data-t="dl"></span></a></div>
+<div class="sticky-dl"><a class="btn primary dl-mod go-install" href="#"><span>⬇</span><span data-t="dl"></span></a></div>
 
 <script>
 // Repositório no GitHub: preenchido na publicação; em *.github.io é deduzido do endereço.
@@ -283,13 +354,12 @@ var DL = GH + '/releases/latest/download/';
 var T = {
   pt: {
     title: 'Playground: Física — mod grátis para BeamNG.drive',
-    nav1: 'Recursos', nav2: 'Instalar', nav3: 'Como usar', nav4: 'Dúvidas',
+    nav1: 'Recursos', nav2: 'Instalar', nav3: 'Como usar', nav4: 'Dúvidas', nav5: '🛡️ Segurança',
     kicker: '🧪 Mod grátis · BeamNG.drive',
     h1: 'O BeamNG virou uma <em class="o">caixa de brinquedos</em>',
     lead: 'Boliche de carros com um toque, tornado de carros, chuva de caminhões, gravidade da Lua e 50 experiências prontas. Um painel em português, inglês e espanhol, feito para brincar sem console.',
-    dl: 'Baixar grátis', dlsmall: 'Instalador para Windows · 312 KB',
     how: 'Como instalar',
-    meta: '<span>Versão <b>' + VERSION + '</b></span><span>Testado no <b>BeamNG.drive 0.40</b></span><span><b>Offline</b>, não altera o jogo</span><span>🇧🇷 🇺🇸 🇪🇸</span>',
+    meta: '<span>Versão <b>' + VERSION + '</b></span><span>Testado no <b>BeamNG.drive 0.40</b></span><span><b>Sem .exe</b>, código aberto</span><span>🇧🇷 🇺🇸 🇪🇸</span>',
     fh: 'O que dá pra <em class="o">fazer</em>',
     fsub: 'Tudo com objetos reais do seu jogo, placar ao vivo e um botão de PARAR sempre à mão.',
     f1h: 'Boliche de garagem', f1: 'Um toque monta 10 barris, lança o seu carro e conta os pinos. Jogar de novo mudando a velocidade ou o material.',
@@ -299,13 +369,29 @@ var T = {
     f5h: 'Gerar caos', f5: 'Cinco intensidades e uma seed: a mesma seed repete a mesma bagunça para disputar com os amigos.',
     f6h: 'Caixa de brinquedos', f6: 'Os veículos e objetos da sua instalação (e dos seus mods) para criar, duplicar e remover.',
     s1: 'experiências prontas', s2: 'superpoderes temáticos', s3: 'brinquedos do seu jogo', s4: 'idiomas: PT, EN, ES',
-    ih: 'Instale em <em class="o">3 passos</em>',
-    isub: 'Leva menos de um minuto. Feche o BeamNG antes de instalar ou atualizar.',
-    i1h: 'Baixe', i1: 'Clique em <b>Baixar grátis</b>. Vem o arquivo <code>InstalarPlayground.exe</code>.',
-    i2h: 'Instale', i2: 'Dê dois cliques no arquivo. Ele copia o mod para a pasta <code>mods</code> do jogo e guarda a versão anterior.',
-    i3h: 'Abra no jogo', i3: 'Entre no <b>Modo livre</b>, aperte <kbd>Esc</kbd> → <b>Aplicativos de interface</b> → <b>Editar</b> → <b>Adicionar</b> → “Playground: Física”.',
-    smart: '<b>O Windows avisou “O Windows protegeu o computador”?</b> É normal para programas pequenos sem assinatura paga. Clique em <b>Mais informações</b> → <b>Executar assim mesmo</b>. Prefere não usar o .exe? Baixe o pacote <b>.zip</b> e rode <code>Instalar Playground.cmd</code>, ou copie <code>playground_georg.zip</code> para <code>%LOCALAPPDATA%\\BeamNG\\BeamNG.drive\\current\\mods\\</code> (sem descompactar).',
-    dlzip: 'Pacote .zip (com .cmd)', dlmod: 'Só o mod (manual)',
+    ih: 'Instale em <em class="o">1 minuto</em>',
+    isub: 'Sem programa, sem .exe, sem aviso do Windows: o mod é um arquivo .zip que você só copia para a pasta de mods do jogo, como qualquer mod do BeamNG.',
+    rec: '✔ Recomendado · sem .exe', pah: 'Copiar para a pasta mods',
+    i1h: 'Baixe o mod', i1: 'Um arquivo <code>playground_georg.zip</code> de 118 KB. <b>Não descompacte.</b>',
+    dl: 'Baixar grátis', dlsmall: '118 KB · sem .exe · .zip do mod',
+    i2h: 'Abra a pasta mods', i2: 'Aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o caminho abaixo e aperte <kbd>Enter</kbd>. (Feche o jogo antes.)',
+    copypath: 'Copiar', pathok: 'Caminho copiado! Agora Win + R → Ctrl + V → Enter.',
+    i3h: 'Arraste e jogue', i3: 'Arraste o <code>.zip</code> para a pasta que abriu. Abra o jogo → <b>Modo livre</b> → <kbd>Esc</kbd> → <b>Aplicativos de interface</b> → <b>Editar</b> → <b>Adicionar</b> → “Playground: Física”.',
+    pbh: 'Prefere um instalador automático?', pbsmall: '(faz o mesmo e ainda guarda backup da versão anterior)',
+    pb: 'O pacote <b>.zip com .cmd</b> traz o instalador como <b>script de texto</b>: abra <code>instalar.ps1</code> no Bloco de Notas e leia tudo antes de rodar. O <b>.exe</b> é o mesmo script empacotado num executável.',
+    smart: '<b>O Windows mostrou “O Windows protegeu o computador”?</b> Isso aparece para <b>todo</b> programa novo sem certificado de assinatura pago, até ele juntar downloads suficientes. Não é detecção de vírus. Para seguir: <b>Mais informações</b> → <b>Executar assim mesmo</b>. Se ficar em dúvida, use a opção sem .exe acima.',
+    dlzip: 'Instalador .cmd (texto, 132 KB)', dlexe: 'Instalador .exe (312 KB)',
+    th: 'É <em class="o">seguro</em>? Veja você mesmo',
+    tsub: 'Nada para esconder: o código é aberto, os arquivos foram verificados e você pode conferir cada byte.',
+    t1h: 'Verificado', t1: 'Microsoft Defender (assinaturas 1.463.509.0, 28/11/2026) analisou os 3 arquivos baixados do GitHub: <b>nenhuma ameaça</b>.',
+    t2h: 'Código aberto', t2: 'Todo o código está no <a class="gh" href="#">GitHub</a>. O instalador é um <a class="inst" href="#">script de texto de ~110 linhas</a> que você pode ler.',
+    t3h: 'Só um mod', t3: 'O mod é um .zip com arquivos Lua, HTML e JSON, o mesmo formato de qualquer mod do BeamNG. Roda dentro do jogo.',
+    t4h: 'Não mexe no PC', t4: 'Não pede administrador, não usa internet, não instala nada no Windows e não altera arquivos do jogo. Para remover, apague o .zip.',
+    wh: 'Por que o Windows avisa sobre o .exe?',
+    w: 'O SmartScreen avisa sobre qualquer executável que ainda não tem “reputação”: novo, com poucos downloads e sem certificado de assinatura (que custa centenas de dólares por ano). Jogos indie e mods pequenos passam por isso. É por isso que a forma recomendada aqui não usa .exe.',
+    hh: 'Confira os arquivos (SHA-256)',
+    hsub: 'O código SHA-256 é a “impressão digital” do arquivo: se um único byte mudar, o código muda. Os seus downloads devem bater com estes:',
+    hcmd: 'Para conferir no Windows: clique com o botão direito na pasta Downloads → <b>Abrir no Terminal</b> → <code>Get-FileHash playground_georg.zip</code>.',
     uh: 'Como <em class="o">usar</em>',
     usub: 'Abra o painel e toque em “Jogar agora”. O resto você descobre brincando.',
     u1h: '▶ Jogar agora', u1: 'Na tela inicial, o Boliche de garagem começa com um toque. No fim, o placar convida a jogar de novo mudando uma variável.',
@@ -315,7 +401,7 @@ var T = {
     u5h: '⏹ PARAR', u5: 'O botão vermelho no topo encerra tudo, remove só o que o mod criou e devolve a gravidade e o tempo normais.',
     qh: 'Dúvidas',
     q1: 'Funciona na minha versão do BeamNG?', a1: 'Foi testado no BeamNG.drive 0.40.6. Versões próximas devem funcionar; se algo falhar, abra um aviso no GitHub com a sua versão.',
-    q2: 'Altera arquivos do jogo? É seguro?', a2: 'Não altera nada do jogo. É um mod comum na pasta mods, funciona offline e você pode desinstalar com um clique.',
+    q2: 'Altera arquivos do jogo? É seguro?', a2: 'Não altera nada do jogo nem do Windows. É um mod comum (um .zip na pasta mods), com código aberto no GitHub e verificado pelo Microsoft Defender. Veja a seção Segurança acima.',
     q3: 'Como atualizo?', a3: 'Baixe a versão nova e rode o instalador com o jogo fechado. A versão anterior fica guardada como backup.',
     q4: 'Como volto para a versão anterior ou desinstalo?', a4: 'No pacote .zip há “Voltar versao anterior.cmd” e “Desinstalar Playground.cmd”. Também dá para apagar playground_georg.zip da pasta mods.',
     q5: 'Como troco o idioma?', a5: 'Na tela inicial do painel (🌐) ou em Ajustes. Na primeira vez ele usa o idioma do jogo.',
@@ -330,13 +416,12 @@ var T = {
   },
   en: {
     title: 'Playground: Física — free BeamNG.drive mod',
-    nav1: 'Features', nav2: 'Install', nav3: 'How to use', nav4: 'FAQ',
+    nav1: 'Features', nav2: 'Install', nav3: 'How to use', nav4: 'FAQ', nav5: '🛡️ Safety',
     kicker: '🧪 Free mod · BeamNG.drive',
     h1: 'BeamNG just became a <em class="o">toy box</em>',
     lead: 'One-tap car bowling, car tornadoes, raining trucks, Moon gravity and 50 ready-made experiments. A panel in English, Spanish and Portuguese, made for playing without the console.',
-    dl: 'Free download', dlsmall: 'Windows installer · 312 KB',
     how: 'How to install',
-    meta: '<span>Version <b>' + VERSION + '</b></span><span>Tested on <b>BeamNG.drive 0.40</b></span><span><b>Offline</b>, game files untouched</span><span>🇺🇸 🇪🇸 🇧🇷</span>',
+    meta: '<span>Version <b>' + VERSION + '</b></span><span>Tested on <b>BeamNG.drive 0.40</b></span><span><b>No .exe</b>, open source</span><span>🇺🇸 🇪🇸 🇧🇷</span>',
     fh: 'What you can <em class="o">do</em>',
     fsub: 'Everything uses real objects from your game, with a live scoreboard and a STOP button always at hand.',
     f1h: 'Garage bowling', f1: 'One tap sets up 10 barrels, launches your car and counts the pins. Play again with a different speed or material.',
@@ -346,13 +431,29 @@ var T = {
     f5h: 'Generate chaos', f5: 'Five intensities and a seed: the same seed repeats the same mayhem so you can compete with friends.',
     f6h: 'Toy box', f6: 'The vehicles and objects of your install (and your mods) to create, duplicate and remove.',
     s1: 'ready-made experiments', s2: 'themed superpowers', s3: 'toys from your game', s4: 'languages: EN, ES, PT',
-    ih: 'Install in <em class="o">3 steps</em>',
-    isub: 'Takes less than a minute. Close BeamNG before installing or updating.',
-    i1h: 'Download', i1: 'Click <b>Free download</b>. You get <code>InstalarPlayground.exe</code>.',
-    i2h: 'Install', i2: 'Double-click the file. It copies the mod into the game’s <code>mods</code> folder and keeps your previous version.',
-    i3h: 'Open it in game', i3: 'Go to <b>Free Roam</b>, press <kbd>Esc</kbd> → <b>UI Apps</b> → <b>Edit</b> → <b>Add</b> → “Playground: Física”.',
-    smart: '<b>Windows says “Windows protected your PC”?</b> That is normal for small unsigned programs. Click <b>More info</b> → <b>Run anyway</b>. Rather not use the .exe? Get the <b>.zip</b> package and run <code>Instalar Playground.cmd</code>, or copy <code>playground_georg.zip</code> into <code>%LOCALAPPDATA%\\BeamNG\\BeamNG.drive\\current\\mods\\</code> (don’t unzip it).',
-    dlzip: '.zip package (with .cmd)', dlmod: 'Mod only (manual)',
+    ih: 'Install in <em class="o">1 minute</em>',
+    isub: 'No program, no .exe, no Windows warning: the mod is a .zip you just copy into the game’s mods folder, like any BeamNG mod.',
+    rec: '✔ Recommended · no .exe', pah: 'Copy into the mods folder',
+    i1h: 'Download the mod', i1: 'One 118 KB file, <code>playground_georg.zip</code>. <b>Don’t unzip it.</b>',
+    dl: 'Free download', dlsmall: '118 KB · no .exe · mod .zip',
+    i2h: 'Open the mods folder', i2: 'Press <kbd>Win</kbd> + <kbd>R</kbd>, paste the path below and hit <kbd>Enter</kbd>. (Close the game first.)',
+    copypath: 'Copy', pathok: 'Path copied! Now Win + R → Ctrl + V → Enter.',
+    i3h: 'Drag and play', i3: 'Drag the <code>.zip</code> into the folder that opened. Start the game → <b>Free Roam</b> → <kbd>Esc</kbd> → <b>UI Apps</b> → <b>Edit</b> → <b>Add</b> → “Playground: Física”.',
+    pbh: 'Prefer an automatic installer?', pbsmall: '(does the same and backs up your previous version)',
+    pb: 'The <b>.zip with .cmd</b> package ships the installer as a <b>plain-text script</b>: open <code>instalar.ps1</code> in Notepad and read all of it before running. The <b>.exe</b> is the same script wrapped in an executable.',
+    smart: '<b>Windows showed “Windows protected your PC”?</b> It appears for <b>every</b> new program without a paid signing certificate until it gathers enough downloads. It is not a virus detection. To continue: <b>More info</b> → <b>Run anyway</b>. If in doubt, use the no-.exe option above.',
+    dlzip: '.cmd installer (text, 132 KB)', dlexe: '.exe installer (312 KB)',
+    th: 'Is it <em class="o">safe</em>? Check for yourself',
+    tsub: 'Nothing to hide: the code is open, the files were scanned and you can verify every byte.',
+    t1h: 'Scanned', t1: 'Microsoft Defender (signatures 1.463.509.0, 2026-11-28) scanned the 3 files downloaded from GitHub: <b>no threats</b>.',
+    t2h: 'Open source', t2: 'All the code is on <a class="gh" href="#">GitHub</a>. The installer is a <a class="inst" href="#">~110-line text script</a> you can read.',
+    t3h: 'Just a mod', t3: 'The mod is a .zip of Lua, HTML and JSON files, the same format as any BeamNG mod. It runs inside the game.',
+    t4h: 'Leaves your PC alone', t4: 'No admin rights, no internet, nothing installed in Windows and no game files changed. To remove it, delete the .zip.',
+    wh: 'Why does Windows warn about the .exe?',
+    w: 'SmartScreen warns about any executable without “reputation” yet: new, few downloads and no signing certificate (which costs hundreds of dollars a year). Indie games and small mods go through this. That’s why the recommended way here uses no .exe.',
+    hh: 'Verify the files (SHA-256)',
+    hsub: 'SHA-256 is the file’s “fingerprint”: change a single byte and it changes. Your downloads should match these:',
+    hcmd: 'To check on Windows: right-click your Downloads folder → <b>Open in Terminal</b> → <code>Get-FileHash playground_georg.zip</code>.',
     uh: 'How to <em class="o">use</em>',
     usub: 'Open the panel and tap “Play now”. You’ll figure out the rest by playing.',
     u1h: '▶ Play now', u1: 'On the home screen, Garage bowling starts with one tap. At the end, the score invites you to play again changing one variable.',
@@ -362,7 +463,7 @@ var T = {
     u5h: '⏹ STOP', u5: 'The red button on top ends everything, removes only what the mod created and restores normal gravity and time.',
     qh: 'FAQ',
     q1: 'Does it work on my BeamNG version?', a1: 'Tested on BeamNG.drive 0.40.6. Nearby versions should work; if something breaks, open an issue on GitHub with your version.',
-    q2: 'Does it change game files? Is it safe?', a2: 'It doesn’t touch the game. It’s a regular mod in the mods folder, works offline and uninstalls with one click.',
+    q2: 'Does it change game files? Is it safe?', a2: 'It doesn’t touch the game or Windows. It’s a regular mod (a .zip in the mods folder), open source on GitHub and scanned with Microsoft Defender. See the Safety section above.',
     q3: 'How do I update?', a3: 'Download the new version and run the installer with the game closed. The previous version is kept as a backup.',
     q4: 'How do I roll back or uninstall?', a4: 'The .zip package has “Voltar versao anterior.cmd” (roll back) and “Desinstalar Playground.cmd” (uninstall). You can also delete playground_georg.zip from the mods folder.',
     q5: 'How do I change the language?', a5: 'On the panel’s home screen (🌐) or in Settings. The first time, it follows the game’s language.',
@@ -377,13 +478,12 @@ var T = {
   },
   es: {
     title: 'Playground: Física — mod gratis para BeamNG.drive',
-    nav1: 'Funciones', nav2: 'Instalar', nav3: 'Cómo usar', nav4: 'Preguntas',
+    nav1: 'Funciones', nav2: 'Instalar', nav3: 'Cómo usar', nav4: 'Preguntas', nav5: '🛡️ Seguridad',
     kicker: '🧪 Mod gratis · BeamNG.drive',
     h1: 'BeamNG se volvió una <em class="o">caja de juguetes</em>',
     lead: 'Bolos con autos en un toque, tornado de autos, lluvia de camionetas, gravedad lunar y 50 experimentos listos. Un panel en español, inglés y portugués, hecho para jugar sin consola.',
-    dl: 'Descargar gratis', dlsmall: 'Instalador para Windows · 312 KB',
     how: 'Cómo instalar',
-    meta: '<span>Versión <b>' + VERSION + '</b></span><span>Probado en <b>BeamNG.drive 0.40</b></span><span><b>Sin internet</b>, no toca el juego</span><span>🇪🇸 🇺🇸 🇧🇷</span>',
+    meta: '<span>Versión <b>' + VERSION + '</b></span><span>Probado en <b>BeamNG.drive 0.40</b></span><span><b>Sin .exe</b>, código abierto</span><span>🇪🇸 🇺🇸 🇧🇷</span>',
     fh: 'Qué puedes <em class="o">hacer</em>',
     fsub: 'Todo con objetos reales de tu juego, marcador en vivo y un botón DETENER siempre a mano.',
     f1h: 'Bolos en el garaje', f1: 'Un toque arma 10 barriles, lanza tu auto y cuenta los bolos. Juega otra vez cambiando la velocidad o el material.',
@@ -393,13 +493,29 @@ var T = {
     f5h: 'Generar caos', f5: 'Cinco intensidades y una semilla: la misma semilla repite el mismo desastre para competir con amigos.',
     f6h: 'Caja de juguetes', f6: 'Los vehículos y objetos de tu instalación (y de tus mods) para crear, duplicar y quitar.',
     s1: 'experimentos listos', s2: 'superpoderes temáticos', s3: 'juguetes de tu juego', s4: 'idiomas: ES, EN, PT',
-    ih: 'Instálalo en <em class="o">3 pasos</em>',
-    isub: 'Toma menos de un minuto. Cierra BeamNG antes de instalar o actualizar.',
-    i1h: 'Descarga', i1: 'Haz clic en <b>Descargar gratis</b>. Obtienes <code>InstalarPlayground.exe</code>.',
-    i2h: 'Instala', i2: 'Haz doble clic en el archivo. Copia el mod a la carpeta <code>mods</code> del juego y guarda la versión anterior.',
-    i3h: 'Ábrelo en el juego', i3: 'Entra al <b>Modo libre</b>, pulsa <kbd>Esc</kbd> → <b>Aplicaciones de interfaz</b> → <b>Editar</b> → <b>Agregar</b> → “Playground: Física”.',
-    smart: '<b>¿Windows dice “Windows protegió su PC”?</b> Es normal en programas pequeños sin firma paga. Haz clic en <b>Más información</b> → <b>Ejecutar de todas formas</b>. ¿Prefieres no usar el .exe? Descarga el paquete <b>.zip</b> y ejecuta <code>Instalar Playground.cmd</code>, o copia <code>playground_georg.zip</code> a <code>%LOCALAPPDATA%\\BeamNG\\BeamNG.drive\\current\\mods\\</code> (sin descomprimir).',
-    dlzip: 'Paquete .zip (con .cmd)', dlmod: 'Solo el mod (manual)',
+    ih: 'Instálalo en <em class="o">1 minuto</em>',
+    isub: 'Sin programa, sin .exe, sin aviso de Windows: el mod es un .zip que solo copias a la carpeta de mods del juego, como cualquier mod de BeamNG.',
+    rec: '✔ Recomendado · sin .exe', pah: 'Copiar a la carpeta mods',
+    i1h: 'Descarga el mod', i1: 'Un archivo <code>playground_georg.zip</code> de 118 KB. <b>No lo descomprimas.</b>',
+    dl: 'Descargar gratis', dlsmall: '118 KB · sin .exe · .zip del mod',
+    i2h: 'Abre la carpeta mods', i2: 'Pulsa <kbd>Win</kbd> + <kbd>R</kbd>, pega la ruta de abajo y pulsa <kbd>Enter</kbd>. (Cierra el juego antes.)',
+    copypath: 'Copiar', pathok: '¡Ruta copiada! Ahora Win + R → Ctrl + V → Enter.',
+    i3h: 'Arrastra y juega', i3: 'Arrastra el <code>.zip</code> a la carpeta que se abrió. Abre el juego → <b>Modo libre</b> → <kbd>Esc</kbd> → <b>Aplicaciones de interfaz</b> → <b>Editar</b> → <b>Agregar</b> → “Playground: Física”.',
+    pbh: '¿Prefieres un instalador automático?', pbsmall: '(hace lo mismo y además guarda respaldo de la versión anterior)',
+    pb: 'El paquete <b>.zip con .cmd</b> trae el instalador como <b>script de texto</b>: abre <code>instalar.ps1</code> en el Bloc de notas y léelo todo antes de ejecutarlo. El <b>.exe</b> es el mismo script empaquetado en un ejecutable.',
+    smart: '<b>¿Windows mostró “Windows protegió su PC”?</b> Aparece en <b>todo</b> programa nuevo sin certificado de firma pago, hasta que junta suficientes descargas. No es una detección de virus. Para seguir: <b>Más información</b> → <b>Ejecutar de todas formas</b>. Si tienes dudas, usa la opción sin .exe de arriba.',
+    dlzip: 'Instalador .cmd (texto, 132 KB)', dlexe: 'Instalador .exe (312 KB)',
+    th: '¿Es <em class="o">seguro</em>? Compruébalo tú',
+    tsub: 'Nada que esconder: el código es abierto, los archivos fueron analizados y puedes verificar cada byte.',
+    t1h: 'Analizado', t1: 'Microsoft Defender (firmas 1.463.509.0, 28/11/2026) analizó los 3 archivos descargados de GitHub: <b>ninguna amenaza</b>.',
+    t2h: 'Código abierto', t2: 'Todo el código está en <a class="gh" href="#">GitHub</a>. El instalador es un <a class="inst" href="#">script de texto de ~110 líneas</a> que puedes leer.',
+    t3h: 'Solo un mod', t3: 'El mod es un .zip con archivos Lua, HTML y JSON, el mismo formato de cualquier mod de BeamNG. Corre dentro del juego.',
+    t4h: 'No toca tu PC', t4: 'No pide administrador, no usa internet, no instala nada en Windows y no cambia archivos del juego. Para quitarlo, borra el .zip.',
+    wh: '¿Por qué Windows avisa sobre el .exe?',
+    w: 'SmartScreen avisa sobre cualquier ejecutable que aún no tiene “reputación”: nuevo, con pocas descargas y sin certificado de firma (que cuesta cientos de dólares al año). Los juegos indie y los mods pequeños pasan por esto. Por eso la forma recomendada aquí no usa .exe.',
+    hh: 'Verifica los archivos (SHA-256)',
+    hsub: 'El SHA-256 es la “huella digital” del archivo: si cambia un solo byte, cambia el código. Tus descargas deben coincidir con estos:',
+    hcmd: 'Para verificar en Windows: clic derecho en la carpeta Descargas → <b>Abrir en Terminal</b> → <code>Get-FileHash playground_georg.zip</code>.',
     uh: 'Cómo <em class="o">usarlo</em>',
     usub: 'Abre el panel y toca “Jugar ahora”. Lo demás lo descubres jugando.',
     u1h: '▶ Jugar ahora', u1: 'En la pantalla de inicio, los Bolos en el garaje empiezan con un toque. Al final, el marcador te invita a jugar otra vez cambiando una variable.',
@@ -409,7 +525,7 @@ var T = {
     u5h: '⏹ DETENER', u5: 'El botón rojo de arriba termina todo, quita solo lo que creó el mod y devuelve la gravedad y el tiempo normales.',
     qh: 'Preguntas',
     q1: '¿Funciona en mi versión de BeamNG?', a1: 'Probado en BeamNG.drive 0.40.6. Versiones cercanas deberían funcionar; si algo falla, abre un aviso en GitHub con tu versión.',
-    q2: '¿Cambia archivos del juego? ¿Es seguro?', a2: 'No toca el juego. Es un mod normal en la carpeta mods, funciona sin internet y se desinstala con un clic.',
+    q2: '¿Cambia archivos del juego? ¿Es seguro?', a2: 'No toca el juego ni Windows. Es un mod normal (un .zip en la carpeta mods), con código abierto en GitHub y analizado con Microsoft Defender. Mira la sección Seguridad arriba.',
     q3: '¿Cómo actualizo?', a3: 'Descarga la versión nueva y ejecuta el instalador con el juego cerrado. La versión anterior queda como respaldo.',
     q4: '¿Cómo vuelvo a la versión anterior o desinstalo?', a4: 'El paquete .zip trae “Voltar versao anterior.cmd” (volver) y “Desinstalar Playground.cmd” (desinstalar). También puedes borrar playground_georg.zip de la carpeta mods.',
     q5: '¿Cómo cambio el idioma?', a5: 'En la pantalla de inicio del panel (🌐) o en Ajustes. La primera vez usa el idioma del juego.',
@@ -450,6 +566,8 @@ function setLang(l) {
     fb: 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url)
   };
   document.querySelectorAll('[data-share]').forEach(function (a) { a.href = links[a.getAttribute('data-share')]; });
+  document.querySelectorAll('#seguro .gh').forEach(function (a) { a.href = GH; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('.inst').forEach(function (a) { a.href = GH + '/blob/main/instalador/instalar.ps1'; a.target = '_blank'; a.rel = 'noopener'; });
   window.__lang = l;
   try { localStorage.setItem('pg-lang', l); } catch (e) {}
 }
@@ -458,6 +576,14 @@ document.querySelectorAll('.dl-zip').forEach(function (a) { a.href = DL + 'Playg
 document.querySelectorAll('.dl-mod').forEach(function (a) { a.href = DL + 'playground_georg.zip'; });
 document.querySelectorAll('.gh').forEach(function (a) { a.href = GH; });
 document.querySelectorAll('.issues').forEach(function (a) { a.href = GH + '/issues'; });
+document.querySelectorAll('.inst').forEach(function (a) { a.href = GH + '/blob/main/instalador/instalar.ps1'; a.target = '_blank'; a.rel = 'noopener'; });
+// O botão do topo baixa o mod e leva ao passo a passo (o arquivo ainda precisa ir para a pasta mods).
+document.querySelectorAll('.go-install').forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { document.getElementById('instalar').scrollIntoView({behavior: 'smooth'}); }, 400); }); });
+document.getElementById('copypath').addEventListener('click', function () {
+  var p = document.getElementById('modpath').textContent, out = document.getElementById('pathok');
+  var done = function () { out.textContent = T[window.__lang].pathok; setTimeout(function () { out.textContent = ''; }, 6000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(p).then(done, done); else done();
+});
 document.querySelector('.ver').textContent = 'v' + VERSION;
 document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
 document.getElementById('copy').addEventListener('click', function () {
